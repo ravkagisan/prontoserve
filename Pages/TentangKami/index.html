@@ -42,6 +42,32 @@
         margin-bottom: var(--space-48);
     }
 
+    .about__eyebrow {
+        display: inline-block;
+        margin-bottom: var(--space-8);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--brand-slate);
+    }
+
+    .about__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: var(--space-16);
+    }
+
+    .about__tag {
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 999px;
+        background-color: var(--bg-soft);
+        color: var(--brand-primary);
+    }
+
     .section__title {
         margin: 0;
         color: var(--brand-primary);
@@ -68,6 +94,12 @@
         display: block;
         border-radius: var(--radius-card);
         background-color: var(--bg-gray);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .about__image:hover {
+        transform: scale(1.02);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
     }
 
     .about__title {
@@ -478,8 +510,14 @@
                  data-src="/Assets/images/foto_tentang_kami.jpg"
                  alt="Siapa Kami">
             <div>
+                <span class="about__eyebrow">TEACHING FACTORY</span>
                 <h2 class="heading-3 about__title">Siapa Kami</h2>
                 <p class="about__text">Teaching Factory (TEFA) merupakan sarana unggulan yang di miliki Politeknik untuk mewujudkan sistem pembelajaran vokasi berbasis kompetensi, disiplin, terampil, dan mandiri. Tefa memiliki konsep pembelajaran vokasi berbasis produksi atau jasa yang mengacu kepada standar dan prosedur yang berlaku di industri.</p>
+                <div class="about__tags">
+                    <span class="about__tag">Berbasis Industri</span>
+                    <span class="about__tag">Pembelajaran Praktik</span>
+                    <span class="about__tag">Siap Kerja</span>
+                </div>
             </div>
         </div>
     </section>
@@ -493,31 +531,49 @@
             <div class="adv-grid">
                 <article class="card adv-card">
                     <span class="adv-card__icon">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="7" width="18" height="13" rx="2"/>
+                            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            <path d="M3 12h18"/>
+                        </svg>
                     </span>
-                    <h3 class="label adv-card__title">Berbasis Proyek Nyata</h3>
-                    <p class="adv-card__text">Mahasiswa terlibat langsung pada proyek industri.</p>
+                    <h3 class="label adv-card__title">Layanan</h3>
+                    <p class="adv-card__text">Teaching Factory JTI Innovation menyediakan berbagai layanan pelatihan dan konsultasi berbasis produksi atau jasa. Kami menawarkan pelatihan praktis yang sesuai dengan standar industri untuk meningkatkan kompetensi dan keterampilan peserta dalam berbagai bidang teknologi dan inovasi.</p>
                 </article>
                 <article class="card adv-card">
                     <span class="adv-card__icon">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="8" r="3.5"/>
+                            <path d="M3.5 19a5.5 5.5 0 0 1 11 0"/>
+                            <path d="M16 11a3 3 0 0 0 0 6"/>
+                            <path d="M18.5 19a4.5 4.5 0 0 0-2.5-4"/>
+                        </svg>
                     </span>
-                    <h3 class="label adv-card__title">Instruktur Profesional</h3>
-                    <p class="adv-card__text">Dibimbing dosen dan praktisi berpengalaman.</p>
+                    <h3 class="label adv-card__title">Mitra</h3>
+                    <p class="adv-card__text">Kami bermitra dengan berbagai perusahaan terkemuka di industri untuk memastikan bahwa program pembelajaran dan pelatihan kami relevan dengan kebutuhan pasar. Kolaborasi dengan mitra industri ini juga memberikan kesempatan bagi peserta untuk mendapatkan pengalaman nyata dan jaringan profesional yang kuat.</p>
                 </article>
                 <article class="card adv-card">
                     <span class="adv-card__icon">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+    <path d="M12 12l8-4.5"/>
+    <path d="M12 12v9"/>
+    <path d="M12 12L4 7.5"/>
+</svg>
                     </span>
-                    <h3 class="label adv-card__title">Bersertifikasi</h3>
-                    <p class="adv-card__text">Pelatihan dengan sertifikat kompetensi.</p>
+                    <h3 class="label adv-card__title">Produk</h3>
+                    <p class="adv-card__text">Teaching Factory JTI Innovation memproduksi berbagai produk teknologi dan inovasi yang dikembangkan oleh para mahasiswa dan dosen. Produk-produk ini dibuat dengan standar industri tinggi dan dapat digunakan oleh perusahaan atau individu yang membutuhkan solusi teknologi terkini.</p>
                 </article>
                 <article class="card adv-card">
                     <span class="adv-card__icon">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9 18h6"/>
+    <path d="M10 21h4"/>
+    <path d="M12 3a6 6 0 0 0-3.6 10.8c.9.7 1.6 1.7 1.8 2.7h3.6c.2-1 .9-2 1.8-2.7A6 6 0 0 0 12 3z"/>
+</svg>
                     </span>
-                    <h3 class="label adv-card__title">Kolaborasi Industri</h3>
-                    <p class="adv-card__text">Kemitraan dengan perusahaan dan instansi.</p>
+                    <h3 class="label adv-card__title">Penelitian dan Pengembangan</h3>
+                    <p class="adv-card__text">Kami berfokus pada penelitian dan pengembangan di bidang teknologi dan inovasi. Teaching Factory JTI Innovation mendukung proyek-proyek penelitian yang bertujuan untuk menghasilkan solusi inovatif yang dapat diterapkan di industri, serta menyediakan fasilitas dan sumber daya untuk mendorong kreativitas dan penemuan baru.</p>
                 </article>
             </div>
         </div>
