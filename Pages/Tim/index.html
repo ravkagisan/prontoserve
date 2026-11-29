@@ -414,6 +414,89 @@
             transform: none;
         }
     }
+
+        .culture {
+            position: relative;
+            padding: 22px;
+            border-radius: 16px;
+            background: var(--bg-white);
+            transition: transform 0.35s ease,
+                        box-shadow 0.35s ease;
+            overflow: hidden;
+        }
+
+        .culture:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(20, 50, 90, 0.12);
+        }
+
+        .culture__icon {
+            transition: transform 0.4s ease,
+                        background-color 0.3s ease;
+        }
+
+        .culture:hover .culture__icon {
+            transform: rotate(12deg) scale(1.12);
+            background-color: var(--brand-primary);
+            color: white;
+        }
+
+        .culture__detail {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease,
+                        opacity 0.3s ease,
+                        margin 0.3s ease;
+            margin-top: 0;
+        }
+
+        .culture.is-expanded .culture__detail {
+            max-height: 120px;
+            opacity: 1;
+            margin-top: 12px;
+        }
+
+        .culture__detail p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .culture__toggle {
+            margin-top: 14px;
+            padding: 7px 12px;
+            border: none;
+            border-radius: 8px;
+            background: var(--bg-soft);
+            color: var(--brand-primary);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease,
+                color 0.3s ease;
+        }
+
+        .culture__toggle:hover {
+            background: var(--brand-primary);
+            color: white;
+        }
+
+        .culture__toggle:focus-visible {
+            outline: 2px solid var(--brand-primary);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .culture,
+            .culture__icon,
+            .culture__detail,
+            .culture__toggle {
+                transition: none;
+            }
+        }
+
     </style>
 </head>
 
@@ -484,24 +567,28 @@
                 { nama: "Ratna Dwi Kristina sari, S.Tr.Kom.", peran: "Administrasi dan Keuangan",         foto: "tim-1.jpg" }
             ];
 
+            
             var budaya = [
                 {
                     judul: "Kolaboratif",
                     teks: "Mahasiswa, dosen, dan industri bekerja dalam satu tim.",
+                    detail: "Kami mendorong komunikasi, kerja sama, dan pertukaran ide untuk menghasilkan solusi yang lebih inovatif.",
                     ikon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>'
                 },
                 {
                     judul: "Profesional",
-                    
                     teks: "Standar kerja mengikuti praktik industri.",
+                    detail: "Setiap pekerjaan mengutamakan tanggung jawab, kedisiplinan, kualitas, dan standar kerja yang baik.",
                     ikon: '<path d="M4 7h16M4 12h16M4 17h16"/>'
                 },
                 {
                     judul: "Bertumbuh",
                     teks: "Setiap proyek menjadi sarana belajar.",
+                    detail: "Kami terus mengembangkan kemampuan, mempelajari teknologi baru, dan meningkatkan kualitas melalui pengalaman proyek.",
                     ikon: '<path d="M5 13l4 4L19 7"/>'
                 }
             ];
+
 
             var carouselSlides = [
                 {
@@ -576,19 +663,56 @@
                 });
             }
 
+            
             var cultureGrid = document.getElementById("culture-grid");
             if (cultureGrid) {
-                cultureGrid.innerHTML = budaya.map(function (nilai) {
+                cultureGrid.innerHTML = budaya.map(function (nilai, index) {
                     return (
                         '<article class="card culture">' +
+
                             '<span class="culture__icon">' +
-                                '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + nilai.ikon + '</svg>' +
+                                '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' +
+                                    nilai.ikon +
+                                '</svg>' +
                             '</span>' +
-                            '<h3 class="culture__title">' + nilai.judul + '</h3>' +
-                            '<p class="culture__text">' + nilai.teks + '</p>' +
+
+                             '<h3 class="culture__title">' +
+                                 nilai.judul +
+                            '</h3>' +
+
+                            '<p class="culture__text">' +
+                                nilai.teks +
+                            '</p>' +
+
+                            '<div class="culture__detail" id="culture-detail-' + index + '">' +
+                                '<p>' + nilai.detail + '</p>' +
+                            '</div>' +
+
+                            '<button class="culture__toggle" type="button" ' +
+                                'aria-expanded="false" ' +
+                                'aria-controls="culture-detail-' + index + '">' +
+                                'Lihat selengkapnya ↓' +
+                            '</button>' +
+
                         '</article>'
                     );
                 }).join("");
+
+    
+                cultureGrid.querySelectorAll(".culture__toggle").forEach(function (button) {
+
+                    button.addEventListener("click", function () {
+                        var card = button.closest(".culture");
+                        var isExpanded = card.classList.toggle("is-expanded");
+
+                        button.setAttribute("aria-expanded", isExpanded);
+
+                        button.textContent = isExpanded
+                            ? "Tutup ↑"
+                            : "Lihat selengkapnya ↓";
+                    });
+
+                });
             }
 
             var ctaContainer = document.getElementById("cta-container");
