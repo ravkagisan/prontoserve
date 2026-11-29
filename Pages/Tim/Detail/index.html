@@ -65,7 +65,7 @@
     .at-profile__grid {
         display: grid;
         grid-template-columns: 360px 1fr;
-        align-items: center;
+        align-items: start;
         gap: 60px;
     }
 
@@ -80,7 +80,7 @@
 
     .at-profile__list {
         margin: 0;
-        padding: 0;
+        padding: 60px 0 0 0;
         list-style: none;
         font-size: 20px;
         font-weight: 400;
@@ -381,7 +381,7 @@
             "use strict";
 
             var baseUrl = (typeof window.baseUrl === "string" && window.baseUrl !== "") ? window.baseUrl : "../../..";
-            var imagesUrl = baseUrl + "/Assets/images/";
+            var imagesUrl = baseUrl + "/Assets/images/Foto-Tim/";
             var fallbackImg = imagesUrl + "dummy.jpg";
 
             var timUrl = baseUrl + "/Pages/Tim/index.html";
@@ -402,46 +402,35 @@
                 1: {
                     id: 1,
                     foto: fotoAnggota[1],
-                    nama: "Ely Mulyadi SE, M.Kom.",
+                    nama: "Ely Mulyadi, S.E., M.Kom.",
+                    nip: "197306172005011001",
                     jabatan: "Asisten Ahli",
-                    bidang: "Rekayasa Perangkat Lunak dan Data Science",
-                    npwp: "12.345.678.9-012.000",
-                    nidn: "0017067306",
-                    email: "elymulyadi@polije.ac.id",
-                    telepon: "0812-3456-7890",
-                    pendidikan: "S2 Teknik Informatika, Universitas Teknologi Nusantara",
-                    sertifikasi: "Certified Python Developer, AWS Certified Solutions Architect",
-                    pengalaman: "8 Tahun sebagai praktisi industri dan pengajar aktif."
+                    email: "elymulyadi@polije.ac.id"
                 }
             };
 
             var anggotaLain = {
-                2: ["Arvita Agus Kurniasari, S. ST.,M.Tr.Kom.",   "Asisten Ahli",    "Manajemen Proyek Teknologi Informasi",    "S2 Manajemen Teknologi, Universitas Teknologi Nusantara",    "PMP, Certified Scrum Master",                     "7 Tahun sebagai project manager dan pengajar aktif."],
-                3: ["Dwi Putro Sarwo Setyohadi, S.Kom., M.Kom.", "Lektor",     "UI/UX Design dan Desain Interaksi",       "S2 Desain Komunikasi Visual, Universitas Teknologi Nusantara", "Google UX Design Professional Certificate",       "6 Tahun sebagai desainer produk digital dan pengajar aktif."],
-                4: ["Ahmad Fahriyannur Rosyady, S.Kom., M.MT.", "Asisten Ahli", "Pengembangan Antarmuka Web",              "S2 Teknik Informatika, Universitas Teknologi Nusantara",     "Meta Front-End Developer Certificate",            "5 Tahun sebagai frontend developer dan pengajar aktif."],
-                5: ["Lukie Perdanasari, S.Kom., M.T.", "Asisten Ahli",  "Pengembangan Sistem dan Basis Data",      "S2 Sistem Informasi, Universitas Teknologi Nusantara",       "Certified Laravel Developer, MySQL Professional", "6 Tahun sebagai backend developer dan pengajar aktif."],
-                6: ["Achmad Dinofaldi Firmansyah, S.Tr.Kom.", "Mobile Developer",   "Pengembangan Aplikasi Mobile",            "S2 Teknik Informatika, Universitas Teknologi Nusantara",     "Associate Android Developer, Flutter Certified",  "5 Tahun sebagai mobile developer dan pengajar aktif."],
-                7: ["Muhammad Beni Fajri, S.Tr.Kom.",   "Network & IoT",      "Jaringan Komputer dan Internet of Things", "S2 Teknik Komputer, Universitas Teknologi Nusantara",       "CCNA, CompTIA Security+",                         "7 Tahun sebagai network engineer dan pengajar aktif."],
-                8: ["Ratna Dwi Kristina sari, S.Tr.Kom.",  "Multimedia",         "Produksi Multimedia dan Motion Graphic",  "S2 Desain Media Digital, Universitas Teknologi Nusantara",  "Adobe Certified Professional",                    "6 Tahun sebagai kreator multimedia dan pengajar aktif."]
-            };
+                2: ["Arvita Agus Kurniasari, S.ST., M.Tr.Kom.", "198501122010122001", "Asisten Ahli", "arvita@polije.ac.id"],
+                3: ["Dwi Putro Sarwo Setyohadi, S.Kom., M.Kom.", "198005172008121002", "Lektor", "dwi.putro.sarwo.setyohadi@polije.ac.id"],
+                4: ["Ahmad Fahriyannur Rosyady, S.Kom., M.MT.", "199208032024061003", "Asisten Ahli", "ahmad.fahriyannur@polije.ac.id"],
+                5: ["Lukie Perdanasari, S.Kom., M.T.", "199305102024062001", "Asisten Ahli", "lukieperdanasari@polije.ac.id"],
+                6: ["Achmad Dinofaldi Firmansyah, S.Tr.Kom.", "200011012025061003", "Staf / Jurusan Teknologi Informasi", "achmad@polije.ac.id"],
+                7: ["Muhammad Beni Fajri, S.Tr.Kom.", "200006062025061011", "Staf / Jurusan Teknologi Informasi", "beni@polije.ac.id"],
+                8: ["Ratna Dwi Kristina Sari, S.Tr.Kom.", "200003272025062011", "Staf / Jurusan Teknologi Informasi", "ratna@polije.ac.id"]
+        };
 
-            Object.keys(anggotaLain).forEach(function (no) {
-                var baris = anggotaLain[no];
-                anggotaKatalog[no] = {
-                    id: Number(no),
-                    foto: fotoAnggota[no],
-                    nama: baris[0],
-                    jabatan: baris[1],
-                    bidang: baris[2],
-                    npwp: "12.345.678.9-012.00" + no,
-                    nidn: "041203850" + no,
-                    email: "anggota" + no + "@contohinstansi.com",
-                    telepon: "0812-3456-789" + no,
-                    pendidikan: baris[3],
-                    sertifikasi: baris[4],
-                    pengalaman: baris[5]
-                };
-            });
+        Object.keys(anggotaLain).forEach(function (no) {
+            var baris = anggotaLain[no];
+
+            anggotaKatalog[no] = {
+                id: Number(no),
+                foto: fotoAnggota[no],
+                nama: baris[0],
+                nip: baris[1],
+                jabatan: baris[2],
+                email: baris[3]
+            };
+        });
 
             var params = new URLSearchParams(window.location.search);
             var id = parseInt(params.get("id") || "1", 10);
@@ -454,17 +443,11 @@
             var orang = anggotaKatalog[id];
 
             var detail = [
-                ["Nama Lengkap",           orang.nama],
-                ["Jabatan",                orang.jabatan],
-                ["Bidang Keahlian",        orang.bidang],
-                ["NPWP",                   orang.npwp],
-                ["Nomor Induk / NIDN",     orang.nidn],
-                ["Email",                  orang.email],
-                ["Nomor Telepon",          orang.telepon],
-                ["Pendidikan Terakhir",    orang.pendidikan],
-                ["Riwayat Sertifikasi",    orang.sertifikasi],
-                ["Pengalaman Profesional", orang.pengalaman]
-            ];
+                ["Nama", orang.nama],
+                ["NIP", orang.nip],
+                ["Jabatan/Unit Kerja", orang.jabatan],
+                ["Email", orang.email]
+        ];
 
             var carouselGambar = [
                 imagesUrl + "dummy.jpg",

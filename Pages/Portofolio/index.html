@@ -208,20 +208,18 @@
 
         .featured-case-visual {
             width: 100%;
-            aspect-ratio: 16 / 10;
+            aspect-ratio: 16 / 9;
             border-radius: var(--radius-card);
             overflow: hidden;
             background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
             position: relative;
-        }
+       }
 
         .featured-case-visual img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
             display: block;
         }
 
@@ -255,6 +253,8 @@
             font-weight: 600;
             padding: 5px 12px;
             border-radius: var(--radius-badge);
+
+            margin-top: 16px;
             margin-bottom: var(--space-16);
         }
 
@@ -680,17 +680,10 @@
                 <p class="featured-case-subtitle">Contoh proyek dengan dampak nyata bagi mitra</p>
             </div>
 
-            <div class="featured-case-card">
-                <div class="featured-case-visual">
-                    <div class="featured-case-visual-placeholder">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                            <line x1="8" y1="21" x2="16" y2="21" />
-                            <line x1="12" y1="17" x2="12" y2="21" />
-                            <path d="M7 8h10M7 12h6" />
-                        </svg>
-                    </div>
-                </div>
+        <div class="featured-case-visual">
+            <img src="../../Assets/images/Foto-Portofolio/layanan-desa.png"
+                 alt="Aplikasi Layanan Desa">
+        </div>
 
                 <div class="featured-case-content">
                     <span class="featured-case-badge">Web & Mobile App</span>
