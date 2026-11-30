@@ -11,41 +11,9 @@
       html {
         -webkit-text-size-adjust: 100%;
       }
-
       body {
+        margin: 0;
         overflow-x: clip;
-        margin: 0;
-      }
-
-      .at-hero {
-        background-color: var(--bg-soft);
-        padding-top: calc(var(--space-48) + var(--space-8));
-        padding-bottom: calc(var(--space-48) + var(--space-8));
-      }
-
-      .at-hero__crumb {
-        margin: calc(var(--space-24) + var(--space-16)) 0
-          calc(var(--space-24) + var(--space-8));
-        color: var(--text-secondary);
-      }
-
-      .at-hero__crumb a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .at-hero__crumb a:hover {
-        text-decoration: underline;
-      }
-
-      .at-hero__title {
-        margin: 0 0 calc(var(--space-24) + var(--space-8));
-        color: var(--brand-primary);
-      }
-
-      .at-hero__desc {
-        margin: 0;
-        color: var(--text-secondary);
       }
 
       .at-profile {
@@ -56,92 +24,267 @@
         width: 100%;
       }
 
+      .at-profile__body {
+        transition: opacity 0.18s ease;
+      }
+      .at-profile__body.is-switching {
+        opacity: 0;
+      }
+
+      .at-profile__bar {
+        display: flex;
+        align-items: center;
+        margin-bottom: var(--space-24);
+      }
+
+      .at-profile__back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-primary);
+        border-radius: 50%;
+        text-decoration: none;
+        transition: transform 0.2s ease;
+      }
+
+      .at-profile__back:hover {
+        transform: translateX(-3px);
+      }
+
+      .at-profile__back svg {
+        width: 44px;
+        height: 44px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .at-profile__back:focus-visible {
+        outline: 2px solid var(--brand-teal, var(--brand-primary));
+        outline-offset: 3px;
+      }
+
+      .at-switcher {
+        display: flex;
+        gap: 8px;
+        margin-bottom: var(--space-24);
+        padding-bottom: 4px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+      }
+
+      .at-switcher {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .at-switcher::-webkit-scrollbar {
+        display: none;
+      }
+      
+      .at-switcher button {
+        flex: none;
+        scroll-snap-align: start;
+        padding: 8px 16px;
+        border: 1px solid var(--brand-primary);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--brand-primary);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        transition:
+          background-color 0.2s,
+          color 0.2s;
+      }
+      .at-switcher button:hover {
+        background-color: var(--bg-soft);
+      }
+      .at-switcher button[aria-current="true"] {
+        background-color: var(--brand-primary);
+        color: var(--bg-white);
+      }
+
+      .at-switcher-wrap {
+        position: relative;
+      }
+
+      .at-switcher__arrow {
+        display: none;
+      }
+
+      @media (max-width: 768px) {
+        .at-switcher-wrap {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          margin-bottom: var(--space-24);
+        }
+
+        .at-switcher-wrap .at-switcher {
+          flex: 1;
+          min-width: 0;
+          margin-bottom: 0;
+        }
+
+        .at-switcher__arrow {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          width: 32px;
+          height: 32px;
+          padding: 0;
+          border: 1px solid var(--border-default, #cbd5e1);
+          border-radius: 50%;
+          background-color: var(--bg-white, #ffffff);
+          color: var(--brand-primary);
+          font-size: 18px;
+          line-height: 1;
+          cursor: pointer;
+          box-shadow: 0 2px 6px rgba(15, 41, 74, 0.08);
+          transition:
+            opacity 0.2s ease,
+            background-color 0.2s ease,
+            border-color 0.2s ease;
+        }
+
+        .at-switcher__arrow:hover {
+          background-color: var(--bg-soft);
+          border-color: var(--brand-primary);
+        }
+
+        .at-switcher__arrow:focus-visible {
+          outline: 2px solid var(--brand-teal, var(--brand-primary));
+          outline-offset: 2px;
+        }
+
+        .at-switcher__arrow[hidden] {
+          display: none;
+        }
+      }
+
+      .at-notice {
+        margin: 0 0 var(--space-24);
+        padding: 12px 16px;
+        border-radius: var(--radius-card);
+        background-color: var(--bg-soft);
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+
       .at-profile__grid {
         display: grid;
-        grid-template-columns: 360px 1fr;
+        grid-template-columns: 360px minmax(0, 1fr);
         align-items: center;
         gap: 60px;
-        box-sizing: border-box;
-        width: 100%;
       }
 
       .at-profile__photo {
-        width: 360px;
-        height: 485px;
-        object-fit: cover;
-        display: block;
+        position: relative;
+        width: 100%;
+        max-width: 360px;
+        aspect-ratio: 360 / 485;
+        overflow: hidden;
         border-radius: var(--radius-card);
         background-color: var(--bg-gray);
         box-shadow: var(--shadow-card);
-        box-sizing: border-box;
       }
-
-      .at-profile__list {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        font-size: 18px;
-        font-weight: 400;
-        line-height: 36px;
-        color: var(--text-primary);
-        box-sizing: border-box;
+      .at-profile__photo img {
+        display: block;
         width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.3s ease;
+      }
+      .at-profile__photo.is-loading img {
+        opacity: 0;
+      }
+      .at-profile__photo.is-loading::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.55),
+          transparent
+        );
+        transform: translateX(-100%);
+        animation: at-shimmer 1.2s infinite;
+      }
+      @keyframes at-shimmer {
+        to {
+          transform: translateX(100%);
+        }
+      }
+
+      .at-detail {
+        margin: 0;
         min-width: 0;
+        font-size: clamp(14px, 0.9rem + 0.4vw, 18px);
+        line-height: 1.6;
+        color: var(--text-primary);
       }
-
-      .at-profile__list li {
-        overflow-wrap: break-word;
+      .at-detail__row {
+        display: grid;
+        grid-template-columns: minmax(110px, 200px) minmax(0, 1fr);
+        gap: 4px 16px;
+        align-items: baseline;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--bg-gray);
       }
-
-      .at-profile__list strong {
+      .at-detail dt {
         font-weight: 700;
         color: var(--brand-primary);
       }
+      .at-detail dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .at-detail a {
+        color: inherit;
+      }
 
-      /* Responsivitas Tablet & Layar Menengah (<= 1024px) */
+      .at-switcher button:focus-visible,
+      .at-detail a:focus-visible {
+        outline: 2px solid var(--brand-primary);
+        outline-offset: 2px;
+      }
+
       @media (max-width: 1024px) {
         .at-profile .container {
-          padding-left: 40px;
-          padding-right: 40px;
+          padding-inline: clamp(16px, 4vw, 40px);
         }
-
         .at-profile__grid {
           grid-template-columns: 1fr;
           gap: 40px;
         }
-
         .at-profile__photo {
-          width: 100%;
-          max-width: 360px;
-          height: auto;
-          aspect-ratio: 360 / 485;
           margin: 0 auto;
         }
       }
 
-      /* Responsivitas Smartphone / Android / iPhone (<= 768px) */
-      @media (max-width: 768px) {
-        .at-profile .container {
-          padding-left: 24px;
-          padding-right: 24px;
+      @media (max-width: 480px) {
+        .at-detail__row {
+          grid-template-columns: 1fr;
         }
-
-        .at-profile__list {
-          font-size: 15px;
-          line-height: 1.8;
+        .at-detail dt {
+          grid-column: 1 / -1;
         }
       }
 
-      /* Responsivitas Perangkat Sangat Kecil / iPhone SE (<= 480px) */
-      @media (max-width: 480px) {
-        .at-profile .container {
-          padding-left: 16px;
-          padding-right: 16px;
+      @media (prefers-reduced-motion: reduce) {
+        .at-profile__body,
+        .at-profile__photo img,
+        .at-profile__back,
+        .at-switcher__arrow {
+          transition: none;
         }
-
-        .at-profile__list {
-          font-size: 14px;
-          line-height: 1.6;
+        .at-profile__photo.is-loading::after {
+          animation: none;
         }
       }
     </style>
@@ -149,13 +292,68 @@
 
   <body>
     <div id="navbar-container"></div>
-
     <div id="carousel-container"></div>
 
-    <section class="at-profile">
-      <div class="container at-profile__grid">
-        <img class="at-profile__photo" id="instruktur-foto" src="" alt="" />
-        <ul class="at-profile__list" id="instruktur-detail"></ul>
+    <section class="at-profile" aria-label="Profil instruktur">
+      <div class="container">
+        <div class="at-profile__bar">
+          <a
+            class="at-profile__back"
+            id="instruktur-back-link"
+            href="../../index.html#instruktur"
+            aria-label="Kembali ke daftar instruktur"
+          >
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M16 12H8M12 8l-4 4 4 4" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="at-switcher-wrap">
+          <button
+            type="button"
+            class="at-switcher__arrow at-switcher__arrow--prev"
+            id="switcher-prev"
+            aria-label="Geser daftar instruktur ke kiri"
+            hidden
+          >
+            &lsaquo;
+          </button>
+
+          <nav
+            class="at-switcher"
+            id="instruktur-switcher"
+            aria-label="Pilih instruktur"
+          ></nav>
+
+          <button
+            type="button"
+            class="at-switcher__arrow at-switcher__arrow--next"
+            id="switcher-next"
+            aria-label="Geser daftar instruktur ke kanan"
+            hidden
+          >
+            &rsaquo;
+          </button>
+        </div>
+
+        <p class="at-notice" id="instruktur-notice" role="status" hidden></p>
+
+        <div class="at-profile__body" id="instruktur-konten">
+          <div class="at-profile__grid">
+            <div class="at-profile__photo is-loading" id="instruktur-foto-wrap">
+              <img
+                id="instruktur-foto"
+                width="360"
+                height="485"
+                decoding="async"
+                alt=""
+              />
+            </div>
+            <dl class="at-detail" id="instruktur-detail"></dl>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -171,7 +369,6 @@
 
     <script src="../../../../Components/ctacontainer.js"></script>
     <script src="../../../../Components/button.js"></script>
-    <script src="../../../../Components/card.js"></script>
     <script src="../../../../Components/carousel.js"></script>
     <script src="../../../../Components/navbar.js"></script>
     <script src="../../../../Components/footer.js"></script>
@@ -187,6 +384,8 @@
         var imagesUrl = baseUrl + "/Assets/images/";
         var pelatihanUrl = baseUrl + "/Pages/Pelatihan/index.html";
         var hubungiUrl = baseUrl + "/Pages/HubungiKami/index.html";
+        var carouselHeroSrc =
+          imagesUrl + "Foto-Instruktur/foto_carousel_instruktur.png";
 
         var instrukturKatalog = {
           1: {
@@ -205,7 +404,7 @@
           2: {
             id: 2,
             foto: "Foto-Instruktur/foto2.jpg",
-            nama: "Reza Putra Pradana, S.Kom., M.T",
+            nama: "Beni Widiawan, S.ST, MT",
             prodi: "Dosen Teknologi Rekayasa Perangkat Lunak PSDKU Sabu Raijua",
             nidn: "0016087806",
             nip: "19780816 200501 1 002",
@@ -232,7 +431,7 @@
             jabatan: "Asisten Ahli",
             status: "PPPK",
             golongan: "Golongan X (S2/P3K)",
-            ttl: "Brebes, 01 Januari 2018",
+            ttl: "Brebes, 01 Januari",
             email: "elymulyadi@polije.ac.id",
           },
           5: {
@@ -245,113 +444,256 @@
           },
         };
 
-        var params = new URLSearchParams(window.location.search);
-        var rawId = params.get("id");
-        var parsedId = rawId !== null ? parseInt(rawId, 10) : 1;
-        var orang = instrukturKatalog[parsedId] || instrukturKatalog[1];
-        var fotoSrc = imagesUrl + (orang.foto || "dummy.jpg");
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var kontenEl = $("instruktur-konten");
+        var fotoWrapEl = $("instruktur-foto-wrap");
+        var fotoEl = $("instruktur-foto");
+        var detailEl = $("instruktur-detail");
+        var switcherEl = $("instruktur-switcher");
+        var noticeEl = $("instruktur-notice");
+        var idAktif = null;
+        var kurangiGerak = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
 
-        document.title = "Profil Instruktur - " + orang.nama + " - JTI NOVA";
-
-        var navContainer = document.getElementById("navbar-container");
-        if (navContainer && typeof window.mountNavbar === "function") {
-          window.mountNavbar(navContainer, {
-            current_page: "pelatihan",
-            base_url: baseUrl,
-          });
+        function mount(containerId, fnName, options) {
+          var el = $(containerId);
+          if (el && typeof window[fnName] === "function") {
+            el.textContent = "";
+            window[fnName](el, options);
+          }
         }
 
-        var keteranganBagian = [
-          orang.jabatan,
-          orang.prodi,
-          orang.lab ? "Lab " + orang.lab : "",
-          !orang.jabatan && !orang.prodi && !orang.lab ? orang.status : "",
-        ]
-          .filter(Boolean)
-          .join(" · ");
+        function bacaIdDariUrl() {
+          var raw = new URLSearchParams(window.location.search).get("id");
+          if (raw === null) return { id: 1, valid: true };
+          var id = parseInt(raw, 10);
+          return instrukturKatalog[id]
+            ? { id: id, valid: true }
+            : { id: 1, valid: false };
+        }
 
-        var carouselSlides = [
-          {
-            id: orang.id,
-            image: fotoSrc,
-            title: orang.nama,
-            description: keteranganBagian,
-            buttons: [
-              { text: "Hubungi Kami", link: hubungiUrl, variant: "primary" },
+        function namaSingkat(nama) {
+          return nama.split(",")[0];
+        }
+
+        function renderHero(orang) {
+          var keterangan = [
+            orang.jabatan,
+            orang.prodi,
+            orang.lab ? "Lab " + orang.lab : "",
+            !orang.jabatan && !orang.prodi && !orang.lab ? orang.status : "",
+          ]
+            .filter(Boolean)
+            .join(" · ");
+
+          mount("carousel-container", "mountCarousel", {
+            carousel_type: "hero",
+            carousel_slides: [
               {
-                text: "Kembali ke Pelatihan",
-                link: pelatihanUrl + "#instruktur",
-                variant: "outline-white",
+                id: orang.id,
+                image: carouselHeroSrc,
+                title: orang.nama,
+                description: keterangan,
+                buttons: [
+                  {
+                    text: "Hubungi Kami",
+                    link: hubungiUrl,
+                    variant: "primary",
+                  },
+                  {
+                    text: "Kembali ke Pelatihan",
+                    link: pelatihanUrl + "#instruktur",
+                    variant: "outline-white",
+                  },
+                ],
               },
             ],
-          },
-        ];
-
-        var carouselContainer = document.getElementById("carousel-container");
-        if (carouselContainer && typeof window.mountCarousel === "function") {
-          window.mountCarousel(carouselContainer, {
-            carousel_type: "hero",
-            carousel_slides: carouselSlides,
           });
         }
 
-        var fotoEl = document.getElementById("instruktur-foto");
-        if (fotoEl) {
-          fotoEl.src = fotoSrc;
-          fotoEl.alt = orang.nama;
-          fotoEl.addEventListener("error", function () {
-            if (fotoEl.src.indexOf("dummy.jpg") === -1) {
-              fotoEl.src = imagesUrl + "dummy.jpg";
+        function renderFoto(orang) {
+          fotoWrapEl.classList.add("is-loading");
+          fotoEl.onload = function () {
+            fotoWrapEl.classList.remove("is-loading");
+          };
+          fotoEl.onerror = function () {
+            fotoWrapEl.classList.remove("is-loading");
+          };
+          fotoEl.alt = "Foto " + orang.nama;
+          fotoEl.src = orang.foto ? imagesUrl + orang.foto : "";
+        }
+
+        function renderDetail(orang) {
+          var items = [
+            ["Nama Lengkap", orang.nama],
+            ["Program Studi", orang.prodi],
+            ["NIDN", orang.nidn],
+            ["NIP", orang.nip],
+            ["Jabatan", orang.jabatan],
+            ["Status", orang.status],
+            ["Golongan", orang.golongan],
+            ["Tempat, Tanggal Lahir", orang.ttl],
+            ["Email", orang.email, "mailto:" + orang.email],
+            ["Lokasi Lab", orang.lab],
+          ].filter(function (item) {
+            return item[1];
+          });
+
+          detailEl.textContent = "";
+          items.forEach(function (item) {
+            var row = document.createElement("div");
+            row.className = "at-detail__row";
+
+            var dt = document.createElement("dt");
+            dt.textContent = item[0];
+
+            var dd = document.createElement("dd");
+            if (item[2]) {
+              var a = document.createElement("a");
+              a.href = item[2];
+              a.textContent = item[1];
+              dd.appendChild(a);
+            } else {
+              dd.textContent = item[1];
             }
+
+            row.appendChild(dt);
+            row.appendChild(dd);
+            detailEl.appendChild(row);
           });
         }
 
-        var detailItems = [
-          ["Nama Lengkap", orang.nama],
-          ["Program Studi", orang.prodi],
-          ["NIDN", orang.nidn],
-          ["NIP", orang.nip],
-          ["Jabatan", orang.jabatan],
-          ["Status", orang.status],
-          ["Golongan", orang.golongan],
-          ["Tempat, Tanggal Lahir", orang.ttl],
-          ["Email", orang.email],
-          ["Lokasi Lab", orang.lab],
-        ].filter(([label, value]) => value);
-
-        var listEl = document.getElementById("instruktur-detail");
-        if (listEl) {
-          listEl.textContent = "";
-          detailItems.forEach(function (pair) {
-            var li = document.createElement("li");
-            var strong = document.createElement("strong");
-            strong.textContent = pair[0] + ": ";
-
-            li.appendChild(strong);
-            li.appendChild(document.createTextNode(pair[1]));
-            listEl.appendChild(li);
+        function renderSwitcher() {
+          switcherEl.textContent = "";
+          Object.keys(instrukturKatalog).forEach(function (key) {
+            var orang = instrukturKatalog[key];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.dataset.id = orang.id;
+            btn.textContent = namaSingkat(orang.nama);
+            btn.setAttribute("aria-current", String(orang.id === idAktif));
+            switcherEl.appendChild(btn);
           });
         }
 
-        var ctaContainer = document.getElementById("cta-container");
-        if (ctaContainer && typeof window.mountCta === "function") {
-          window.mountCta(ctaContainer, {
-            title: "Tertarik mengikuti pelatihan ini?",
-            subtitle:
-              "Hubungi tim JTI NOVA untuk informasi pendaftaran, jadwal kelas, dan konsultasi program.",
-            btn_text: "Hubungi Kami",
-            btn_href: hubungiUrl,
-            variant: "dark",
+        var prevBtn = $("switcher-prev");
+        var nextBtn = $("switcher-next");
+
+        function perbaruiPanahSwitcher() {
+          if (!switcherEl || !prevBtn || !nextBtn) return;
+          var maxScroll = switcherEl.scrollWidth - switcherEl.clientWidth;
+          var pos = switcherEl.scrollLeft;
+
+          if (maxScroll <= 2) {
+            prevBtn.hidden = true;
+            nextBtn.hidden = true;
+            return;
+          }
+
+          prevBtn.hidden = pos <= 2;
+          nextBtn.hidden = pos >= maxScroll - 2;
+        }
+
+        function geserSwitcher(arah) {
+          if (!switcherEl) return;
+          var jarak = Math.max(160, Math.round(switcherEl.clientWidth * 0.65));
+          switcherEl.scrollBy({
+            left: arah * jarak,
+            behavior: kurangiGerak ? "auto" : "smooth",
           });
         }
 
-        var footerContainer = document.getElementById("footer-container");
-        if (footerContainer && typeof window.mountFooter === "function") {
-          window.mountFooter(footerContainer, {
-            current_page: "pelatihan",
-            base_url: baseUrl,
+        if (prevBtn) {
+          prevBtn.addEventListener("click", function () {
+            geserSwitcher(-1);
           });
         }
+
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
+            geserSwitcher(1);
+          });
+        }
+
+        switcherEl.addEventListener("scroll", perbaruiPanahSwitcher, { passive: true });
+        window.addEventListener("resize", perbaruiPanahSwitcher, { passive: true });
+
+        function tampilkan(id) {
+          var orang = instrukturKatalog[id];
+          idAktif = id;
+          document.title = "Profil Instruktur - " + orang.nama + " - JTI NOVA";
+          renderHero(orang);
+          renderFoto(orang);
+          renderDetail(orang);
+          renderSwitcher();
+        }
+
+        function pilih(id, perbaruiUrl) {
+          if (id === idAktif) return;
+          kontenEl.classList.add("is-switching");
+          setTimeout(
+            function () {
+              tampilkan(id);
+              if (perbaruiUrl) {
+                history.pushState({ id: id }, "", "?id=" + id);
+              }
+              kontenEl.classList.remove("is-switching");
+              var aktif = switcherEl.querySelector('[aria-current="true"]');
+              if (aktif) {
+                aktif.scrollIntoView({
+                  block: "nearest",
+                  inline: "center",
+                  behavior: kurangiGerak ? "auto" : "smooth",
+                });
+              }
+            },
+            kurangiGerak ? 0 : 180,
+          );
+        }
+
+        switcherEl.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-id]");
+          if (btn) pilih(parseInt(btn.dataset.id, 10), true);
+        });
+
+        window.addEventListener("popstate", function () {
+          pilih(bacaIdDariUrl().id, false);
+        });
+
+        var backLink = $("instruktur-back-link");
+        if (backLink) {
+          backLink.href = pelatihanUrl + "#instruktur";
+        }
+
+        mount("navbar-container", "mountNavbar", {
+          current_page: "pelatihan",
+          base_url: baseUrl,
+        });
+
+        var awal = bacaIdDariUrl();
+        if (!awal.valid) {
+          noticeEl.textContent =
+            "Instruktur yang diminta tidak ditemukan. Menampilkan profil pertama.";
+          noticeEl.hidden = false;
+        }
+        tampilkan(awal.id);
+
+        mount("cta-container", "mountCta", {
+          title: "Tertarik mengikuti pelatihan ini?",
+          subtitle:
+            "Hubungi tim JTI NOVA untuk informasi pendaftaran, jadwal kelas, dan konsultasi program.",
+          btn_text: "Hubungi Kami",
+          btn_href: hubungiUrl,
+          variant: "dark",
+        });
+
+        mount("footer-container", "mountFooter", {
+          current_page: "pelatihan",
+          base_url: baseUrl,
+        });
       })();
     </script>
   </body>

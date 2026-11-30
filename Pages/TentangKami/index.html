@@ -3,10 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Teaching Factory JTI NOVA: layanan, mitra, produk, dan proyek berbasis industri dari Politeknik Negeri Jember."
-    />
     <title>jtinova - Tentang Kami</title>
 
     <script>
@@ -14,6 +10,7 @@
         var path = (window.location.pathname || "").replace(/\\/g, "/");
         var matches = path.match(/^(.*?)\/(Pages|api|Components)/);
         var base;
+
         if (matches) {
           base = matches[1];
         } else {
@@ -22,43 +19,29 @@
           base = base.replace(/[\/\\]+$/, "");
           if (base === "/" || base === "\\") base = "";
         }
+
         window.base_url = base;
         window.current_page = "tentang-kami";
-        document.write(
-          '<link rel="stylesheet" href="' + base + '/Style/style.css">',
-        );
+        document.write('<link rel="stylesheet" href="' + base + '/Style/style.css">');
       })();
     </script>
     <script src="../../Components/button.js"></script>
 
     <style>
-      html {
-        -webkit-text-size-adjust: 100%;
-      }
-      body {
-        overflow-x: clip;
-      }
-      img {
-        max-width: 100%;
-      }
+      html { -webkit-text-size-adjust: 100%; }
+      body { overflow-x: clip; }
+      img { max-width: 100%; }
 
       @media (prefers-reduced-motion: no-preference) {
-        html {
-          scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
       }
 
       .section {
         padding-top: var(--space-80);
         padding-bottom: var(--space-80);
       }
-      .section--soft {
-        background-color: var(--bg-soft);
-      }
-
-      #tentangkami {
-        scroll-margin-top: 80px;
-      }
+      .section--soft { background-color: var(--bg-soft); }
+      #tentangkami { scroll-margin-top: 80px; }
 
       .section__head {
         text-align: center;
@@ -121,10 +104,7 @@
         display: block;
         border-radius: var(--radius-card);
         background-color: var(--bg-gray);
-        transition:
-          opacity 0.5s ease,
-          transform 0.35s ease,
-          box-shadow 0.35s ease;
+        transition: opacity 0.5s ease, transform 0.35s ease, box-shadow 0.35s ease;
       }
 
       .adv-grid,
@@ -137,10 +117,7 @@
         padding: var(--space-24);
         border: 1px solid var(--border-default);
         box-shadow: none;
-        transition:
-          transform 0.25s ease,
-          border-color 0.25s ease,
-          box-shadow 0.25s ease;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       }
       .adv-card__icon {
         display: inline-flex;
@@ -169,42 +146,7 @@
         line-height: 1.5;
         color: var(--text-secondary);
       }
-      .adv-card__text.is-clamped {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 4;
-        line-clamp: 4;
-        overflow: hidden;
-      }
-      .adv-card__more {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: var(--space-12, 12px);
-        padding: 4px 0;
-        border: 0;
-        background: none;
-        font: inherit;
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--brand-primary);
-        cursor: pointer;
-      }
-      .adv-card__more[hidden] {
-        display: none;
-      }
-      .adv-card__more svg {
-        width: 14px;
-        height: 14px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-        transition: transform 0.25s ease;
-      }
-      .adv-card__more[aria-expanded="true"] svg {
-        transform: rotate(180deg);
-      }
-
+    
       .stat-card {
         padding: var(--space-24);
         text-align: center;
@@ -214,7 +156,7 @@
         font-size: 32px;
         font-weight: 700;
         color: var(--brand-primary);
-        font-variant-numeric: tabular-nums; /* lebar angka tetap saat dihitung naik */
+        font-variant-numeric: tabular-nums;
       }
       .stat-card__label {
         margin: 0;
@@ -222,21 +164,14 @@
         color: var(--text-secondary);
       }
 
-      img[data-src] {
-        opacity: 0;
-      }
+      img[data-src] { opacity: 0; }
       img[data-src].is-loaded,
-      img[data-src].is-error {
-        opacity: 1;
-      }
+      img[data-src].is-error { opacity: 1; }
 
-      .js-reveal {
-        opacity: 0;
-      }
+      .js-reveal { opacity: 0; }
       .js-reveal.is-visible {
         opacity: 1;
-        animation: reveal-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms)
-          backwards;
+        animation: reveal-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards;
       }
       @keyframes reveal-up {
         from {
@@ -263,9 +198,7 @@
         opacity: 0;
         transform: translateY(12px);
         pointer-events: none;
-        transition:
-          opacity 0.25s ease,
-          transform 0.25s ease;
+        transition: opacity 0.25s ease, transform 0.25s ease;
       }
       .to-top.is-shown {
         opacity: 1;
@@ -290,11 +223,8 @@
           border-color: var(--brand-slate);
           box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
         }
-        .adv-card__more:hover {
-          text-decoration: underline;
-        }
       }
-      .adv-card__more:focus-visible,
+
       .to-top:focus-visible {
         outline: 2px solid var(--brand-slate);
         outline-offset: 3px;
@@ -302,20 +232,14 @@
 
       .about > *,
       .adv-card,
-      .stat-card {
-        min-width: 0;
-      }
+      .stat-card { min-width: 0; }
 
       .section__title,
       .about__title,
-      .adv-card__title {
-        overflow-wrap: anywhere;
-      }
+      .adv-card__title { overflow-wrap: anywhere; }
 
       .adv-card__text,
-      .about__text {
-        overflow-wrap: break-word;
-      }
+      .about__text { overflow-wrap: break-word; }
 
       @media (max-width: 1280px) {
         .container {
@@ -334,19 +258,11 @@
           padding-top: 64px;
           padding-bottom: 64px;
         }
-        .section__head {
-          margin-bottom: 36px;
-        }
-        .about {
-          gap: 32px;
-        }
-        .about__image {
-          height: 280px;
-        }
+        .section__head { margin-bottom: 36px; }
+        .about { gap: 32px; }
+        .about__image { height: 280px; }
         .adv-grid,
-        .stat-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
+        .stat-grid { grid-template-columns: repeat(2, 1fr); }
       }
 
       @media (max-width: 768px) {
@@ -359,23 +275,15 @@
           padding-top: var(--space-48);
           padding-bottom: var(--space-48);
         }
-        .section__head {
-          margin-bottom: 28px;
-        }
-        .section__title {
-          font-size: 26px;
-        }
+        .section__head { margin-bottom: 28px; }
+        .section__title { font-size: 26px; }
         .about {
           grid-template-columns: 1fr;
           gap: 24px;
         }
-        .about__image {
-          height: 240px;
-        }
+        .about__image { height: 240px; }
         .adv-card,
-        .stat-card {
-          padding: 20px;
-        }
+        .stat-card { padding: 20px; }
         .to-top {
           right: 16px;
           bottom: 16px;
@@ -392,39 +300,25 @@
           padding-top: 40px;
           padding-bottom: 40px;
         }
-        .section__title {
-          font-size: 24px;
-        }
-        .about__image {
-          height: 200px;
-        }
-        .adv-grid {
-          grid-template-columns: 1fr;
-        }
+        .section__title { font-size: 24px; }
+        .about__image { height: 200px; }
+        .adv-grid { grid-template-columns: 1fr; }
         .stat-grid {
           grid-template-columns: repeat(2, 1fr);
           gap: var(--space-16);
         }
-        .stat-card {
-          padding: 16px 12px;
-        }
-        .stat-card__value {
-          font-size: 28px;
-        }
+        .stat-card { padding: 16px 12px; }
+        .stat-card__value { font-size: 28px; }
       }
 
       @media (max-width: 360px) {
-        .stat-grid {
-          grid-template-columns: 1fr;
-        }
+        .stat-grid { grid-template-columns: 1fr; }
       }
 
       @media (prefers-reduced-motion: reduce) {
         .adv-card,
         .about__image,
-        .to-top {
-          transition: none;
-        }
+        .to-top { transition: none; }
       }
     </style>
   </head>
@@ -439,52 +333,24 @@
         function makeSlide(id, title, description) {
           return {
             id: id,
-            image:
-              window.base_url +
-              "/Assets/images/Foto-Carousel/foto" +
-              id +
-              ".png",
+            image: window.base_url + "/Assets/images/Foto-Carousel/foto" + id + ".png",
             title: title,
             description: description,
             buttons: [
-              {
-                text: "Lihat Tentang Kami",
-                link: "#tentangkami",
-                variant: "primary",
-              },
+              { text: "Lihat Tentang Kami", link: "#tentangkami", variant: "primary" },
               { text: "Hubungi Kami", link: contactUrl, variant: "secondary" },
             ],
           };
         }
 
         window.carousel_slides = [
-          makeSlide(
-            1,
-            "Podcast\nJTI NOVA",
-            "Behind The Scene Podcast JTI NOVA",
-          ),
+          makeSlide(1, "Podcast\nJTI NOVA", "Behind The Scene Podcast JTI NOVA"),
           makeSlide(2, "Simulasi\nS-LEARN", "Pengujian Website S-LEARN."),
-          makeSlide(
-            3,
-            "Closing MBKM\nBatch 3",
-            "Kegiatan MBKM Batch 3 Ditutup dengan Liburan Ke Banyuwangi",
-          ),
+          makeSlide(3, "Closing MBKM\nBatch 3", "Kegiatan MBKM Batch 3 Ditutup dengan Liburan Ke Banyuwangi"),
           makeSlide(4, "Free\nTime", "Kegiatan Setelah Evaluasi Pertama."),
-          makeSlide(
-            5,
-            "Weekly\nMeet",
-            "Rapat Mingguan yang Dilaksanakan untuk Membahas Progres.",
-          ),
-          makeSlide(
-            6,
-            "Nurul Chotib\nMoU",
-            "Penandatanganan nota kesepahaman dan perjanjian kerja sama antara Politeknik Negeri Jember dengan Yayasan Nurul Chotib Al Qodiri Jember.",
-          ),
-          makeSlide(
-            7,
-            "Pelatihan\nGame Developer",
-            "Pelatihan Offline yang disediakan TEFA untuk usia dini.",
-          ),
+          makeSlide(5, "Weekly\nMeet", "Rapat Mingguan yang Dilaksanakan untuk Membahas Progres."),
+          makeSlide(6, "Nurul Chotib\nMoU", "Penandatanganan nota kesepahaman dan perjanjian kerja sama antara Politeknik Negeri Jember dengan Yayasan Nurul Chotib Al Qodiri Jember."),
+          makeSlide(7, "Pelatihan\nGame Developer", "Pelatihan Offline yang disediakan TEFA untuk usia dini."),
         ];
       })();
     </script>
@@ -492,12 +358,7 @@
 
     <section class="section" id="tentangkami">
       <div class="container about">
-        <img
-          class="about__image"
-          data-src="/Assets/images/foto_tentang_kami.jpg"
-          alt="Siapa Kami"
-          decoding="async"
-        />
+        <img class="about__image" data-src="/Assets/images/foto_tentang_kami.jpg" alt="Siapa Kami" decoding="async" />
         <div>
           <span class="about__eyebrow">TEACHING FACTORY</span>
           <h2 class="heading-3 about__title">Siapa Kami</h2>
@@ -521,9 +382,7 @@
       <div class="container">
         <div class="section__head">
           <h2 class="heading-2 section__title">Keunggulan Kami</h2>
-          <p class="section__subtitle">
-            Alasan mitra dan peserta memilih JTI NOVA
-          </p>
+          <p class="section__subtitle">Alasan mitra dan peserta memilih JTI NOVA</p>
         </div>
         <div class="adv-grid">
           <article class="card adv-card">
@@ -584,9 +443,7 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 18h6" />
                 <path d="M10 21h4" />
-                <path
-                  d="M12 3a6 6 0 0 0-3.6 10.8c.9.7 1.6 1.7 1.8 2.7h3.6c.2-1 .9-2 1.8-2.7A6 6 0 0 0 12 3z"
-                />
+                <path d="M12 3a6 6 0 0 0-3.6 10.8c.9.7 1.6 1.7 1.8 2.7h3.6c.2-1 .9-2 1.8-2.7A6 6 0 0 0 12 3z" />
               </svg>
             </span>
             <h3 class="label adv-card__title">Penelitian dan Pengembangan</h3>
@@ -632,12 +489,7 @@
     <div id="projectMarqueeContainer"></div>
     <div id="mitraMarqueeContainer"></div>
 
-    <button
-      type="button"
-      class="to-top"
-      id="toTop"
-      aria-label="Kembali ke atas"
-    >
+    <button type="button" class="to-top" id="toTop" aria-label="Kembali ke atas">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M6 15l6-6 6 6" />
       </svg>
@@ -645,115 +497,43 @@
 
     <script>
       window.cta_title = "Ingin berkolaborasi dengan JTI NOVA?";
-      window.cta_subtitle =
-        "Sampaikan kebutuhan Anda dan tim kami akan segera menghubungi.";
+      window.cta_subtitle = "Sampaikan kebutuhan Anda dan tim kami akan segera menghubungi.";
       window.cta_btn_text = "Hubungi Kami";
       window.cta_btn_href = window.base_url + "/Pages/HubungiKami/index.html";
       window.cta_variant = "dark";
     </script>
     <script src="../../Components/mitra.js"></script>
-
-    <style>
-      #projectMarqueeContainer .logo-marquee-section {
-        padding: 56px 0 36px;
-      }
-      #mitraMarqueeContainer .logo-marquee-section {
-        padding: 36px 0 64px;
-      }
-      .logo-marquee-section .logo-marquee__title {
-        font-size: 28px;
-        margin-bottom: 32px;
-      }
-
-      .logo-marquee-section .logo-marquee__wrapper {
-        padding: 10px 0;
-      }
-      .logo-marquee-section .logo-marquee__track {
-        gap: 96px;
-      }
-      .logo-marquee-section .logo-marquee__item {
-        height: 84px;
-        min-width: 120px;
-      }
-      .logo-marquee-section .logo-marquee__img {
-        max-width: 160px;
-        filter: grayscale(100%);
-        opacity: 0.65;
-        transition:
-          filter 0.25s ease,
-          opacity 0.25s ease,
-          transform 0.25s ease;
-      }
-      .logo-marquee-section .logo-marquee__item:hover .logo-marquee__img {
-        filter: none;
-        opacity: 1;
-        transform: scale(1.03);
-      }
-
-      @media (max-width: 768px) {
-        .logo-marquee-section .logo-marquee__title {
-          font-size: 22px;
-          margin-bottom: 24px;
-        }
-        .logo-marquee-section .logo-marquee__track {
-          gap: 56px;
-        }
-        .logo-marquee-section .logo-marquee__item {
-          height: 60px;
-          min-width: 90px;
-        }
-        .logo-marquee-section .logo-marquee__img {
-          max-width: 125px;
-        }
-      }
-    </style>
-
     <script src="../../Components/ctacontainer.js"></script>
     <script src="../../Components/footer.js"></script>
 
     <script>
       (function () {
-        var reduceMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var canObserve = "IntersectionObserver" in window;
 
         function setupImages() {
           document.querySelectorAll("img[data-src]").forEach(function (img) {
-            img.addEventListener("load", function () {
-              img.classList.add("is-loaded");
-            });
-            img.addEventListener("error", function () {
-              img.classList.add("is-error");
-            });
+            img.addEventListener("load", function () { img.classList.add("is-loaded"); });
+            img.addEventListener("error", function () { img.classList.add("is-error"); });
             img.src = window.base_url + img.getAttribute("data-src");
-            if (img.complete && img.naturalWidth)
-              img.classList.add("is-loaded");
+            if (img.complete && img.naturalWidth) img.classList.add("is-loaded");
           });
         }
 
         function setupReveal() {
           if (!canObserve || reduceMotion) return;
-          var targets = document.querySelectorAll(
-            ".about > *, .section__head, .adv-card, .stat-card",
-          );
+          var targets = document.querySelectorAll(".about > *, .section__head, .adv-card, .stat-card");
 
-          var io = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                e.target.classList.add("is-visible");
-                io.unobserve(e.target);
-              });
-            },
-            { threshold: 0.15 },
-          );
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              e.target.classList.add("is-visible");
+              io.unobserve(e.target);
+            });
+          }, { threshold: 0.15 });
 
           targets.forEach(function (el) {
-            var order = Array.prototype.indexOf.call(
-              el.parentElement.children,
-              el,
-            );
+            var order = Array.prototype.indexOf.call(el.parentElement.children, el);
             el.style.setProperty("--d", Math.min(order, 4) * 80 + "ms");
             el.classList.add("js-reveal");
             io.observe(el);
@@ -769,6 +549,7 @@
             var suffix = el.getAttribute("data-suffix") || "";
             var duration = 1400;
             var start = performance.now();
+
             (function frame(now) {
               var t = Math.min((now - start) / duration, 1);
               var eased = 1 - Math.pow(1 - t, 3);
@@ -777,71 +558,15 @@
             })(start);
           }
 
-          var io = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                run(e.target);
-                io.unobserve(e.target);
-              });
-            },
-            { threshold: 0.6 },
-          );
-          counters.forEach(function (el) {
-            io.observe(el);
-          });
-        }
-
-        function setupExpandableCards() {
-          var chevron =
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-
-          var items = Array.prototype.map.call(
-            document.querySelectorAll(".adv-card__text"),
-            function (text, i) {
-              text.id = text.id || "adv-text-" + i;
-              var btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "adv-card__more";
-              btn.setAttribute("aria-expanded", "false");
-              btn.setAttribute("aria-controls", text.id);
-              btn.innerHTML = "<span>Selengkapnya</span>" + chevron;
-              text.after(btn);
-
-              btn.addEventListener("click", function () {
-                var open = btn.getAttribute("aria-expanded") !== "true";
-                btn.setAttribute("aria-expanded", String(open));
-                btn.firstChild.textContent = open
-                  ? "Lebih sedikit"
-                  : "Selengkapnya";
-                text.classList.toggle("is-clamped", !open);
-              });
-              return { text: text, btn: btn };
-            },
-          );
-
-          function measure() {
-            items.forEach(function (it) {
-              if (it.btn.getAttribute("aria-expanded") === "true") return;
-              it.text.classList.add("is-clamped");
-              var overflowing = it.text.scrollHeight > it.text.clientHeight + 1;
-              it.btn.hidden = !overflowing;
-              if (!overflowing) it.text.classList.remove("is-clamped");
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              run(e.target);
+              io.unobserve(e.target);
             });
-          }
+          }, { threshold: 0.6 });
 
-          var queued = false;
-          window.addEventListener("resize", function () {
-            if (queued) return;
-            queued = true;
-            requestAnimationFrame(function () {
-              queued = false;
-              measure();
-            });
-          });
-          measure();
-          if (document.fonts && document.fonts.ready)
-            document.fonts.ready.then(measure);
+          counters.forEach(function (el) { io.observe(el); });
         }
 
         function setupBackToTop() {
@@ -849,18 +574,14 @@
           if (!btn) return;
           var ticking = false;
 
-          window.addEventListener(
-            "scroll",
-            function () {
-              if (ticking) return;
-              ticking = true;
-              requestAnimationFrame(function () {
-                btn.classList.toggle("is-shown", window.scrollY > 600);
-                ticking = false;
-              });
-            },
-            { passive: true },
-          );
+          window.addEventListener("scroll", function () {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(function () {
+              btn.classList.toggle("is-shown", window.scrollY > 600);
+              ticking = false;
+            });
+          }, { passive: true });
 
           btn.addEventListener("click", function () {
             window.scrollTo({ top: 0 });
@@ -870,7 +591,6 @@
         setupImages();
         setupReveal();
         setupCounters();
-        setupExpandableCards();
         setupBackToTop();
       })();
     </script>

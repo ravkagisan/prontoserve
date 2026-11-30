@@ -1,267 +1,529 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>jtinova - Pelatihan</title>
 
-    <link rel="stylesheet" href="../../Style/style.css">
+    <link rel="stylesheet" href="../../Style/style.css" />
 
     <style>
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        overflow-x: clip;
+        margin: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
         html {
-            -webkit-text-size-adjust: 100%;
+          scroll-behavior: smooth;
+        }
+      }
+
+      [id] {
+        scroll-margin-top: 96px;
+      }
+
+      .tab:focus-visible,
+      .link-silabus:focus-visible,
+      .to-top:focus-visible {
+        outline: 2px solid var(--brand-teal, #0d9488);
+        outline-offset: 2px;
+      }
+
+      .section {
+        padding-top: var(--space-48, 48px);
+        padding-bottom: var(--space-48, 48px);
+        box-sizing: border-box;
+        width: 100%;
+      }
+
+      .section--soft {
+        background-color: var(--bg-soft, #eef3f7);
+      }
+
+      .section__head {
+        text-align: center;
+        margin-bottom: var(--space-24, 24px);
+      }
+
+      .section__title {
+        margin: 0;
+        color: var(--brand-primary, #0f294a);
+        font-size: clamp(22px, 3vw, 24px);
+      }
+
+      .section__subtitle {
+        margin: var(--space-8, 8px) 0 0;
+        font-size: clamp(12px, 1.5vw, 13px);
+        color: var(--text-secondary, #64748b);
+      }
+
+      .catalog-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-24, 24px);
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .catalog-item {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-8, 8px);
+        flex: 0 1 calc((100% - 2 * var(--space-24, 24px)) / 3);
+        min-width: 0;
+      }
+
+      .catalog-item > :first-child {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .link-silabus.link-silabus {
+        flex-shrink: 0;
+      }
+
+      #katalog-grid .card .card__actions,
+      #katalog-grid .card .card-actions,
+      #katalog-grid .card .card__footer,
+      #katalog-grid .card [class*="action"] {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: auto;
+      }
+
+      #katalog-grid .card [class*="img"],
+      #katalog-grid .card [class*="image"],
+      #katalog-grid .card [class*="media"] {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+      }
+
+      #katalog-grid .card img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: cover;
+        display: block;
+        border-radius: 8px;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 880px;
+        margin: 0 auto var(--space-24, 24px);
+        gap: var(--space-8, 8px);
+      }
+
+      .tab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+        height: 100%;
+        padding: 10px 16px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--brand-primary, #0f294a);
+        background-color: var(--bg-white, #ffffff);
+        border: 1px solid var(--border-default, #e2e8f0);
+        border-radius: var(--radius-input, 8px);
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .tab:hover {
+        border-color: var(--brand-teal, #0d9488);
+      }
+
+      .tab[aria-selected="true"] {
+        color: var(--bg-white, #ffffff);
+        background-color: var(--brand-primary, #0f294a);
+        border-color: var(--brand-primary, #0f294a);
+      }
+
+      .syllabus__heading {
+        margin: 0 auto var(--space-16, 16px);
+        max-width: 880px;
+        font-size: 15px;
+        color: var(--brand-primary, #0f294a);
+      }
+
+      .syllabus {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-8, 8px);
+        max-width: 880px;
+        margin: 0 auto;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .syllabus__row {
+        display: grid;
+        grid-template-columns: 120px 180px 1fr;
+        align-items: center;
+        gap: var(--space-16, 16px);
+        padding: var(--space-16, 16px) var(--space-24, 24px);
+        border: 1px solid var(--border-default, #e2e8f0);
+        border-radius: var(--radius-input, 8px);
+        background-color: var(--bg-white, #ffffff);
+        font-size: 12px;
+        box-sizing: border-box;
+        width: 100%;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .syllabus__row:hover {
+        border-color: var(--brand-teal, #0d9488);
+        box-shadow: 0 2px 8px rgba(15, 41, 74, 0.08);
+      }
+
+      .syllabus__no {
+        color: var(--text-secondary, #64748b);
+        font-weight: 600;
+      }
+
+      .syllabus__topic {
+        margin: 0;
+        font-weight: 700;
+        color: var(--text-primary, #0f172a);
+        overflow-wrap: anywhere;
+      }
+
+      .syllabus__sum {
+        margin: 0;
+        color: var(--text-secondary, #64748b);
+        overflow-wrap: break-word;
+      }
+
+      .schedule {
+        overflow-x: auto;
+        border: 1px solid var(--border-default, #e2e8f0);
+        border-radius: var(--radius-input, 8px);
+        background-color: var(--bg-white, #ffffff);
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .schedule table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        min-width: 600px;
+      }
+
+      .schedule th {
+        padding: var(--space-16, 16px) var(--space-24, 24px);
+        background-color: var(--brand-primary, #0f294a);
+        color: var(--bg-white, #ffffff);
+        font-weight: 600;
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      .schedule td {
+        padding: var(--space-16, 16px) var(--space-24, 24px);
+        border-top: 1px solid var(--border-default, #e2e8f0);
+        color: var(--text-primary, #0f172a);
+        overflow-wrap: anywhere;
+      }
+
+      .schedule tbody tr {
+        transition: background-color 0.2s ease;
+      }
+
+      .schedule tbody tr:hover {
+        background-color: var(--bg-soft, #eef3f7);
+      }
+
+      .instr-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-24, 24px);
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .to-top {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        color: var(--bg-white, #ffffff);
+        background-color: var(--brand-primary, #0f294a);
+        border: 0;
+        border-radius: 50%;
+        box-shadow: 0 4px 12px rgba(15, 41, 74, 0.25);
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px);
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease,
+          visibility 0.25s;
+      }
+
+      .to-top.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      @keyframes muncul {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
         }
 
-        body {
-            overflow-x: clip;
-            margin: 0;
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .catalog-item,
+      .syllabus__row {
+        animation: muncul 0.3s ease both;
+        animation-delay: calc(var(--i, 0) * 60ms);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .catalog-item,
+        .syllabus__row {
+          animation: none;
         }
 
-        @media (prefers-reduced-motion: no-preference) {
-            html {
-                scroll-behavior: smooth;
-            }
+        .to-top,
+        .tab,
+        .syllabus__row,
+        .schedule tbody tr {
+          transition: none;
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .container {
+          padding-left: 40px;
+          padding-right: 40px;
         }
 
-        [id] {
-            scroll-margin-top: 96px;
+        .catalog-item {
+          flex: 0 1 calc((100% - 20px) / 2);
         }
-
-        .section {
-            padding-top: var(--space-48, 48px);
-            padding-bottom: var(--space-48, 48px);
-            box-sizing: border-box;
-            width: 100%;
+        .instr-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
         }
+      }
 
-        .section--soft {
-            background-color: var(--bg-soft, #eef3f7);
-        }
-
-        .section__head {
-            text-align: center;
-            margin-bottom: var(--space-24, 24px);
-        }
-
-        .section__title {
-            margin: 0;
-            color: var(--brand-primary, #0f294a);
-            font-size: clamp(22px, 3vw, 24px);
-        }
-
-        .section__subtitle {
-            margin: var(--space-8, 8px) 0 0;
-            font-size: clamp(12px, 1.5vw, 13px);
-            color: var(--text-secondary, #64748b);
-        }
-
-        .catalog-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: var(--space-24, 24px);
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .syllabus {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-8, 8px);
-            max-width: 880px;
-            margin: 0 auto;
-            width: 100%;
-            box-sizing: border-box;
+      @media (max-width: 768px) {
+        .container {
+          padding-left: 24px;
+          padding-right: 24px;
         }
 
         .syllabus__row {
-            display: grid;
-            grid-template-columns: 120px 180px 1fr;
-            align-items: center;
-            gap: var(--space-16, 16px);
-            padding: var(--space-16, 16px) var(--space-24, 24px);
-            border: 1px solid var(--border-default, #e2e8f0);
-            border-radius: var(--radius-input, 8px);
-            background-color: var(--bg-white, #ffffff);
-            font-size: 12px;
-            box-sizing: border-box;
-            width: 100%;
+          grid-template-columns: 1fr;
+          gap: 6px;
+          padding: 16px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          padding-left: 16px;
+          padding-right: 16px;
         }
 
-        .syllabus__no {
-            color: var(--text-secondary, #64748b);
-            font-weight: 600;
+        .catalog-item {
+          flex: 0 1 100%;
+        }
+        .instr-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
         }
 
-        .syllabus__topic {
-            margin: 0;
-            font-weight: 700;
-            color: var(--text-primary, #0f172a);
-            overflow-wrap: anywhere;
-        }
-
-        .syllabus__sum {
-            margin: 0;
-            color: var(--text-secondary, #64748b);
-            overflow-wrap: break-word;
+        .section {
+          padding-top: 36px;
+          padding-bottom: 36px;
         }
 
         .schedule {
-            overflow-x: auto;
-            border: 1px solid var(--border-default, #e2e8f0);
-            border-radius: var(--radius-input, 8px);
-            background-color: var(--bg-white, #ffffff);
-            width: 100%;
-            box-sizing: border-box;
+          border: 0;
+          background: none;
+          overflow: visible;
         }
 
         .schedule table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12px;
-            min-width: 600px;
+          min-width: 0;
         }
 
-        .schedule th {
-            padding: var(--space-16, 16px) var(--space-24, 24px);
-            background-color: var(--brand-primary, #0f294a);
-            color: var(--bg-white, #ffffff);
-            font-weight: 600;
-            text-align: left;
-            white-space: nowrap;
+        .schedule thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+        }
+
+        .schedule tbody tr {
+          display: block;
+          margin-bottom: var(--space-16, 16px);
+          border: 1px solid var(--border-default, #e2e8f0);
+          border-radius: var(--radius-input, 8px);
+          background-color: var(--bg-white, #ffffff);
         }
 
         .schedule td {
-            padding: var(--space-16, 16px) var(--space-24, 24px);
-            border-top: 1px solid var(--border-default, #e2e8f0);
-            color: var(--text-primary, #0f172a);
-            overflow-wrap: anywhere;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: var(--space-16, 16px);
+          padding: 10px 16px;
+          border-top: 0;
+          text-align: right;
         }
 
-        .instr-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: var(--space-24, 24px);
-            width: 100%;
-            box-sizing: border-box;
+        .schedule td::before {
+          content: attr(data-label);
+          flex-shrink: 0;
+          font-weight: 600;
+          text-align: left;
+          color: var(--text-secondary, #64748b);
         }
-
-        .instr-link {
-            display: block;
-            color: inherit;
-            text-decoration: none;
-            border-radius: var(--radius-card, 12px);
-            min-width: 0;
-        }
-
-        .instr-link:focus-visible {
-            outline: 2px solid var(--brand-teal, #0d9488);
-            outline-offset: 3px;
-        }
-
-        @media (max-width: 1024px) {
-            .container {
-                padding-left: 40px;
-                padding-right: 40px;
-            }
-
-            .catalog-grid,
-            .instr-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding-left: 24px;
-                padding-right: 24px;
-            }
-
-            .syllabus__row {
-                grid-template-columns: 1fr;
-                gap: 6px;
-                padding: 16px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .container {
-                padding-left: 16px;
-                padding-right: 16px;
-            }
-
-            .catalog-grid,
-            .instr-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            .section {
-                padding-top: 36px;
-                padding-bottom: 36px;
-            }
-        }
+      }
     </style>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <div id="navbar-container"></div>
-
     <div id="carousel-container"></div>
 
     <section class="section" id="katalog">
-        <div class="container">
-            <div class="section__head">
-                <h2 class="heading-2 section__title">Katalog Pelatihan</h2>
-                <p class="section__subtitle">Pilih program sesuai kebutuhan Anda</p>
-            </div>
-            <div class="catalog-grid" id="katalog-grid"></div>
+      <div class="container">
+        <div class="section__head">
+          <h2 class="heading-2 section__title">Katalog Pelatihan</h2>
+          <p class="section__subtitle">Pilih program sesuai kebutuhan Anda</p>
         </div>
+
+        <div class="catalog-grid" id="katalog-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="silabus">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="heading-2 section__title">Silabus Pelatihan</h2>
+          <p class="section__subtitle">
+            Pilih pelatihan untuk melihat materi di setiap pertemuan
+          </p>
+        </div>
+        <div
+          class="tabs"
+          id="silabus-tabs"
+          role="tablist"
+          aria-label="Pilih pelatihan"
+        ></div>
+        <h3 class="syllabus__heading" id="silabus-judul"></h3>
+        <div
+          class="syllabus"
+          id="silabus-daftar"
+          role="tabpanel"
+          aria-live="polite"
+        ></div>
+      </div>
     </section>
 
     <section class="section" id="jadwal">
-        <div class="container">
-            <div class="section__head">
-                <h2 class="heading-2 section__title">Jadwal Pelatihan</h2>
-                <p class="section__subtitle">Konfirmasi dibuka hingga satu minggu sebelum kelas dimulai</p>
-            </div>
-            <div class="schedule">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Tanggal</th>
-                            <th>Pelatihan</th>
-                            <th>Instruktur</th>
-                            <th>Kuota</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="jadwal-tbody"></tbody>
-                </table>
-            </div>
+      <div class="container">
+        <div class="section__head">
+          <h2 class="heading-2 section__title">Jadwal Pelatihan</h2>
+          <p class="section__subtitle">
+            Konfirmasi dibuka hingga satu minggu sebelum kelas dimulai
+          </p>
         </div>
+        <div class="schedule">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Pelatihan</th>
+                <th>Instruktur</th>
+                <th>Kuota</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="jadwal-tbody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <section class="section section--soft" id="instruktur">
-        <div class="container">
-            <div class="section__head">
-                <h2 class="heading-2 section__title">Profil Instruktur</h2>
-                <p class="section__subtitle">Dibimbing oleh dosen dan praktisi berpengalaman</p>
-            </div>
-            <div class="instr-grid" id="instruktur-grid"></div>
+      <div class="container">
+        <div class="section__head">
+          <h2 class="heading-2 section__title">Profil Instruktur</h2>
+          <p class="section__subtitle">
+            Dibimbing oleh dosen dan praktisi berpengalaman
+          </p>
         </div>
+        <div class="instr-grid" id="instruktur-grid"></div>
+      </div>
     </section>
-    
+
     <div id="cta-container"></div>
     <div id="footer-container"></div>
 
+    <button
+      type="button"
+      class="to-top"
+      id="to-top"
+      aria-label="Kembali ke atas"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
+
     <script>
-        window.current_page = 'pelatihan';
-        window.navbar_autorender = false;
-        window.carousel_autorender = false;
-        window.footer_autorender = false;
+      window.current_page = "pelatihan";
+      window.navbar_autorender = false;
+      window.carousel_autorender = false;
+      window.footer_autorender = false;
     </script>
 
     <script src="../../Components/ctacontainer.js"></script>
@@ -272,277 +534,509 @@
     <script src="../../Components/footer.js"></script>
 
     <script>
-        (function () {
-            "use strict";
+      (function () {
+        "use strict";
 
-            var baseUrl = (typeof window.baseUrl === 'string') ? window.baseUrl : '../..';
-            var imagesUrl = baseUrl + '/Assets/images/';
+        var baseUrl =
+          typeof window.baseUrl === "string" ? window.baseUrl : "../..";
+        var imagesUrl = baseUrl + "/Assets/images/";
+        var halamanKontak = baseUrl + "/Pages/HubungiKami/index.html";
 
-            var katalog = [
-                {
-                    id: 1,
-                    judul: "Coding Camp Special Holiday Scratch for Kids",
-                    badge: "Sertifikasi",
-                    deskripsi: "Membuat Animasi & Game Sederhana dengan Block Koding SCRATCH.",
-                    tanggal: "23-25 Juni 2025",
-                    mode: "Tatap muka",
-                    kuota: "Terbatas",
-                    instruktur: "Reza Putra Pradana, S.Kom., M.T",
-                    gambar: "Foto-Pelatihan/foto1.jpg",
-                    silabus: [
-                        { pertemuan: "Pertemuan 1", materi: "Dasar HTML & CSS", ringkasan: "Struktur halaman, styling, dan layout responsif" },
-                        { pertemuan: "Pertemuan 2", materi: "JavaScript Dasar", ringkasan: "Variabel, fungsi, DOM, dan event" },
-                        { pertemuan: "Pertemuan 3", materi: "Backend & Database", ringkasan: "PHP, REST API, dan pengelolaan database" },
-                        { pertemuan: "Proyek Akhir", materi: "Proyek Akhir", ringkasan: "Integrasi, penyajian, dan presentasi" }
-                    ]
+        var katalog = [
+          {
+            id: 1,
+            judul: "Coding Camp Special Holiday Scratch for Kids",
+            badge: "Sertifikasi",
+            deskripsi:
+              "Membuat Animasi & Game Sederhana dengan Block Koding SCRATCH.",
+            tanggal: "23-25 Juni 2025",
+            mode: "Tatap muka",
+            kuota: "Terbatas",
+            instruktur: "Reza Putra Pradana, S.Kom., M.T",
+            gambar: "Foto-Pelatihan/foto1.jpg",
+            silabus: [
+              {
+                pertemuan: "Pertemuan 1",
+                materi: "Dasar Scratch & Block Coding",
+                ringkasan:
+                  "Mengenal Scratch, sprite, backdrop, block coding, motion, looks, dan membuat animasi sederhana",
+              },
+              {
+                pertemuan: "Pertemuan 2",
+                materi: "Animasi & Interaksi",
+                ringkasan:
+                  "Event, sound, control, conditional sederhana, serta membuat karakter yang dapat bergerak dan merespons input",
+              },
+              {
+                pertemuan: "Pertemuan 3",
+                materi: "Membuat Game Sederhana",
+                ringkasan:
+                  "Variabel, score, collision sederhana, timer/life, dan menyusun mekanisme permainan",
+              },
+              {
+                pertemuan: "Proyek Akhir",
+                materi: "Proyek Game Scratch",
+                ringkasan:
+                  "Mengintegrasikan materi menjadi animasi atau game sederhana dan mempresentasikan hasilnya",
+              },
+            ],
+          },
+          {
+            id: 2,
+            judul: "Coding Camp Special Holiday Merangkai Arduino",
+            badge: "Sertifikasi",
+            deskripsi:
+              "Merangkai Komponen & Membuat Proyek Sederhana dengan Arduino.",
+            tanggal: "30 Juni - 2 Juli 2025",
+            mode: "Tatap muka",
+            kuota: "Terbatas",
+            instruktur: "Beni Widiawan, S.ST, MT",
+            gambar: "Foto-Pelatihan/foto2.jpg",
+            silabus: [
+              {
+                pertemuan: "Pertemuan 1",
+                materi: "Pengenalan Arduino & PictoBlox",
+                ringkasan:
+                  "Mengenal Arduino, komponen dasar, koneksi, dan dasar coding dengan PictoBlox",
+              },
+              {
+                pertemuan: "Pertemuan 2",
+                materi: "Sensor & Output Arduino",
+                ringkasan:
+                  "Menggunakan LED, buzzer, sensor, dan membuat rangkaian sederhana",
+              },
+              {
+                pertemuan: "Pertemuan 3",
+                materi: "Integrasi Arduino & PictoBlox",
+                ringkasan:
+                  "Menggabungkan sensor, output, dan program menjadi sebuah sistem sederhana",
+              },
+              {
+                pertemuan: "Proyek Akhir",
+                materi: "Proyek Arduino Sederhana",
+                ringkasan:
+                  "Merancang, merakit, menguji, dan mempresentasikan proyek",
+              },
+            ],
+          },
+        ];
+
+        var instruktur = [
+          {
+            id: 1,
+            nama: "Reza Putra Pradana, S.Kom., M.T",
+            peran: "Scratch",
+            foto: "Foto-Instruktur/foto1.jpg",
+          },
+          {
+            id: 2,
+            nama: "Beni Widiawan, S.ST, MT",
+            peran: "Pictoblox",
+            foto: "Foto-Instruktur/foto2.jpg",
+          },
+          {
+            id: 3,
+            nama: "Muhammad Beni Fajri, S. Tr.Kom",
+            peran: "Microsoft",
+            foto: "Foto-Instruktur/foto3.jpg",
+          },
+          {
+            id: 4,
+            nama: "Ely Mulyadi, SE, M.Kom",
+            peran: "DM",
+            foto: "Foto-Instruktur/foto4.jpg",
+          },
+          {
+            id: 5,
+            nama: "Egy Raka Tiony, A.Md",
+            peran: "Video Content Creator",
+            foto: "Foto-Instruktur/foto5.jpg",
+          },
+        ];
+
+        var jadwal = katalog.slice(0, 3);
+
+        function buatSlide(id, title, description) {
+          return {
+            id: id,
+            image: imagesUrl + "Foto-Carousel/foto" + id + ".png",
+            title: title,
+            description: description,
+            buttons: [
+              { text: "Lihat Katalog", link: "#katalog", variant: "primary" },
+              {
+                text: "Hubungi Kami",
+                link: halamanKontak,
+                variant: "outline-white",
+              },
+            ],
+          };
+        }
+
+        var carouselSlides = [
+          buatSlide(
+            3,
+            "Closing MBKM\nBatch 3",
+            "Kegiatan MBKM Batch 3 Ditutup dengan Liburan Ke Banyuwangi",
+          ),
+          buatSlide(
+            1,
+            "Podcast\nJTI NOVA",
+            "Behind The Scene Podcast JTI NOVA.",
+          ),
+          buatSlide(2, "Simulasi\nS-LEARN", "Pengujian Website S-LEARN."),
+          buatSlide(4, "Free\nTime", "Kegiatan Setelah Evaluasi Pertama."),
+          buatSlide(
+            5,
+            "Weekly\nMeet",
+            "Rapat Mingguan yang Dilaksanakan untuk Membahas Progres.",
+          ),
+          buatSlide(
+            6,
+            "Nurul Chotib\nMoU",
+            "Penandatanganan nota kesepahaman dan perjanjian kerja sama antara Politeknik Negeri Jember dengan Yayasan Nurul Chotib Al Qodiri Jember.",
+          ),
+          buatSlide(
+            7,
+            "Pelatihan\nGame Developer",
+            "Pelatihan Offline yang disediakan TEFA untuk usia dini.",
+          ),
+        ];
+
+        var state = {
+          silabusId: katalog[0].id,
+        };
+
+        function $(id) {
+          return document.getElementById(id);
+        }
+
+        function escapeHtml(teks) {
+          return String(teks)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function cariKursus(id) {
+          for (var i = 0; i < katalog.length; i++) {
+            if (katalog[i].id === id) return katalog[i];
+          }
+          return katalog[0];
+        }
+
+        function pasangKomponen(idContainer, namaFungsi, opsi) {
+          var el = $(idContainer);
+          if (el && typeof window[namaFungsi] === "function") {
+            window[namaFungsi](el, opsi);
+          }
+        }
+
+        function renderKatalog() {
+          var grid = $("katalog-grid");
+          if (!grid) return;
+
+          if (typeof window.renderCard !== "function") {
+            grid.innerHTML =
+              '<p class="empty-state">Katalog belum dapat ditampilkan. Muat ulang halaman.</p>';
+            return;
+          }
+
+          grid.innerHTML = katalog
+            .map(function (kursus, i) {
+              var kartu = window.renderCard({
+                variant: "training",
+                title: kursus.judul,
+                description: kursus.deskripsi,
+                category: kursus.badge,
+                image: imagesUrl + kursus.gambar,
+                extra_info: [
+                  "Jadwal: " + kursus.tanggal,
+                  "Mode: " + kursus.mode,
+                ],
+                button_config: {
+                  variant: "primary",
+                  text: "Lihat Detail",
+                  href:
+                    baseUrl +
+                    "/Pages/Pelatihan/Detail/DetailPelatihan/index.html?id=" +
+                    kursus.id,
                 },
-                {
-                    id: 2,
-                    judul: "Coding Camp Special Holiday Merangkai Arduino",
-                    badge: "Sertifikasi",
-                    deskripsi: "Merangkai Komponen & Membuat Proyek Sederhana dengan Arduino.",
-                    tanggal: "30 Juni - 2 Juli 2025",
-                    mode: "Tatap muka",
-                    kuota: "Terbatas",
-                    instruktur: "Beni Widiawan, S.ST, MT",
-                    gambar: "Foto-Pelatihan/foto2.jpg",
-                    silabus: [
-                        { pertemuan: "Pertemuan 1", materi: "Dasar UI/UX", ringkasan: "Prinsip desain dan alur kerja desainer" },
-                        { pertemuan: "Pertemuan 2", materi: "Riset & Wireframe", ringkasan: "User persona, user flow, dan wireframe" },
-                        { pertemuan: "Pertemuan 3", materi: "Desain Visual", ringkasan: "Komponen, warna, tipografi, dan design system" },
-                        { pertemuan: "Proyek Akhir", materi: "Prototipe", ringkasan: "Prototipe interaktif dan uji kegunaan" }
-                    ]
+              });
+
+              var tombolSilabusHtml =
+                typeof window.renderButton === "function"
+                  ? window.renderButton({
+                      variant: "outline",
+                      text: "Lihat silabus",
+                      type: "button",
+                      size: "sm",
+                    })
+                  : '<button type="button">Lihat silabus</button>';
+
+              var wrapTombol = document.createElement("div");
+              wrapTombol.innerHTML = tombolSilabusHtml;
+              var elTombolSilabus = wrapTombol.firstElementChild;
+              if (elTombolSilabus) {
+                elTombolSilabus.setAttribute("data-silabus", kursus.id);
+                elTombolSilabus.classList.add("link-silabus");
+              }
+              var tombolSilabus = elTombolSilabus
+                ? elTombolSilabus.outerHTML
+                : "";
+
+              var temp = document.createElement("div");
+              temp.innerHTML = kartu;
+
+              var aksiEl = temp.querySelector(
+                '.card__actions, .card-actions, .card__footer, [class*="action"], [class*="btn-group"]',
+              );
+              if (aksiEl) {
+                aksiEl.insertAdjacentHTML("beforeend", tombolSilabus);
+                kartu = temp.innerHTML;
+              } else {
+                var tombolUtama = temp.querySelector(
+                  "a.btn, button.btn, .btn, a[href*='DetailPelatihan']",
+                );
+                if (tombolUtama && tombolUtama.parentElement) {
+                  tombolUtama.insertAdjacentHTML("afterend", tombolSilabus);
+                  kartu = temp.innerHTML;
+                } else {
+                  kartu += tombolSilabus;
                 }
-            ];
+              }
 
-            var instruktur = [
-                { id: 1, nama: "Reza Putra Pradana, S.Kom., M.T", peran: "SCRACTH", foto: "Foto-Instruktur/foto1.jpg" },
-                { id: 2, nama: "Beni Widiawan, S.ST, MT", peran: "Pictoblox", foto: "Foto-Instruktur/foto2.jpg" },
-                { id: 3, nama: "Muhammad Beni Fajri, S. Tr.Kom", peran: "Micosoft", foto: "Foto-Instruktur/foto3.jpg" },
-                { id: 4, nama: "Ely Mulyadi, SE, M.Kom", peran: "DM", foto: "Foto-Instruktur/foto4.jpg" },
-                { id: 5, nama: "Egy Raka Tiony, A.Md", peran: "Video Content Creator", foto: "Foto-Instruktur/foto5.jpg" }
-            ];
+              return (
+                '<div class="catalog-item" data-id="' +
+                kursus.id +
+                '" style="--i:' +
+                i +
+                '">' +
+                kartu +
+                "</div>"
+              );
+            })
+            .join("");
+        }
 
-            var jadwal = katalog.slice(0, 3);
+        function renderTabSilabus() {
+          var tabs = $("silabus-tabs");
+          if (!tabs) return;
 
-            var silabusById = {};
-            katalog.forEach(function (kursus) {
-                silabusById[kursus.id] = {
-                    judul: kursus.judul,
-                    baris: kursus.silabus
-                };
+          tabs.innerHTML = katalog
+            .map(function (k) {
+              return (
+                '<button type="button" role="tab" class="tab" id="tab-' +
+                k.id +
+                '" data-tab="' +
+                k.id +
+                '" aria-controls="silabus-daftar" aria-selected="false" tabindex="-1">' +
+                escapeHtml(k.judul) +
+                "</button>"
+              );
+            })
+            .join("");
+        }
+
+        function renderSilabus(kursusId) {
+          var judulEl = $("silabus-judul");
+          var daftarEl = $("silabus-daftar");
+          if (!judulEl || !daftarEl) return;
+
+          var kursus = cariKursus(kursusId);
+          state.silabusId = kursus.id;
+
+          var tabs = document.querySelectorAll("#silabus-tabs .tab");
+          for (var t = 0; t < tabs.length; t++) {
+            var aktif = Number(tabs[t].getAttribute("data-tab")) === kursus.id;
+            tabs[t].setAttribute("aria-selected", String(aktif));
+            tabs[t].setAttribute("tabindex", aktif ? "0" : "-1");
+          }
+          daftarEl.setAttribute("aria-labelledby", "tab-" + kursus.id);
+
+          judulEl.textContent = "Silabus: " + kursus.judul;
+          daftarEl.textContent = "";
+
+          kursus.silabus.forEach(function (item, i) {
+            var baris = document.createElement("div");
+            baris.className = "syllabus__row";
+            baris.style.setProperty("--i", i);
+
+            var no = document.createElement("span");
+            no.className = "syllabus__no";
+            no.textContent = item.pertemuan;
+
+            var topik = document.createElement("p");
+            topik.className = "syllabus__topic";
+            topik.textContent = item.materi;
+
+            var ringkasan = document.createElement("p");
+            ringkasan.className = "syllabus__sum";
+            ringkasan.textContent = item.ringkasan;
+
+            baris.appendChild(no);
+            baris.appendChild(topik);
+            baris.appendChild(ringkasan);
+            daftarEl.appendChild(baris);
+          });
+        }
+
+        function renderJadwal() {
+          var tbody = $("jadwal-tbody");
+          if (!tbody || typeof window.renderButton !== "function") return;
+
+          tbody.innerHTML = jadwal
+            .map(function (item) {
+              var btnHtml = window.renderButton({
+                variant: "primary",
+                text: "Daftar",
+                href: halamanKontak,
+                size: "sm",
+              });
+
+              return (
+                "<tr>" +
+                '<td data-label="Tanggal">' +
+                escapeHtml(item.tanggal) +
+                "</td>" +
+                '<td data-label="Pelatihan">' +
+                escapeHtml(item.judul) +
+                "</td>" +
+                '<td data-label="Instruktur">' +
+                escapeHtml(item.instruktur) +
+                "</td>" +
+                '<td data-label="Kuota">' +
+                escapeHtml(item.kuota) +
+                "</td>" +
+                '<td data-label="Aksi">' +
+                btnHtml +
+                "</td>" +
+                "</tr>"
+              );
+            })
+            .join("");
+        }
+
+        function renderInstruktur() {
+          var grid = $("instruktur-grid");
+          if (!grid || typeof window.renderCard !== "function") return;
+
+          grid.innerHTML = instruktur
+            .map(function (orang) {
+              return window.renderCard({
+                variant: "team",
+                title: orang.nama,
+                subtitle: orang.peran,
+                image: imagesUrl + orang.foto,
+                href:
+                  baseUrl +
+                  "/Pages/Pelatihan/Detail/DetailInstruktur/index.html?id=" +
+                  orang.id,
+              });
+            })
+            .join("");
+        }
+
+        function pasangInteraksi() {
+          var grid = $("katalog-grid");
+          var tabs = $("silabus-tabs");
+          var tombolAtas = $("to-top");
+
+          if (grid) {
+            grid.addEventListener("click", function (e) {
+              var tombol = e.target.closest("[data-silabus]");
+              if (!tombol) return;
+              renderSilabus(Number(tombol.getAttribute("data-silabus")));
+              $("silabus").scrollIntoView();
+              var tabAktif = $("tab-" + state.silabusId);
+              if (tabAktif) tabAktif.focus({ preventScroll: true });
+            });
+          }
+
+          if (tabs) {
+            tabs.addEventListener("click", function (e) {
+              var tab = e.target.closest("[data-tab]");
+              if (tab) renderSilabus(Number(tab.getAttribute("data-tab")));
             });
 
-            var carouselSlides = [
-                {
-                    id: 1,
-                    image: imagesUrl + "Foto-Carousel/foto1.png",
-                    title: "Podcast\nJTI NOVA",
-                    description: "Behind The Scene Podcast JTI NOVA.",
-                    buttons: [
-                        { text: "Lihat Katalog", link: "#katalog", variant: "primary" },
-                        { text: "Hubungi Kami", link: baseUrl + "/Pages/HubungiKami/index.html", variant: "outline-white" }
-                    ]
-                },
-                {
-                    id: 2,
-                    image: imagesUrl + "Foto-Carousel/foto2.png",
-                    title: "Simulasi\nS-LEARN",
-                    description: "Pengujian Website S-LEARN.",
-                    buttons: [
-                        { text: "Lihat Katalog", link: "#katalog", variant: "primary" },
-                        { text: "Hubungi Kami", link: baseUrl + "/Pages/HubungiKami/index.html", variant: "outline-white" }
-                    ]
-                },
-                {
-                    id: 3,
-                    image: imagesUrl + "Foto-Carousel/foto3.png",
-                    title: "Closing MBKM\nBatch 3",
-                    description: "Kegiatan MBKM Batch 3 Ditutup dengan Liburan Ke Banyuwangi",
-                    buttons: [
-                        { text: "Lihat Katalog", link: "#katalog", variant: "primary" },
-                        { text: "Hubungi Kami", link: baseUrl + "/Pages/HubungiKami/index.html", variant: "outline-white" }
-                    ]
-                },
-                {
-                    id: 4,
-                    image: imagesUrl + "Foto-Carousel/foto4.png",
-                    title: "Free\nTime",
-                    description: "Kegiatan Setelah Evaluasi Pertama.",
-                    buttons: [
-                        { text: "Lihat Katalog", link: "#katalog", variant: "primary" },
-                        { text: "Hubungi Kami", link: baseUrl + "/Pages/HubungiKami/index.html", variant: "outline-white" }
-                    ]
-                },
-                {
-                    id: 5,
-                    image: imagesUrl + "Foto-Carousel/foto5.png",
-                    title: "Weekly\nMeet",
-                    description: "Rapat Mingguan yang Dilaksanakan untuk Membahas Progres.",
-                    buttons: [
-                        { text: "Lihat Katalog", link: "#katalog", variant: "primary" },
-                        { text: "Hubungi Kami", link: baseUrl + "/Pages/HubungiKami/index.html", variant: "outline-white" }
-                    ]
-                },
-                {
-                    id: 6,
-                    image: imagesUrl + "Foto-Carousel/foto6.png",
-                    title: "Nurul Chotib\nMoU",
-                    description: "Penandatanganan nota kesepahaman dan perjanjian kerja sama antara Politeknik Negeri Jember dengan Yayasan Nurul Chotib Al Qodiri Jember.",
-                    buttons: [
-                        { text: "Lihat Katalog", link: "#katalog", variant: "primary" },
-                        { text: "Hubungi Kami", link: baseUrl + "/Pages/HubungiKami/index.html", variant: "outline-white" }
-                    ]
-                },
-                {
-                    id: 7,
-                    image: imagesUrl + "Foto-Carousel/foto7.png",
-                    title: "Pelatihan\nGame Developer",
-                    description: "Pelatihan Offline yang disediakan TEFA untuk usia dini.",
-                    buttons: [
-                        { text: "Lihat Katalog", link: "#katalog", variant: "primary" },
-                        { text: "Hubungi Kami", link: baseUrl + "/Pages/HubungiKami/index.html", variant: "outline-white" }
-                    ]
-                }
-            ];
+            tabs.addEventListener("keydown", function (e) {
+              var daftar = Array.prototype.slice.call(
+                tabs.querySelectorAll("[role=tab]"),
+              );
+              var sekarang = daftar.indexOf(document.activeElement);
+              if (sekarang === -1) return;
 
-            // Mount Navbar, Carousel, dan Footer tepat di container masing-masing
-            var navContainer = document.getElementById("navbar-container");
-            if (navContainer && typeof window.mountNavbar === "function") {
-                window.mountNavbar(navContainer, { current_page: "pelatihan", base_url: baseUrl });
-            }
+              var tujuan = null;
+              if (e.key === "ArrowRight")
+                tujuan = (sekarang + 1) % daftar.length;
+              else if (e.key === "ArrowLeft")
+                tujuan = (sekarang - 1 + daftar.length) % daftar.length;
+              else if (e.key === "Home") tujuan = 0;
+              else if (e.key === "End") tujuan = daftar.length - 1;
+              if (tujuan === null) return;
 
-            var carouselContainer = document.getElementById("carousel-container");
-            if (carouselContainer && typeof window.mountCarousel === "function") {
-                window.mountCarousel(carouselContainer, {
-                    carousel_type: "hero",
-                    carousel_slides: carouselSlides
+              e.preventDefault();
+              daftar[tujuan].focus();
+              renderSilabus(Number(daftar[tujuan].getAttribute("data-tab")));
+            });
+          }
+
+          if (tombolAtas) {
+            var menunggu = false;
+            window.addEventListener(
+              "scroll",
+              function () {
+                if (menunggu) return;
+                menunggu = true;
+                requestAnimationFrame(function () {
+                  tombolAtas.classList.toggle(
+                    "is-visible",
+                    window.scrollY > 600,
+                  );
+                  menunggu = false;
                 });
-            }
+              },
+              { passive: true },
+            );
 
-            function renderKatalog() {
-                var grid = document.getElementById("katalog-grid");
-                if (!grid || typeof window.renderCard !== "function") return;
+            tombolAtas.addEventListener("click", function () {
+              window.scrollTo({ top: 0 });
+            });
+          }
+        }
 
-                var cardsHtml = katalog.map(function (kursus) {
-                    return window.renderCard({
-                        variant: "training",
-                        title: kursus.judul,
-                        description: kursus.deskripsi,
-                        category: kursus.badge,
-                        image: imagesUrl + kursus.gambar,
-                        extra_info: ["Jadwal: " + kursus.tanggal, "Mode: " + kursus.mode],
-                        attributes: 'data-id="' + kursus.id + '"',
-                        button_config: {
-                        variant: "primary",
-                        text: "Lihat Silabus",
-                        href: baseUrl + "/Pages/Pelatihan/Detail/DetailPelatihan/index.html?id=" + kursus.id
-                        }
-                    });
-                }).join("");
+        pasangKomponen("navbar-container", "mountNavbar", {
+          current_page: "pelatihan",
+          base_url: baseUrl,
+        });
+        pasangKomponen("carousel-container", "mountCarousel", {
+          carousel_type: "hero",
+          carousel_slides: carouselSlides,
+        });
 
-                grid.innerHTML = cardsHtml;
+        renderKatalog();
+        renderTabSilabus();
+        renderSilabus(state.silabusId);
+        renderJadwal();
+        renderInstruktur();
 
-                grid.querySelectorAll("[data-id]").forEach(function (cardEl) {
-                    var id = cardEl.getAttribute("data-id");
-                    var tautan = cardEl.querySelector('a[href="#silabus"]');
-                    if (!tautan) return;
+        pasangKomponen("cta-container", "mountCta", {
+          title: "Ingin berkolaborasi atau mendaftar pelatihan?",
+          subtitle:
+            "Hubungi tim JTI NOVA untuk informasi jadwal, pendaftaran kelas, dan kebutuhan pelatihan.",
+          btn_text: "Hubungi Kami",
+          btn_href: halamanKontak,
+          variant: "dark",
+        });
+        pasangKomponen("footer-container", "mountFooter", {
+          current_page: "pelatihan",
+          base_url: baseUrl,
+        });
 
-                });
-            }
-
-            function renderSilabus(kursusId) {
-                var judulEl = document.getElementById("silabus-judul");
-                var daftarEl = document.getElementById("silabus-daftar");
-                if (!judulEl || !daftarEl) return;
-
-                var data = silabusById[kursusId] || silabusById[katalog[0].id];
-                judulEl.textContent = "Silabus: " + data.judul;
-                daftarEl.textContent = "";
-
-                data.baris.forEach(function (item) {
-                    var baris = document.createElement("div");
-                    baris.className = "syllabus__row";
-
-                    var no = document.createElement("span");
-                    no.className = "syllabus__no";
-                    no.textContent = item.pertemuan;
-
-                    var topik = document.createElement("p");
-                    topik.className = "syllabus__topic";
-                    topik.textContent = item.materi;
-
-                    var ringkasan = document.createElement("p");
-                    ringkasan.className = "syllabus__sum";
-                    ringkasan.textContent = item.ringkasan;
-
-                    baris.appendChild(no);
-                    baris.appendChild(topik);
-                    baris.appendChild(ringkasan);
-                    daftarEl.appendChild(baris);
-                });
-            }
-
-            function renderJadwal() {
-                var tbody = document.getElementById("jadwal-tbody");
-                if (!tbody || typeof window.renderButton !== "function") return;
-
-                tbody.innerHTML = jadwal.map(function (item) {
-                    var btnHtml = window.renderButton({
-                        variant: "primary",
-                        text: "Daftar",
-                        href: baseUrl + "/Pages/HubungiKami/index.html",
-                        size: "sm"
-                    });
-
-                    return "<tr>" +
-                        "<td>" + item.tanggal + "</td>" +
-                        "<td>" + item.judul + "</td>" +
-                        "<td>" + item.instruktur + "</td>" +
-                        "<td>" + item.kuota + "</td>" +
-                        "<td>" + btnHtml + "</td>" +
-                        "</tr>";
-                }).join("");
-            }
-
-            function renderInstruktur() {
-                var grid = document.getElementById("instruktur-grid");
-                if (!grid || typeof window.renderCard !== "function") return;
-
-                grid.innerHTML = instruktur.map(function (orang) {
-                    return window.renderCard({
-                        variant: "team",
-                        title: orang.nama,
-                        subtitle: orang.peran,
-                        image: imagesUrl + orang.foto,
-                        href: baseUrl + "/Pages/Pelatihan/Detail/DetailInstruktur/index.html?id=" + orang.id
-                    });
-                }).join("");
-            }
-
-            renderKatalog();
-            renderSilabus(katalog[0].id);
-            renderJadwal();
-            renderInstruktur();
-
-            var ctaContainer = document.getElementById("cta-container");
-            if (ctaContainer && typeof window.mountCta === "function") {
-                window.mountCta(ctaContainer, {
-                    title: "Ingin berkolaborasi atau mendaftar pelatihan?",
-                    subtitle: "Hubungi tim JTI NOVA untuk informasi jadwal, pendaftaran kelas, dan kebutuhan pelatihan.",
-                    btn_text: "Hubungi Kami",
-                    btn_href: baseUrl + "/Pages/HubungiKami/index.html",
-                    variant: "dark"
-                });
-            }
-
-            var footerContainer = document.getElementById("footer-container");
-            if (footerContainer && typeof window.mountFooter === "function") {
-                window.mountFooter(footerContainer, { current_page: "pelatihan", base_url: baseUrl });
-            }
-        })();
+        pasangInteraksi();
+      })();
     </script>
-
-</body>
-
+  </body>
 </html>

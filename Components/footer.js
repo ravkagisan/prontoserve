@@ -42,7 +42,7 @@
 
     var defaultAlamat = 'Politeknik Negeri Jember, Jl. Mastrip, Sumbersari, Jember, Jawa Timur';
     var defaultTelepon = '+62 851-8300-2639';
-    var defaultEmail = 'info@jtinova.com';
+    var defaultEmail = ' jtinova@polije.ac.id';
     var defaultTentang = 'Teaching Factory (TEFA) merupakan sarana unggulan yang di miliki Politeknik untuk mewujudkan sistem pembelajaran vokasi berbasis kompetensi, disiplin, terampil, dan mandiri. Tefa memiliki konsep pembelajaran vokasi berbasis produksi atau jasa yang mengacu kepada standar dan prosedur yang berlaku di industri.'
 
     var defaultLinks = [

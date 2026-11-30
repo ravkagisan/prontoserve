@@ -25,6 +25,7 @@
         })();
     </script>
     <script src="../Components/button.js"></script>
+    <script src="../Components/card.js"></script>
     <script>
         function placeButton(options) {
             document.currentScript.insertAdjacentHTML('beforebegin', renderButton(options));
@@ -279,19 +280,21 @@
 }
 
 .hero-tech__btn-primary.blob-btn-primary-solid {
-    background: transparent;
-}
-.hero-tech__btn-primary .blob-btn__inner {
-    background-color: #2563eb !important;
-}
-.hero-tech__btn-primary .blob-btn__blob {
-    background-color: #1d4ed8 !important;
+    color: #f8fafc !important;
 }
 .hero-tech__btn-primary:before {
-    border-color: #3b82f6 !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+}
+.hero-tech__btn-primary .blob-btn__inner {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(8px);
+}
+.hero-tech__btn-primary .blob-btn__blob {
+    background-color: #ffffff !important;
 }
 .hero-tech__btn-primary:hover:not(.btn-disabled):not(:disabled) {
-    box-shadow: 0 8px 28px rgba(37, 99, 235, 0.5) !important;
+    color: #030e21 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
     transform: translateY(-2px);
 }
 
@@ -357,8 +360,8 @@
 
 @media (max-width: 768px) {
     .hero-tech {
-        padding: 72px 0 64px;
-        min-height: auto;
+        padding: 84px 0 40px;
+        min-height: 100dvh;
     }
     .hero-tech__visual {
         width: 95%;
@@ -393,96 +396,8 @@
 
 .layanan-grid {
     display: grid;
-    grid-template-columns: 1.1fr 1fr 1fr;
-    grid-template-rows: auto auto;
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
-}
-.layan-card {
-    display: flex;
-    flex-direction: column;
-    border-radius: 20px;
-    overflow: hidden;
-    background: var(--bg-white);
-    border: 1px solid var(--border-default);
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-    position: relative;
-}
-.layan-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 40px rgba(30,58,95,0.13);
-    border-color: var(--brand-primary);
-}
-.layan-card:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 3px; }
-
-.layan-card--featured {
-    grid-row: 1 / 3;
-}
-.layan-card__thumb {
-    width: 100%;
-    overflow: hidden;
-    flex-shrink: 0;
-}
-.layan-card--featured .layan-card__thumb { height: 240px; }
-.layan-card--small .layan-card__thumb    { height: 140px; }
-.layan-card__thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
-}
-.layan-card:hover .layan-card__thumb img { transform: scale(1.06); }
-
-.layan-card__body {
-    padding: 20px 22px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-}
-.layan-card--featured .layan-card__body { padding: 24px 26px 26px; }
-.layan-card__cat {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: var(--brand-teal);
-}
-.layan-card__title {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--brand-primary);
-    line-height: 1.3;
-    margin: 0;
-}
-.layan-card--featured .layan-card__title { font-size: 20px; }
-.layan-card__desc {
-    font-size: 13.5px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin: 0;
-}
-.layan-card__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--brand-primary);
-    margin-top: auto;
-    padding-top: 10px;
-    text-decoration: none;
-    transition: gap 0.2s;
-}
-.layan-card:hover .layan-card__cta { gap: 9px; }
-.layan-card__cta svg {
-    width: 14px; height: 14px;
-    stroke: currentColor; stroke-width: 2.5;
-    fill: none; stroke-linecap: round; stroke-linejoin: round;
-    flex-shrink: 0;
 }
 
 .alur-section {
@@ -613,15 +528,16 @@
 
 .pelatihan-list {
     display: flex; flex-direction: column;
-    border: 1px solid var(--border-default);
+    border: 2px solid #00008B;
     border-radius: 16px; overflow: hidden;
+
 }
 .pel-row {
     display: flex; align-items: center; justify-content: space-between;
     gap: 20px; padding: 18px 24px;
     text-decoration: none; color: inherit;
     background: var(--bg-white);
-    border-bottom: 1px solid var(--border-default);
+    border-bottom: 1px solid var(--brand-primary);
     transition: background 0.2s;
     cursor: pointer;
 }
@@ -638,14 +554,14 @@
     white-space: nowrap;
 }
 .pel-row__judul {
-    font-size: 14.5px; font-weight: 600; color: var(--text-primary);
-    margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 13px; font-weight: 600; color: var(--text-primary);
+    margin: 50; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .pel-row__right {
     display: flex; align-items: center; gap: 16px; flex-shrink: 0;
 }
 .pel-row__date {
-    font-size: 12.5px; color: var(--text-secondary); white-space: nowrap;
+    font-size: 12.5px; font-weight: 700 ; color: var(--text-secondary); white-space: nowrap;
 }
 .pel-row__kuota {
     font-size: 12px; font-weight: 600; color: var(--brand-teal); white-space: nowrap;
@@ -703,6 +619,7 @@
     font-size: clamp(32px, 4vw, 48px);
     font-weight: 700; color: var(--bg-white);
     line-height: 1; display: block;
+    font-variant-numeric: tabular-nums;
 }
 .achieve-stat__label {
     font-size: 13px; color: rgba(255,255,255,0.6);
@@ -775,28 +692,13 @@
     display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
     margin-top: 4px;
 }
-.promo-strip__tag {
-    display: inline-flex; align-items: center; gap: 7px;
-    background: var(--brand-primary); color: var(--bg-white);
-    border-radius: 999px; padding: 7px 16px;
-    font-size: 13px; font-weight: 700; letter-spacing: 0.3px;
-}
-.promo-strip__tag svg {
-    width: 15px; height: 15px;
-    stroke: var(--brand-teal); stroke-width: 2.5; fill: none;
-    stroke-linecap: round; stroke-linejoin: round;
-}
 
 @media (max-width: 1024px) {
     .layanan-grid  { grid-template-columns: 1fr 1fr; }
-    .layan-card--featured { grid-row: auto; }
-    .layan-card--featured .layan-card__thumb { height: 180px; }
     .alur-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
     .alur-card--center { transform: none; }
     .alur-card--center:hover { transform: translateY(-4px); }
     .proyek-grid { grid-template-columns: 1fr 1fr; }
-    .proyek-card--wide { grid-column: auto; }
-    .proyek-card--wide .proyek-card__img { height: 190px; }
     .pel-kg-split { grid-template-columns: 1fr; gap: 48px; }
     .achieve-inner { grid-template-columns: 1fr; gap: 48px; }
     .achieve-right { display: none; }
@@ -808,7 +710,6 @@
     .hs { padding: 56px 0; }
     .hs--lg { padding: 72px 0; }
     .layanan-grid { grid-template-columns: 1fr; gap: 14px; }
-    .layan-card--featured .layan-card__thumb { height: 200px; }
     .alur-grid { grid-template-columns: 1fr 1fr; }
     .proyek-grid { grid-template-columns: 1fr; }
     .proyek-card--wide { grid-column: auto; }
@@ -845,7 +746,6 @@ img { max-width: 100%; }
 
 .pel-row__left { flex: 1; min-width: 0; }
 .hs__title,
-.layan-card__title,
 .proyek-card__title,
 .kg-card__title,
 .alur-card__title,
@@ -863,7 +763,6 @@ img { max-width: 100%; }
     .alur-section,
     .achieve-section { padding: 72px 0; }
     .proyek-section { padding: 64px 0; }
-    .layan-card--small .layan-card__thumb { height: 170px; }
     .proyek-card--normal .proyek-card__img { height: 190px; }
 }
 
@@ -878,7 +777,6 @@ img { max-width: 100%; }
     .proyek-section { padding: 52px 0; }
     .alur-grid { margin-top: 36px; }
     .alur-card { padding: 22px 18px; }
-    .layan-card--small .layan-card__thumb { height: 190px; }
     .proyek-card--wide .proyek-card__img,
     .proyek-card--normal .proyek-card__img { height: 200px; }
     .pel-row { padding: 16px 18px; gap: 12px; }
@@ -927,11 +825,44 @@ html { zoom: var(--page-zoom, 1); }
 }
 
 @media (max-width: 768px) {
-    .hero-tech { min-height: auto; }
+    .hero-tech {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 64px 0 190px;
+    }
+    .hero-tech__container {
+        width: 100%;
+    }
+    .hero-tech__content {
+        width: 100%;
+    }
+    .hero-tech__actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    .hero-tech__actions a,
+    .hero-tech__actions button {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 400px) {
+    .hero-tech {
+        padding: 60px 0 170px;
+    }
 }
 </style>
 </head>
 <body>
+<script>
+    document.write('<script src="' + (window.base_url || '') + '/Components/mitra.js"><\/script>');
+</script>
 
 <script src="../Components/navbar.js"></script>
 
@@ -1019,7 +950,7 @@ html { zoom: var(--page-zoom, 1); }
         <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:20px;">
             <div class="reveal">
                 <span class="hs__eyebrow">Yang kami kerjakan</span>
-                <h2 class="hs__title" id="layanan-ttl">Layanan yang Tersedia</h2>
+                <h2 class="hs__title" id="layanan-ttl">Layanan Yang Tersedia</h2>
                 <p class="hs__sub">Dari konsultasi hingga pengembangan dan pelatihan, semua dikerjakan tim terlatih bersama mahasiswa Polije.</p>
             </div>
             <div class="reveal rv1">
@@ -1027,73 +958,29 @@ html { zoom: var(--page-zoom, 1); }
             </div>
         </div>
 
-        <div class="layanan-grid">
-            <a href="/Pages/Pelayanan/Detail/index.html" class="layan-card layan-card--featured reveal" aria-label="Layanan IT Consultant">
-                <div class="layan-card__thumb">
-                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&amp;q=80&amp;auto=format&amp;fit=crop"
-                         alt="Ilustrasi IT Consultant"
-                         width="600" height="240"
-                         fetchpriority="high">
-                </div>
-                <div class="layan-card__body">
-                    <span class="layan-card__cat">Layanan</span>
-                    <h3 class="layan-card__title">IT Consultant</h3>
-                    <p class="layan-card__desc">Konsultasi kebutuhan, perancangan, dan strategi transformasi digital.</p>
-                    <span class="layan-card__cta">
-                        Lihat detail
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                </div>
-            </a>
-            <a href="/Pages/Pelayanan/Detail/index.html" class="layan-card layan-card--small reveal rv1" aria-label="Layanan IT Solution">
-                <div class="layan-card__thumb">
-                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&amp;q=80&amp;auto=format&amp;fit=crop"
-                         alt="Ilustrasi IT Solution"
-                         width="600" height="140"
-                         loading="lazy">
-                </div>
-                <div class="layan-card__body">
-                    <span class="layan-card__cat">Layanan</span>
-                    <h3 class="layan-card__title">IT Solution</h3>
-                    <span class="layan-card__cta">
-                        Lihat detail
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                </div>
-            </a>
-            <a href="/Pages/Pelatihan/index.html" class="layan-card layan-card--small reveal rv2" aria-label="Layanan Pelatihan">
-                <div class="layan-card__thumb">
-                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&amp;q=80&amp;auto=format&amp;fit=crop"
-                         alt="Ilustrasi Pelatihan"
-                         width="600" height="140"
-                         loading="lazy">
-                </div>
-                <div class="layan-card__body">
-                    <span class="layan-card__cat">Layanan</span>
-                    <h3 class="layan-card__title">Pelatihan</h3>
-                    <span class="layan-card__cta">
-                        Lihat detail
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                </div>
-            </a>
-            <a href="/Pages/Pelayanan/Detail/index.html" class="layan-card layan-card--small reveal rv3" aria-label="Layanan Pendampingan">
-                <div class="layan-card__thumb">
-                    <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=600&amp;q=80&amp;auto=format&amp;fit=crop"
-                         alt="Ilustrasi Pendampingan"
-                         width="600" height="140"
-                         loading="lazy">
-                </div>
-                <div class="layan-card__body">
-                    <span class="layan-card__cat">Layanan</span>
-                    <h3 class="layan-card__title">Pendampingan</h3>
-                    <span class="layan-card__cta">
-                        Lihat detail
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                </div>
-            </a>
-        </div>
+        <div class="layanan-grid" id="layanan-grid"></div>
+
+        <script>
+        (function () {
+            var layanan = [
+                { title: 'IT Consultant', description: 'Konsultasi kebutuhan, perancangan, dan strategi transformasi digital.', image: window.base_url + '/Assets/images/Foto-Pelayanan/foto1.png', href: '/Pages/Pelayanan/Detail/index.html?id=1' },
+                { title: 'IT Solution', description: 'Pengembangan sistem dan aplikasi sesuai kebutuhan instansi dan industri.', image: window.base_url + '/Assets/images/Foto-Pelayanan/foto2.png', href: '/Pages/Pelayanan/Detail/index.html?id=2' },
+                { title: 'Pelatihan', description: 'Pelatihan praktis berbasis kurikulum industri dengan sertifikat kompetensi.', image: window.base_url + '/Assets/images/Foto-Pelayanan/foto3.png', href: '/Pages/Pelatihan/index.html?id=3' },
+                { title: 'Pendampingan', description: 'Pendampingan implementasi dan pengelolaan sistem hingga berjalan optimal.', image: window.base_url + '/Assets/images/Foto-Pelayanan/foto4.png', href: '/Pages/Pelayanan/Detail/index.html?id=4' }
+            ];
+
+            document.getElementById('layanan-grid').innerHTML = layanan.map(function (item, i) {
+                return renderCard({
+                    variant: 'service',
+                    title: item.title,
+                    description: item.description,
+                    image: item.image,
+                    href: item.href,
+                    class: 'reveal' + (i ? ' rv' + i : '')
+                });
+            }).join('');
+        })();
+        </script>
     </div>
 </section>
 
@@ -1162,6 +1049,7 @@ html { zoom: var(--page-zoom, 1); }
                 <script>placeButton({ text: 'Semua Proyek', href: '/Pages/Portofolio/index.html', variant: 'outline', size: 'sm' });</script>
             </div>
         </div>
+       
 
         <div class="proyek-grid">
             <a href="/Pages/Portofolio/index.html" class="proyek-card proyek-card--wide reveal rv1" aria-label="Proyek: Sistem Informasi Akademik">
@@ -1202,22 +1090,11 @@ html { zoom: var(--page-zoom, 1); }
                     <span class="proyek-card__cat">IoT</span>
                     <h3 class="proyek-card__title">Smart Monitoring Pertanian</h3>
                 </div>
-            </a>
-            <a href="/Pages/Portofolio/index.html" class="proyek-card proyek-card--normal reveal rv4" aria-label="Proyek: Aplikasi Layanan Desa">
-                <div class="proyek-card__img">
-                    <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=700&amp;q=80&amp;auto=format&amp;fit=crop"
-                         alt="Aplikasi Layanan Desa"
-                         width="700" height="190"
-                         loading="lazy">
-                    <div class="proyek-card__overlay" aria-hidden="true"></div>
-                </div>
-                <div class="proyek-card__body">
-                    <span class="proyek-card__cat">Web &amp; Mobile</span>
-                    <h3 class="proyek-card__title">Aplikasi Layanan Desa</h3>
-                </div>
-            </a>
+            </a>           
         </div>
     </div>
+    <div id="projectMarqueeContainer"></div>
+
 </section>
 
 <section class="hs" aria-label="Pelatihan dan keunggulan JTI NOVA">
@@ -1226,63 +1103,31 @@ html { zoom: var(--page-zoom, 1); }
             <div>
                 <div class="reveal" style="margin-bottom:28px;">
                     <span class="hs__eyebrow">Jadwal terdekat</span>
-                    <h2 class="hs__title" id="pelatihan-ttl">Pelatihan yang Akan Datang</h2>
+                    <h2 class="hs__title" id="pelatihan-ttl">Pelatihan Yang Akan Datang</h2>
                     <p class="hs__sub">Kurikulum praktis, instruktur berpengalaman, sertifikat kompetensi.</p>
                 </div>
                 <div class="pelatihan-list" role="list">
-                    <a href="/Pages/Pelatihan/index.html"
+                    <a href="/Pages/Pelatihan/Detail/DetailPelatihan/index.html?id=1"
                        class="pel-row reveal rv1"
                        role="listitem"
-                       aria-label="Pemrograman Web Fullstack, 15 Nov 2026">
+                       aria-label="Coding Camp Special Holiday Scratch for Kids, 23-25 Juni 2025">
                         <div class="pel-row__left">
-                            <span class="pel-row__badge">Sertifikasi</span>
-                            <p class="pel-row__judul">Pemrograman Web Fullstack</p>
+                            <p class="pel-row__judul">Coding Camp Special Holiday Scratch for Kids</p>
                         </div>
                         <div class="pel-row__right">
-                            <span class="pel-row__date">15 Nov 2026</span>
-                            <span class="pel-row__kuota">30 kursi</span>
+                            <span class="pel-row__date">23-25 Juni 2025</span>
                             <svg class="pel-row__chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
                         </div>
                     </a>
-                    <a href="/Pages/Pelatihan/index.html"
+                    <a href="/Pages/Pelatihan/Detail/DetailPelatihan/index.html?id=2"
                        class="pel-row reveal rv2"
                        role="listitem"
-                       aria-label="UI/UX Design dengan Figma, 29 Nov 2026">
+                       aria-label="Coding Camp Special Holiday Merangkai Arduino, 30 Juni - 2 Juli 2025">
                         <div class="pel-row__left">
-                            <span class="pel-row__badge">Sertifikasi</span>
-                            <p class="pel-row__judul">UI/UX Design dengan Figma</p>
+                            <p class="pel-row__judul">Coding Camp Special Holiday Merangkai Arduino</p>
                         </div>
                         <div class="pel-row__right">
-                            <span class="pel-row__date">29 Nov 2026</span>
-                            <span class="pel-row__kuota">25 kursi</span>
-                            <svg class="pel-row__chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-                        </div>
-                    </a>
-                    <a href="/Pages/Pelatihan/index.html"
-                       class="pel-row reveal rv3"
-                       role="listitem"
-                       aria-label="Pemrograman Mobile, 13 Des 2026">
-                        <div class="pel-row__left">
-                            <span class="pel-row__badge">Sertifikasi</span>
-                            <p class="pel-row__judul">Pemrograman Mobile</p>
-                        </div>
-                        <div class="pel-row__right">
-                            <span class="pel-row__date">13 Des 2026</span>
-                            <span class="pel-row__kuota">30 kursi</span>
-                            <svg class="pel-row__chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-                        </div>
-                    </a>
-                    <a href="/Pages/Pelatihan/index.html"
-                       class="pel-row reveal rv4"
-                       role="listitem"
-                       aria-label="Data &amp; Analitik, 20 Des 2026">
-                        <div class="pel-row__left">
-                            <span class="pel-row__badge">Pre-Master</span>
-                            <p class="pel-row__judul">Data &amp; Analitik</p>
-                        </div>
-                        <div class="pel-row__right">
-                            <span class="pel-row__date">20 Des 2026</span>
-                            <span class="pel-row__kuota">30 kursi</span>
+                            <span class="pel-row__date">30 Juni - 2 Juli 2025</span>
                             <svg class="pel-row__chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
                         </div>
                     </a>
@@ -1340,19 +1185,19 @@ html { zoom: var(--page-zoom, 1); }
                 <h2 class="hs__title" id="achieve-ttl">Hasil yang berbicara sendiri</h2>
                 <div class="achieve-stats" role="list">
                     <div class="achieve-stat" role="listitem">
-                        <span class="achieve-stat__value">50+</span>
+                        <span class="achieve-stat__value" data-count="14" data-suffix="+">14+</span>
                         <span class="achieve-stat__label">Proyek selesai</span>
                     </div>
                     <div class="achieve-stat" role="listitem">
-                        <span class="achieve-stat__value">12+</span>
+                        <span class="achieve-stat__value" data-count="7" data-suffix="+">7+</span>
                         <span class="achieve-stat__label">Mitra kerja sama</span>
                     </div>
                     <div class="achieve-stat" role="listitem">
-                        <span class="achieve-stat__value">8+</span>
+                        <span class="achieve-stat__value" data-count="10" data-suffix="+">10+</span>
                         <span class="achieve-stat__label">Program pelatihan</span>
                     </div>
                     <div class="achieve-stat" role="listitem">
-                        <span class="achieve-stat__value">30+</span>
+                        <span class="achieve-stat__value" data-count="8" data-suffix="+">8+</span>
                         <span class="achieve-stat__label">Tenaga profesional</span>
                     </div>
                 </div>
@@ -1360,7 +1205,6 @@ html { zoom: var(--page-zoom, 1); }
                     <script>placeButton({ text: 'Tentang JTI NOVA', href: '/Pages/TentangKami/index.html', variant: 'white', size: 'md' });</script>
                 </div>
             </div>
-
             <div class="achieve-right reveal rv2">
                 <div class="achieve-img-wrap">
                     <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&amp;q=80&amp;auto=format&amp;fit=crop"
@@ -1368,12 +1212,12 @@ html { zoom: var(--page-zoom, 1); }
                          width="800" height="600"
                          loading="lazy">
                 </div>
-                <div class="achieve-badge" aria-label="8+ program pelatihan tersedia">
+                <div class="achieve-badge" aria-label="10+ program pelatihan tersedia">
                     <div class="achieve-badge__icon">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </div>
                     <div class="achieve-badge__text">
-                        <strong>8+ Program Pelatihan</strong>
+                        <strong>10+ Program Pelatihan</strong>
                         <span>Bersertifikasi industri</span>
                     </div>
                 </div>
@@ -1398,13 +1242,11 @@ html { zoom: var(--page-zoom, 1); }
         </p>
         <div class="promo-strip__actions reveal rv2">
             <script>placeButton({ text: 'Mulai Konsultasi', href: '/Pages/HubungiKami/index.html', variant: 'primary', size: 'md' });</script>
-            <span class="promo-strip__tag">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                Respons dalam 1 hari kerja
-            </span>
         </div>
     </div>
 </div>
+<div id="mitraMarqueeContainer"></div>
+
 
 <script>
     window.cta_title = 'Siap memulai proyek Anda?';
@@ -1433,6 +1275,46 @@ html { zoom: var(--page-zoom, 1); }
         });
     }, { threshold: 0.10 });
     els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+<script>
+(function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canObserve = 'IntersectionObserver' in window;
+
+    function setupCounters() {
+        var counters = document.querySelectorAll('[data-count]');
+        if (!counters.length || !canObserve || reduceMotion) return;
+
+        function run(el) {
+            var target = parseInt(el.getAttribute('data-count'), 10);
+            if (isNaN(target)) return;
+            var suffix = el.getAttribute('data-suffix') || '';
+            var duration = 1400;
+            var start = performance.now();
+
+            (function frame(now) {
+                var t = Math.min((now - start) / duration, 1);
+                var eased = 1 - Math.pow(1 - t, 3);
+                el.textContent = Math.round(target * eased) + suffix;
+                if (t < 1) requestAnimationFrame(frame);
+            })(start);
+        }
+
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                run(entry.target);
+                io.unobserve(entry.target);
+            });
+        }, { threshold: 0.6 });
+
+        counters.forEach(function (el) {
+            io.observe(el);
+        });
+    }
+
+    setupCounters();
 })();
 </script>
 </body>

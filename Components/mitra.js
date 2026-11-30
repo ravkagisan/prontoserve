@@ -1,34 +1,45 @@
 (function () {
     var projectLogos = [
-        { name: "Dikantin Polije", img: "Assets/images/Foto-Project/foto1.png" },
-        { name: "Dexagon", img: "Assets/images/Foto-Project/foto2.png" },
-        { name: "Kopi Polije", img: "Assets/images/Foto-Project/foto3.png" },
-        { name: "CDC Polije", img: "Assets/images/Foto-Project/foto4.png" },
-        { name: "Snavdav 2024", img: "Assets/images/Foto-Project/foto5.png" }
+        { name: "Snavdav 2024", img: "Assets/images/Foto-Project/foto1.png" },
+        { name: "Dikantin Polije", img: "Assets/images/Foto-Project/foto2.png" },
+        { name: "Dexagon", img: "Assets/images/Foto-Project/foto3.png" },
+        { name: "Kopi Polije", img: "Assets/images/Foto-Project/foto4.png" },
+        { name: "CDC Polije", img: "Assets/images/Foto-Project/foto5.png" }
     ];
 
     var mitraLogos = [
-        { name: "SD Al Furqan Jember", img: "Assets/images/Foto-Mitra/foto1.png" },
-        { name: "Yayasan Nurul Chotib", img: "Assets/images/Foto-Mitra/foto2.png" },
-        { name: "Esolusindo", img: "Assets/images/Foto-Mitra/foto3.png" }
+        { name: "Dinas pendidikan kabupaten  Jember", img: "Assets/images/Foto-Mitra/foto1.png" },
+        { name: "DWP(dharma wanita persatuan)", img: "Assets/images/Foto-Mitra/foto2.png" },
+        { name: "SD al-furqan", img: "Assets/images/Foto-Mitra/foto3.png" },
+        { name: "Yayasan nurul chotib al-qodiri", img: "Assets/images/Foto-Mitra/foto4.png" },
+        { name: "Esolusindo", img: "Assets/images/Foto-Mitra/foto5.png" }
     ];
 
     var defaultSpacing = {
         sectionPadding: "clamp(24px, 3vw, 40px) 0",
-        titleMarginBottom: "clamp(18px, 2.2vw, 28px)",
-        gap: "clamp(36px, 5vw, 80px)",
-        itemHeight: "clamp(46px, 5vw, 72px)",
-        maxImgWidth: "clamp(110px, 12vw, 160px)",
-        titleSize: "clamp(19px, 2vw, 25px)",
+        projectSectionPadding: "56px 0 36px",
+        mitraSectionPadding: "36px 0 64px",
+        titleMarginBottom: "32px",
+        wrapperPadding: "10px 0",
+        gap: "96px",
+        itemHeight: "84px",
+        itemMinWidth: "120px",
+        maxImgWidth: "160px",
+        imgOpacity: "0.65",
+        hoverScale: "1.03",
+        titleSize: "28px",
         pixelsPerSecond: 55,
-        tabletGap: "56px",
-        tabletItemHeight: "60px",
-        tabletMaxImgWidth: "135px",
-        tabletTitleSize: "22px",
-        mobileGap: "36px",
-        mobileItemHeight: "46px",
-        mobileMaxImgWidth: "110px",
-        mobileTitleSize: "19px"
+        tabletGap: "72px",
+        tabletItemHeight: "72px",
+        tabletItemMinWidth: "105px",
+        tabletMaxImgWidth: "145px",
+        tabletTitleSize: "25px",
+        mobileGap: "56px",
+        mobileItemHeight: "60px",
+        mobileItemMinWidth: "90px",
+        mobileMaxImgWidth: "125px",
+        mobileTitleSize: "22px",
+        mobileTitleMarginBottom: "24px"
     };
 
     function injectMarqueeStyles() {
@@ -44,70 +55,74 @@
                 "background: transparent;" +
                 "box-sizing: border-box;" +
             "}" +
-            ".logo-marquee__title {" +
-                "font-size: var(--marquee-title-size, clamp(19px, 2vw, 25px));" +
+            "#projectMarqueeContainer .logo-marquee-section {" +
+                "padding: var(--marquee-section-padding, 56px 0 36px);" +
+            "}" +
+            "#mitraMarqueeContainer .logo-marquee-section {" +
+                "padding: var(--marquee-section-padding, 36px 0 64px);" +
+            "}" +
+            ".logo-marquee-section .logo-marquee__title {" +
+                "font-size: var(--marquee-title-size, 28px);" +
                 "font-weight: 700;" +
                 "color: var(--brand-primary);" +
-                "margin: 0 0 var(--marquee-title-mb, clamp(18px, 2.2vw, 28px));" +
+                "margin: 0 0 var(--marquee-title-mb, 32px);" +
                 "padding: 0 16px;" +
                 "line-height: 1.25;" +
             "}" +
-            ".logo-marquee__wrapper {" +
+            ".logo-marquee-section .logo-marquee__wrapper {" +
                 "position: relative;" +
                 "width: 100%;" +
+                "padding: var(--marquee-wrapper-padding, 10px 0);" +
                 "overflow: hidden;" +
                 "display: flex;" +
                 "-webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);" +
                 "mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);" +
             "}" +
-            ".logo-marquee__track," +
-            ".logo-marquee__wrapper:hover .logo-marquee__track," +
-            ".logo-marquee__wrapper:active .logo-marquee__track," +
-            ".logo-marquee__item:hover ~ .logo-marquee__track {" +
-                "animation-play-state: running !important;" +
+           ".logo-marquee-section .logo-marquee__track:has(.logo-marquee__item:hover) {" +
+                "animation-play-state: paused;" +
             "}" +
-            ".logo-marquee__track {" +
+            ".logo-marquee-section .logo-marquee__track {" +
                 "display: flex;" +
                 "align-items: center;" +
                 "width: max-content;" +
-                "gap: var(--marquee-gap, 72px);" +
+                "gap: var(--marquee-gap, 96px);" +
                 "animation: marqueeScrollLeft var(--marquee-speed, 20s) linear infinite;" +
-                "animation-play-state: running !important;" +
+                "animation-play-state: running;" +
                 "will-change: transform;" +
                 "-webkit-backface-visibility: hidden;" +
                 "backface-visibility: hidden;" +
             "}" +
             ".logo-marquee__track--reverse {" +
                 "animation: marqueeScrollRight var(--marquee-speed, 20s) linear infinite;" +
-                "animation-play-state: running !important;" +
             "}" +
-            ".logo-marquee__item {" +
+            ".logo-marquee-section .logo-marquee__item {" +
                 "flex-shrink: 0;" +
                 "display: flex;" +
                 "align-items: center;" +
                 "justify-content: center;" +
-                "height: var(--marquee-item-height, 70px);" +
+                "height: var(--marquee-item-height, 84px);" +
+                "min-width: var(--marquee-item-min-width, 120px);" +
                 "cursor: pointer;" +
                 "user-select: none;" +
                 "-webkit-tap-highlight-color: transparent;" +
             "}" +
-            ".logo-marquee__img {" +
+            ".logo-marquee-section .logo-marquee__img {" +
                 "max-height: 100%;" +
-                "max-width: var(--marquee-img-max-width, 155px);" +
+                "max-width: var(--marquee-img-max-width, 160px);" +
                 "width: auto;" +
                 "height: auto;" +
                 "object-fit: contain;" +
                 "filter: grayscale(100%);" +
-                "opacity: 0.55;" +
+                "opacity: var(--marquee-img-opacity, 0.65);" +
                 "transition: filter 0.25s ease, opacity 0.25s ease, transform 0.25s ease;" +
             "}" +
-            ".logo-marquee__item:hover .logo-marquee__img," +
-            ".logo-marquee__item:active .logo-marquee__img," +
-            ".logo-marquee__img:hover," +
-            ".logo-marquee__img:active {" +
-                "filter: grayscale(0%);" +
+            ".logo-marquee-section .logo-marquee__item:hover .logo-marquee__img," +
+            ".logo-marquee-section .logo-marquee__item:active .logo-marquee__img," +
+            ".logo-marquee-section .logo-marquee__img:hover," +
+            ".logo-marquee-section .logo-marquee__img:active {" +
+                "filter: none;" +
                 "opacity: 1;" +
-                "transform: scale(1.06);" +
+                "transform: scale(var(--marquee-hover-scale, 1.03));" +
             "}" +
             "@keyframes marqueeScrollLeft {" +
                 "0% { transform: translate3d(0, 0, 0); }" +
@@ -117,45 +132,43 @@
                 "0% { transform: translate3d(-50%, 0, 0); }" +
                 "100% { transform: translate3d(0, 0, 0); }" +
             "}" +
-            "@media (max-width: 1440px) {" +
-                ".logo-marquee__track {" +
-                    "gap: var(--marquee-gap, 64px);" +
-                "}" +
-            "}" +
             "@media (max-width: 1024px) {" +
-                ".logo-marquee__wrapper {" +
+                ".logo-marquee-section .logo-marquee__wrapper {" +
                     "-webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);" +
                     "mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);" +
                 "}" +
-                ".logo-marquee__track {" +
-                    "gap: var(--marquee-tablet-gap, 56px);" +
+                ".logo-marquee-section .logo-marquee__track {" +
+                    "gap: var(--marquee-tablet-gap, 72px);" +
                 "}" +
-                ".logo-marquee__item {" +
-                    "height: var(--marquee-tablet-item-height, 60px);" +
+                ".logo-marquee-section .logo-marquee__item {" +
+                    "height: var(--marquee-tablet-item-height, 72px);" +
+                    "min-width: var(--marquee-tablet-item-min-width, 105px);" +
                 "}" +
-                ".logo-marquee__img {" +
-                    "max-width: var(--marquee-tablet-img-max-width, 135px);" +
+                ".logo-marquee-section .logo-marquee__img {" +
+                    "max-width: var(--marquee-tablet-img-max-width, 145px);" +
                 "}" +
-                ".logo-marquee__title {" +
-                    "font-size: var(--marquee-tablet-title-size, 22px);" +
+                ".logo-marquee-section .logo-marquee__title {" +
+                    "font-size: var(--marquee-tablet-title-size, 25px);" +
                 "}" +
             "}" +
             "@media (max-width: 768px) {" +
-                ".logo-marquee__wrapper {" +
+                ".logo-marquee-section .logo-marquee__wrapper {" +
                     "-webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);" +
                     "mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);" +
                 "}" +
-                ".logo-marquee__track {" +
-                    "gap: var(--marquee-mobile-gap, 36px);" +
+                ".logo-marquee-section .logo-marquee__title {" +
+                    "font-size: var(--marquee-mobile-title-size, 22px);" +
+                    "margin-bottom: var(--marquee-mobile-title-mb, 24px);" +
                 "}" +
-                ".logo-marquee__item {" +
-                    "height: var(--marquee-mobile-item-height, 46px);" +
+                ".logo-marquee-section .logo-marquee__track {" +
+                    "gap: var(--marquee-mobile-gap, 56px);" +
                 "}" +
-                ".logo-marquee__img {" +
-                    "max-width: var(--marquee-mobile-img-max-width, 110px);" +
+                ".logo-marquee-section .logo-marquee__item {" +
+                    "height: var(--marquee-mobile-item-height, 60px);" +
+                    "min-width: var(--marquee-mobile-item-min-width, 90px);" +
                 "}" +
-                ".logo-marquee__title {" +
-                    "font-size: var(--marquee-mobile-title-size, 19px);" +
+                ".logo-marquee-section .logo-marquee__img {" +
+                    "max-width: var(--marquee-mobile-img-max-width, 125px);" +
                 "}" +
             "}";
 
@@ -198,38 +211,59 @@
 
         var pps = Number(container.dataset.pixelsPerSecond || opts.pixelsPerSecond || defaultSpacing.pixelsPerSecond);
 
+        var fallbackPadding = defaultSpacing.sectionPadding;
+        if (containerId === "projectMarqueeContainer") {
+            fallbackPadding = defaultSpacing.projectSectionPadding;
+        } else if (containerId === "mitraMarqueeContainer") {
+            fallbackPadding = defaultSpacing.mitraSectionPadding;
+        }
+
         var cfg = {
-            sectionPadding: container.dataset.sectionPadding || opts.sectionPadding || defaultSpacing.sectionPadding,
+            sectionPadding: container.dataset.sectionPadding || opts.sectionPadding || fallbackPadding,
             titleMarginBottom: container.dataset.titleMarginBottom || opts.titleMarginBottom || defaultSpacing.titleMarginBottom,
+            wrapperPadding: container.dataset.wrapperPadding || opts.wrapperPadding || defaultSpacing.wrapperPadding,
             gap: container.dataset.gap || opts.gap || defaultSpacing.gap,
             itemHeight: container.dataset.itemHeight || opts.itemHeight || defaultSpacing.itemHeight,
+            itemMinWidth: container.dataset.itemMinWidth || opts.itemMinWidth || defaultSpacing.itemMinWidth,
             maxImgWidth: container.dataset.maxImgWidth || opts.maxImgWidth || defaultSpacing.maxImgWidth,
+            imgOpacity: container.dataset.imgOpacity || opts.imgOpacity || defaultSpacing.imgOpacity,
+            hoverScale: container.dataset.hoverScale || opts.hoverScale || defaultSpacing.hoverScale,
             titleSize: container.dataset.titleSize || opts.titleSize || defaultSpacing.titleSize,
             tabletGap: container.dataset.tabletGap || opts.tabletGap || defaultSpacing.tabletGap,
             tabletItemHeight: container.dataset.tabletItemHeight || opts.tabletItemHeight || defaultSpacing.tabletItemHeight,
+            tabletItemMinWidth: container.dataset.tabletItemMinWidth || opts.tabletItemMinWidth || defaultSpacing.tabletItemMinWidth,
             tabletMaxImgWidth: container.dataset.tabletMaxImgWidth || opts.tabletMaxImgWidth || defaultSpacing.tabletMaxImgWidth,
             tabletTitleSize: container.dataset.tabletTitleSize || opts.tabletTitleSize || defaultSpacing.tabletTitleSize,
             mobileGap: container.dataset.mobileGap || opts.mobileGap || defaultSpacing.mobileGap,
             mobileItemHeight: container.dataset.mobileItemHeight || opts.mobileItemHeight || defaultSpacing.mobileItemHeight,
+            mobileItemMinWidth: container.dataset.mobileItemMinWidth || opts.mobileItemMinWidth || defaultSpacing.mobileItemMinWidth,
             mobileMaxImgWidth: container.dataset.mobileMaxImgWidth || opts.mobileMaxImgWidth || defaultSpacing.mobileMaxImgWidth,
             mobileTitleSize: container.dataset.mobileTitleSize || opts.mobileTitleSize || defaultSpacing.mobileTitleSize,
+            mobileTitleMarginBottom: container.dataset.mobileTitleMarginBottom || opts.mobileTitleMarginBottom || defaultSpacing.mobileTitleMarginBottom,
             reverse: Boolean(opts.reverse)
         };
 
         container.style.setProperty("--marquee-section-padding", cfg.sectionPadding);
         container.style.setProperty("--marquee-title-mb", cfg.titleMarginBottom);
+        container.style.setProperty("--marquee-wrapper-padding", cfg.wrapperPadding);
         container.style.setProperty("--marquee-gap", cfg.gap);
         container.style.setProperty("--marquee-item-height", cfg.itemHeight);
+        container.style.setProperty("--marquee-item-min-width", cfg.itemMinWidth);
         container.style.setProperty("--marquee-img-max-width", cfg.maxImgWidth);
+        container.style.setProperty("--marquee-img-opacity", cfg.imgOpacity);
+        container.style.setProperty("--marquee-hover-scale", cfg.hoverScale);
         container.style.setProperty("--marquee-title-size", cfg.titleSize);
         container.style.setProperty("--marquee-tablet-gap", cfg.tabletGap);
         container.style.setProperty("--marquee-tablet-item-height", cfg.tabletItemHeight);
+        container.style.setProperty("--marquee-tablet-item-min-width", cfg.tabletItemMinWidth);
         container.style.setProperty("--marquee-tablet-img-max-width", cfg.tabletMaxImgWidth);
         container.style.setProperty("--marquee-tablet-title-size", cfg.tabletTitleSize);
         container.style.setProperty("--marquee-mobile-gap", cfg.mobileGap);
         container.style.setProperty("--marquee-mobile-item-height", cfg.mobileItemHeight);
+        container.style.setProperty("--marquee-mobile-item-min-width", cfg.mobileItemMinWidth);
         container.style.setProperty("--marquee-mobile-img-max-width", cfg.mobileMaxImgWidth);
         container.style.setProperty("--marquee-mobile-title-size", cfg.mobileTitleSize);
+        container.style.setProperty("--marquee-mobile-title-mb", cfg.mobileTitleMarginBottom);
 
         var trackId = containerId + "Track";
         var reverseClass = cfg.reverse ? " logo-marquee__track--reverse" : "";
@@ -277,18 +311,12 @@
 
         mountMarquee("projectMarqueeContainer", "Project Kami", projectLogos, {
             reverse: false,
-            pixelsPerSecond: 55,
-            sectionPadding: "clamp(24px, 3vw, 36px) 0 12px",
-            titleMarginBottom: "clamp(18px, 2.2vw, 26px)",
-            gap: "76px"
+            pixelsPerSecond: 55
         });
 
         mountMarquee("mitraMarqueeContainer", "Mitra Kami", mitraLogos, {
             reverse: false,
-            pixelsPerSecond: 55,
-            sectionPadding: "clamp(24px, 3vw, 36px) 0 16px",
-            titleMarginBottom: "clamp(18px, 2.2vw, 26px)",
-            gap: "76px"
+            pixelsPerSecond: 55
         });
     }
 
