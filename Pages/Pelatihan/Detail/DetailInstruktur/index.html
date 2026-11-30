@@ -1,344 +1,511 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Profil Instruktur - JTI NOVA</title>
 
-    <link rel="stylesheet" href="../../../../Style/style.css">
+    <link rel="stylesheet" href="../../../../Style/style.css" />
 
     <style>
-        html {
-            -webkit-text-size-adjust: 100%;
-        }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        overflow-x: clip;
+      }
 
-        body {
-            overflow-x: clip;
-            margin: 0;
-        }
+      .at-profile {
+        padding-top: calc(var(--space-48) + var(--space-8));
+        padding-bottom: calc(var(--space-48) + var(--space-24));
+        background-color: var(--bg-white);
+        box-sizing: border-box;
+        width: 100%;
+      }
 
-        .at-hero {
-            background-color: var(--bg-soft);
-            padding-top: calc(var(--space-48) + var(--space-8));
-            padding-bottom: calc(var(--space-48) + var(--space-8));
-        }
+      .at-profile__body {
+        transition: opacity 0.18s ease;
+      }
+      .at-profile__body.is-switching {
+        opacity: 0;
+      }
 
-        .at-hero__crumb {
-            margin: calc(var(--space-24) + var(--space-16)) 0 calc(var(--space-24) + var(--space-8));
-            color: var(--text-secondary);
-        }
+      .at-switcher {
+        display: flex;
+        gap: 8px;
+        margin-bottom: var(--space-24);
+        padding-bottom: 4px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+      }
+      .at-switcher button {
+        flex: none;
+        scroll-snap-align: start;
+        padding: 8px 16px;
+        border: 1px solid var(--brand-primary);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--brand-primary);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        transition:
+          background-color 0.2s,
+          color 0.2s;
+      }
+      .at-switcher button:hover {
+        background-color: var(--bg-soft);
+      }
+      .at-switcher button[aria-current="true"] {
+        background-color: var(--brand-primary);
+        color: var(--bg-white);
+      }
 
-        .at-hero__crumb a {
-            color: inherit;
-            text-decoration: none;
-        }
+      .at-notice {
+        margin: 0 0 var(--space-24);
+        padding: 12px 16px;
+        border-radius: var(--radius-card);
+        background-color: var(--bg-soft);
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
 
-        .at-hero__crumb a:hover {
-            text-decoration: underline;
-        }
+      .at-profile__grid {
+        display: grid;
+        grid-template-columns: 360px minmax(0, 1fr);
+        align-items: center;
+        gap: 60px;
+      }
 
-        .at-hero__title {
-            margin: 0 0 calc(var(--space-24) + var(--space-8));
-            color: var(--brand-primary);
+      .at-profile__photo {
+        position: relative;
+        width: 100%;
+        max-width: 360px;
+        aspect-ratio: 360 / 485;
+        overflow: hidden;
+        border-radius: var(--radius-card);
+        background-color: var(--bg-gray);
+        box-shadow: var(--shadow-card);
+      }
+      .at-profile__photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.3s ease;
+      }
+      .at-profile__photo.is-loading img {
+        opacity: 0;
+      }
+      .at-profile__photo.is-loading::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.55),
+          transparent
+        );
+        transform: translateX(-100%);
+        animation: at-shimmer 1.2s infinite;
+      }
+      @keyframes at-shimmer {
+        to {
+          transform: translateX(100%);
         }
+      }
 
-        .at-hero__desc {
-            margin: 0;
-            color: var(--text-secondary);
+      .at-detail {
+        margin: 0;
+        min-width: 0;
+        font-size: clamp(14px, 0.9rem + 0.4vw, 18px);
+        line-height: 1.6;
+        color: var(--text-primary);
+      }
+      .at-detail__row {
+        display: grid;
+        grid-template-columns: minmax(110px, 200px) minmax(0, 1fr);
+        gap: 4px 16px;
+        align-items: baseline;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--bg-gray);
+      }
+      .at-detail dt {
+        font-weight: 700;
+        color: var(--brand-primary);
+      }
+      .at-detail dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .at-detail a {
+        color: inherit;
+      }
+
+      .at-switcher button:focus-visible,
+      .at-detail a:focus-visible {
+        outline: 2px solid var(--brand-primary);
+        outline-offset: 2px;
+      }
+
+      @media (max-width: 1024px) {
+        .at-profile .container {
+          padding-inline: clamp(16px, 4vw, 40px);
         }
-
-        .at-profile {
-            padding-top: calc(var(--space-48) + var(--space-8));
-            padding-bottom: calc(var(--space-48) + var(--space-24));
-            background-color: var(--bg-white);
-            box-sizing: border-box;
-            width: 100%;
-        }
-
         .at-profile__grid {
-            display: grid;
-            grid-template-columns: 360px 1fr;
-            align-items: center;
-            gap: 60px;
-            box-sizing: border-box;
-            width: 100%;
+          grid-template-columns: 1fr;
+          gap: 40px;
         }
-
         .at-profile__photo {
-            width: 360px;
-            height: 485px;
-            object-fit: cover;
-            display: block;
-            border-radius: var(--radius-card);
-            background-color: var(--bg-gray);
-            box-shadow: var(--shadow-card);
-            box-sizing: border-box;
+          margin: 0 auto;
         }
+      }
 
-        .at-profile__list {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            font-size: 18px;
-            font-weight: 400;
-            line-height: 36px;
-            color: var(--text-primary);
-            box-sizing: border-box;
-            width: 100%;
-            min-width: 0;
+      @media (max-width: 480px) {
+        .at-detail__row {
+          grid-template-columns: 1fr;
         }
-
-        .at-profile__list li {
-            overflow-wrap: break-word;
+        .at-detail dt {
+          grid-column: 1 / -1;
         }
+      }
 
-        .at-profile__list strong {
-            font-weight: 700;
-            color: var(--brand-primary);
+      @media (prefers-reduced-motion: reduce) {
+        .at-profile__body,
+        .at-profile__photo img {
+          transition: none;
         }
-
-        /* Responsivitas Tablet & Layar Menengah (<= 1024px) */
-        @media (max-width: 1024px) {
-            .at-profile .container {
-                padding-left: 40px;
-                padding-right: 40px;
-            }
-
-            .at-profile__grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .at-profile__photo {
-                width: 100%;
-                max-width: 360px;
-                height: auto;
-                aspect-ratio: 360 / 485;
-                margin: 0 auto;
-            }
+        .at-profile__photo.is-loading::after {
+          animation: none;
         }
-
-        /* Responsivitas Smartphone / Android / iPhone (<= 768px) */
-        @media (max-width: 768px) {
-            .at-profile .container {
-                padding-left: 24px;
-                padding-right: 24px;
-            }
-
-            .at-profile__list {
-                font-size: 15px;
-                line-height: 1.8;
-            }
-        }
-
-        /* Responsivitas Perangkat Sangat Kecil / iPhone SE (<= 480px) */
-        @media (max-width: 480px) {
-            .at-profile .container {
-                padding-left: 16px;
-                padding-right: 16px;
-            }
-
-            .at-profile__list {
-                font-size: 14px;
-                line-height: 1.6;
-            }
-        }
+      }
     </style>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <div id="navbar-container"></div>
-
     <div id="carousel-container"></div>
 
-    <section class="at-profile">
-        <div class="container at-profile__grid">
-            <img class="at-profile__photo" id="instruktur-foto" src="" alt="">
-            <ul class="at-profile__list" id="instruktur-detail"></ul>
+    <section class="at-profile" aria-label="Profil instruktur">
+      <div class="container">
+        <nav
+          class="at-switcher"
+          id="instruktur-switcher"
+          aria-label="Pilih instruktur"
+        ></nav>
+
+        <p class="at-notice" id="instruktur-notice" role="status" hidden></p>
+
+        <div class="at-profile__body" id="instruktur-konten">
+          <div class="at-profile__grid">
+            <div class="at-profile__photo is-loading" id="instruktur-foto-wrap">
+              <img
+                id="instruktur-foto"
+                width="360"
+                height="485"
+                decoding="async"
+                alt=""
+              />
+            </div>
+            <dl class="at-detail" id="instruktur-detail"></dl>
+          </div>
         </div>
+      </div>
     </section>
 
     <div id="cta-container"></div>
     <div id="footer-container"></div>
 
     <script>
-        window.current_page = 'pelatihan';
-        window.navbar_autorender = false;
-        window.carousel_autorender = false;
-        window.footer_autorender = false;
+      window.current_page = "pelatihan";
+      window.navbar_autorender = false;
+      window.carousel_autorender = false;
+      window.footer_autorender = false;
     </script>
 
     <script src="../../../../Components/ctacontainer.js"></script>
     <script src="../../../../Components/button.js"></script>
-    <script src="../../../../Components/card.js"></script>
     <script src="../../../../Components/carousel.js"></script>
     <script src="../../../../Components/navbar.js"></script>
     <script src="../../../../Components/footer.js"></script>
 
     <script>
-        (function () {
-            "use strict";
+      (function () {
+        "use strict";
 
-            var baseUrl = (typeof window.baseUrl === 'string' && window.baseUrl !== '') ? window.baseUrl : '../../../..';
-            var imagesUrl = baseUrl + '/Assets/images/';
-            var pelatihanUrl = baseUrl + '/Pages/Pelatihan/index.html';
-            var hubungiUrl = baseUrl + '/Pages/HubungiKami/index.html';
+        var baseUrl =
+          typeof window.baseUrl === "string" && window.baseUrl !== ""
+            ? window.baseUrl
+            : "../../../..";
+        var imagesUrl = baseUrl + "/Assets/images/";
+        var pelatihanUrl = baseUrl + "/Pages/Pelatihan/index.html";
+        var hubungiUrl = baseUrl + "/Pages/HubungiKami/index.html";
+        var carouselHeroSrc =
+          imagesUrl + "Foto-Instruktur/foto_carousel_instruktur.png";
 
-            var instrukturKatalog = {
-                1: {
-                    id: 1,
-                    foto: "instruktur-1.jpg",
-                    nama: "Nama Instruktur 1",
-                    peran: "Web Development",
-                    jabatan: "Instruktur Web Development",
-                    bidang: "Pemrograman Web Fullstack, HTML/CSS, JavaScript & PHP",
-                    npwp: "12.345.678.9-011.000",
-                    nidn: "0412038501",
-                    email: "instruktur1@jtinova.com",
-                    telepon: "+62 812-3456-7891",
-                    pendidikan: "S2 Teknik Informatika, Universitas Teknologi Nusantara",
-                    sertifikasi: "Certified Web Developer, AWS Certified Cloud Practitioner",
-                    pengalaman: "8 Tahun sebagai praktisi industri web dan pengajar aktif di TEFA JTI."
-                },
-                2: {
-                    id: 2,
-                    foto: "instruktur-2.jpg",
-                    nama: "Nama Instruktur 2",
-                    peran: "UI/UX Design",
-                    jabatan: "Instruktur UI/UX Design",
-                    bidang: "UI/UX Design, Figma, User Research & Design System",
-                    npwp: "12.345.678.9-012.000",
-                    nidn: "0412038502",
-                    email: "instruktur2@jtinova.com",
-                    telepon: "+62 812-3456-7892",
-                    pendidikan: "S2 Desain Komunikasi Visual, Universitas Teknologi Nusantara",
-                    sertifikasi: "Google UX Design Professional Certificate, Adobe Certified Expert",
-                    pengalaman: "6 Tahun sebagai product designer dan mentor workshop desain."
-                },
-                3: {
-                    id: 3,
-                    foto: "instruktur-3.jpg",
-                    nama: "Nama Instruktur 3",
-                    peran: "Jaringan & Keamanan",
-                    jabatan: "Instruktur Jaringan & Keamanan",
-                    bidang: "Infrastruktur Jaringan, Administrasi Server & Keamanan Siber",
-                    npwp: "12.345.678.9-013.000",
-                    nidn: "0412038503",
-                    email: "instruktur3@jtinova.com",
-                    telepon: "+62 812-3456-7893",
-                    pendidikan: "S2 Teknik Komputer, Universitas Teknologi Nusantara",
-                    sertifikasi: "Cisco CCNA, CompTIA Security+, Mikrotik Certified Network Associate",
-                    pengalaman: "7 Tahun sebagai network engineer dan instruktur laboratorium jaringan."
-                },
-                4: {
-                    id: 4,
-                    foto: "instruktur-4.jpg",
-                    nama: "Nama Instruktur 4",
-                    peran: "Data & Analitik",
-                    jabatan: "Instruktur Data & Analitik",
-                    bidang: "Analisis Data, Python, Visualisasi Data & Business Intelligence",
-                    npwp: "12.345.678.9-014.000",
-                    nidn: "0412038504",
-                    email: "instruktur4@jtinova.com",
-                    telepon: "+62 812-3456-7894",
-                    pendidikan: "S2 Sains Komputasi & Statistik, Universitas Teknologi Nusantara",
-                    sertifikasi: "Certified Data Analyst, Microsoft Power BI Certified",
-                    pengalaman: "6 Tahun sebagai data specialist dan pengajar bootcamp data."
-                }
-            };
+        var instrukturKatalog = {
+          1: {
+            id: 1,
+            foto: "Foto-Instruktur/foto1.jpg",
+            nama: "Reza Putra Pradana, S.Kom., M.T",
+            prodi: "Teknologi Rekayasa Perangkat Lunak PSDKU Sabu Raijua",
+            nidn: "7642775676130242",
+            nip: "199703102024061001",
+            jabatan: "Asisten Ahli",
+            status: "PNS",
+            golongan: "Penata Muda Tingkat I / IIIb",
+            ttl: "Banyuwangi, 10 Maret 1997",
+            email: "reza_pd@polije.ac.id",
+          },
+          2: {
+            id: 2,
+            foto: "Foto-Instruktur/foto2.jpg",
+            nama: "Beni Widiawan, S.ST, MT",
+            prodi: "Dosen Teknologi Rekayasa Perangkat Lunak PSDKU Sabu Raijua",
+            nidn: "0016087806",
+            nip: "19780816 200501 1 002",
+            jabatan: "Lektor",
+            status: "PNS",
+            ttl: "16 Agustus 1978",
+            email: "beni@polije.ac.id",
+          },
+          3: {
+            id: 3,
+            foto: "Foto-Instruktur/foto3.jpg",
+            nama: "Muhammad Beni Fajri, S. Tr.Kom",
+            nip: "200006062025061011",
+            status: "PNS",
+            lab: "Rekayasa Perangkat Lunak",
+          },
+          4: {
+            id: 4,
+            foto: "Foto-Instruktur/foto4.jpg",
+            nama: "Ely Mulyadi, SE, M.Kom",
+            prodi: "Dosen Manajemen Informatika",
+            nidn: "0017067306",
+            nip: "19730617 202321 1 006",
+            jabatan: "Asisten Ahli",
+            status: "PPPK",
+            golongan: "Golongan X (S2/P3K)",
+            ttl: "Brebes, 01 Januari",
+            email: "elymulyadi@polije.ac.id",
+          },
+          5: {
+            id: 5,
+            foto: "Foto-Instruktur/foto5.jpg",
+            nama: "Egy Raka Tiony, A.Md",
+            nip: "T19960710202105101",
+            status: "PPPK",
+            lab: "Multimedia Cerdas",
+          },
+        };
 
-            var params = new URLSearchParams(window.location.search);
-            var rawId = params.get("id");
-            var parsedId = rawId !== null ? parseInt(rawId, 10) : 1;
-            var orang = instrukturKatalog[parsedId] || instrukturKatalog[1];
-            var fotoSrc = imagesUrl + (orang.foto || "dummy.jpg");
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var kontenEl = $("instruktur-konten");
+        var fotoWrapEl = $("instruktur-foto-wrap");
+        var fotoEl = $("instruktur-foto");
+        var detailEl = $("instruktur-detail");
+        var switcherEl = $("instruktur-switcher");
+        var noticeEl = $("instruktur-notice");
+        var idAktif = null;
+        var kurangiGerak = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
 
-            document.title = "Profil Instruktur - " + orang.nama + " - JTI NOVA";
+        function mount(containerId, fnName, options) {
+          var el = $(containerId);
+          if (el && typeof window[fnName] === "function") {
+            el.textContent = "";
+            window[fnName](el, options);
+          }
+        }
 
-            var navContainer = document.getElementById("navbar-container");
-            if (navContainer && typeof window.mountNavbar === "function") {
-                window.mountNavbar(navContainer, { current_page: "pelatihan", base_url: baseUrl });
+        function bacaIdDariUrl() {
+          var raw = new URLSearchParams(window.location.search).get("id");
+          if (raw === null) return { id: 1, valid: true };
+          var id = parseInt(raw, 10);
+          return instrukturKatalog[id]
+            ? { id: id, valid: true }
+            : { id: 1, valid: false };
+        }
+
+        function namaSingkat(nama) {
+          return nama.split(",")[0];
+        }
+
+        function renderHero(orang) {
+          var keterangan = [
+            orang.jabatan,
+            orang.prodi,
+            orang.lab ? "Lab " + orang.lab : "",
+            !orang.jabatan && !orang.prodi && !orang.lab ? orang.status : "",
+          ]
+            .filter(Boolean)
+            .join(" · ");
+
+          mount("carousel-container", "mountCarousel", {
+            carousel_type: "hero",
+            carousel_slides: [
+              {
+                id: orang.id,
+                image: carouselHeroSrc,
+                title: orang.nama,
+                description: keterangan,
+                buttons: [
+                  {
+                    text: "Hubungi Kami",
+                    link: hubungiUrl,
+                    variant: "primary",
+                  },
+                  {
+                    text: "Kembali ke Pelatihan",
+                    link: pelatihanUrl + "#instruktur",
+                    variant: "outline-white",
+                  },
+                ],
+              },
+            ],
+          });
+        }
+
+        function renderFoto(orang) {
+          fotoWrapEl.classList.add("is-loading");
+          fotoEl.onload = function () {
+            fotoWrapEl.classList.remove("is-loading");
+          };
+          fotoEl.onerror = function () {
+            fotoWrapEl.classList.remove("is-loading");
+          };
+          fotoEl.alt = "Foto " + orang.nama;
+          fotoEl.src = orang.foto ? imagesUrl + orang.foto : "";
+        }
+
+        function renderDetail(orang) {
+          var items = [
+            ["Nama Lengkap", orang.nama],
+            ["Program Studi", orang.prodi],
+            ["NIDN", orang.nidn],
+            ["NIP", orang.nip],
+            ["Jabatan", orang.jabatan],
+            ["Status", orang.status],
+            ["Golongan", orang.golongan],
+            ["Tempat, Tanggal Lahir", orang.ttl],
+            ["Email", orang.email, "mailto:" + orang.email],
+            ["Lokasi Lab", orang.lab],
+          ].filter(function (item) {
+            return item[1];
+          });
+
+          detailEl.textContent = "";
+          items.forEach(function (item) {
+            var row = document.createElement("div");
+            row.className = "at-detail__row";
+
+            var dt = document.createElement("dt");
+            dt.textContent = item[0];
+
+            var dd = document.createElement("dd");
+            if (item[2]) {
+              var a = document.createElement("a");
+              a.href = item[2];
+              a.textContent = item[1];
+              dd.appendChild(a);
+            } else {
+              dd.textContent = item[1];
             }
 
-            var carouselSlides = [
-                {
-                    id: 1,
-                    image: fotoSrc,
-                    title: orang.nama,
-                    description: orang.jabatan + " · " + orang.bidang,
-                    buttons: [
-                        { text: "Hubungi Kami", link: hubungiUrl, variant: "primary" },
-                        { text: "Kembali ke Pelatihan", link: pelatihanUrl + "#instruktur", variant: "outline-white" }
-                    ]
-                }
-            ];
+            row.appendChild(dt);
+            row.appendChild(dd);
+            detailEl.appendChild(row);
+          });
+        }
 
-            var carouselContainer = document.getElementById("carousel-container");
-            if (carouselContainer && typeof window.mountCarousel === "function") {
-                window.mountCarousel(carouselContainer, {
-                    carousel_type: "hero",
-                    carousel_slides: carouselSlides
+        function renderSwitcher() {
+          switcherEl.textContent = "";
+          Object.keys(instrukturKatalog).forEach(function (key) {
+            var orang = instrukturKatalog[key];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.dataset.id = orang.id;
+            btn.textContent = namaSingkat(orang.nama);
+            btn.setAttribute("aria-current", String(orang.id === idAktif));
+            switcherEl.appendChild(btn);
+          });
+        }
+
+        function tampilkan(id) {
+          var orang = instrukturKatalog[id];
+          idAktif = id;
+          document.title = "Profil Instruktur - " + orang.nama + " - JTI NOVA";
+          renderHero(orang);
+          renderFoto(orang);
+          renderDetail(orang);
+          renderSwitcher();
+        }
+
+        function pilih(id, perbaruiUrl) {
+          if (id === idAktif) return;
+          kontenEl.classList.add("is-switching");
+          setTimeout(
+            function () {
+              tampilkan(id);
+              if (perbaruiUrl) {
+                history.pushState({ id: id }, "", "?id=" + id);
+              }
+              kontenEl.classList.remove("is-switching");
+              var aktif = switcherEl.querySelector('[aria-current="true"]');
+              if (aktif) {
+                aktif.scrollIntoView({
+                  block: "nearest",
+                  inline: "center",
+                  behavior: kurangiGerak ? "auto" : "smooth",
                 });
-            }
+              }
+            },
+            kurangiGerak ? 0 : 180,
+          );
+        }
 
-            var fotoEl = document.getElementById("instruktur-foto");
-            if (fotoEl) {
-                fotoEl.src = fotoSrc;
-                fotoEl.alt = orang.nama;
-                fotoEl.addEventListener("error", function () {
-                    if (fotoEl.src.indexOf("dummy.jpg") === -1) {
-                        fotoEl.src = imagesUrl + "dummy.jpg";
-                    }
-                });
-            }
+        switcherEl.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-id]");
+          if (btn) pilih(parseInt(btn.dataset.id, 10), true);
+        });
 
-            var detailItems = [
-                ["Nama Lengkap", orang.nama],
-                ["Jabatan", orang.jabatan],
-                ["Bidang Keahlian", orang.bidang],
-                ["NPWP", orang.npwp],
-                ["Nomor Induk / NIDN", orang.nidn],
-                ["Email", orang.email],
-                ["Nomor Telepon", orang.telepon],
-                ["Pendidikan Terakhir", orang.pendidikan],
-                ["Riwayat Sertifikasi", orang.sertifikasi],
-                ["Pengalaman Profesional", orang.pengalaman]
-            ];
+        window.addEventListener("popstate", function () {
+          pilih(bacaIdDariUrl().id, false);
+        });
 
-            var listEl = document.getElementById("instruktur-detail");
-            if (listEl) {
-                listEl.textContent = "";
-                detailItems.forEach(function (pair) {
-                    var li = document.createElement("li");
-                    var strong = document.createElement("strong");
-                    strong.textContent = pair[0] + ": ";
+        mount("navbar-container", "mountNavbar", {
+          current_page: "pelatihan",
+          base_url: baseUrl,
+        });
 
-                    li.appendChild(strong);
-                    li.appendChild(document.createTextNode(pair[1]));
-                    listEl.appendChild(li);
-                });
-            }
+        var awal = bacaIdDariUrl();
+        if (!awal.valid) {
+          noticeEl.textContent =
+            "Instruktur yang diminta tidak ditemukan. Menampilkan profil pertama.";
+          noticeEl.hidden = false;
+        }
+        tampilkan(awal.id);
 
-            var ctaContainer = document.getElementById("cta-container");
-            if (ctaContainer && typeof window.mountCta === "function") {
-                window.mountCta(ctaContainer, {
-                    title: "Tertarik mengikuti pelatihan ini?",
-                    subtitle: "Hubungi tim JTI NOVA untuk informasi pendaftaran, jadwal kelas, dan konsultasi program.",
-                    btn_text: "Hubungi Kami",
-                    btn_href: hubungiUrl,
-                    variant: "dark"
-                });
-            }
-            
-            var footerContainer = document.getElementById("footer-container");
-            if (footerContainer && typeof window.mountFooter === "function") {
-                window.mountFooter(footerContainer, { current_page: "pelatihan", base_url: baseUrl });
-            }
-        })();
+        mount("cta-container", "mountCta", {
+          title: "Tertarik mengikuti pelatihan ini?",
+          subtitle:
+            "Hubungi tim JTI NOVA untuk informasi pendaftaran, jadwal kelas, dan konsultasi program.",
+          btn_text: "Hubungi Kami",
+          btn_href: hubungiUrl,
+          variant: "dark",
+        });
+
+        mount("footer-container", "mountFooter", {
+          current_page: "pelatihan",
+          base_url: baseUrl,
+        });
+      })();
     </script>
-
-</body>
-
+  </body>
 </html>
