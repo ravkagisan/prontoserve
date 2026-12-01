@@ -140,9 +140,9 @@
     height: 100%;
     display: flex;
     align-items: center;
-    max-width: var(--container-max-width, 1200px);
+    max-width: var(--container-max-width, 1440px);
     margin: 0 auto;
-    padding: 0 var(--container-padding-x, 120px);
+    padding: 0 var(--container-padding-x, 64px);
     box-sizing: border-box;
     width: 100%;
   }
@@ -305,9 +305,9 @@
 
   .cards-carousel-section {
     width: 100%;
-    max-width: var(--container-max-width, 1200px);
+    max-width: var(--container-max-width, 1440px);
     margin: 0 auto;
-    padding: var(--space-48, 48px) var(--container-padding-x, 120px);
+    padding: var(--space-48, 48px) var(--container-padding-x, 64px);
     box-sizing: border-box;
     position: relative;
   }

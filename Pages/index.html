@@ -99,7 +99,7 @@ img { max-width: 100%; }
     position: relative;
     background-color: var(--bg-dark);
     border-bottom: 3px solid var(--brand-primary);
-    min-height: calc(82vh / var(--page-zoom, 1));
+    min-height: 78vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -564,22 +564,8 @@ img { max-width: 100%; }
 .alur-card__title,
 .pel-row__judul { overflow-wrap: anywhere; }
 
-:root { --page-zoom: 1; }
-html { zoom: var(--page-zoom); }
-body > nav,
-body > header,
-body > .navbar,
-body > #navbar { zoom: calc(1 / var(--page-zoom)); }
-
-@media (min-width: 1280px) and (max-width: 1599px) {
-    :root { --page-zoom: 0.9; }
-}
-@media (min-width: 1600px) {
-    :root { --page-zoom: 0.8; }
-}
-
 @media (max-width: 1280px) {
-    .container { padding-left: 64px; padding-right: 64px; }
+    .container { padding-left: 48px; padding-right: 48px; }
 }
 
 @media (max-width: 1024px) {
