@@ -24,14 +24,14 @@
             font-size: 32px;
             font-weight: 700;
             margin: 0 0 var(--space-8);
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         .portofolio-page-subtitle {
             color: var(--text-secondary);
             font-size: 14.5px;
             margin: 0;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         .portofolio-search-container {
@@ -68,7 +68,7 @@
             border: 1px solid var(--border-default);
             background-color: var(--bg-white);
             color: var(--text-primary);
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', sans-serif;
             font-size: 13px;
             font-weight: 500;
             padding: 8px 18px;
@@ -101,7 +101,7 @@
             border: 1.5px solid #ef4444;
             background-color: #fef2f2;
             color: #dc2626;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', sans-serif;
             font-size: 13.5px;
             font-weight: 500;
             padding: 9px 24px;
@@ -110,16 +110,21 @@
             text-align: center;
         }
 
-        .portofolio-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: var(--space-24);
-        }
+           .portofolio-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
 
         .portofolio-grid-item {
-            display: flex;
-            height: 100%;
-        }
+    display: inline-block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 24px;
+    break-inside: avoid;
+    vertical-align: top;
+}
 
         .portofolio-empty-state-card {
             text-align: center;
@@ -157,7 +162,7 @@
             font-size: 20px;
             font-weight: 700;
             margin: 0 0 var(--space-8);
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         .empty-desc {
@@ -165,7 +170,7 @@
             font-size: 14px;
             margin: 0 0 var(--space-24);
             line-height: 1.5;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', sans-serif;
             max-width: 440px;
         }
 
@@ -184,14 +189,14 @@
             font-size: 28px;
             font-weight: 700;
             margin: 0 0 var(--space-8);
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         .featured-case-subtitle {
             color: var(--text-secondary);
             font-size: 14px;
             margin: 0;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         .featured-case-card {
@@ -229,7 +234,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #1E1E1E 0%, #DC2626 100%);
+            background: linear-gradient(135deg, #1e3a5f 0%, #5f7a94 100%);
             color: var(--bg-white);
         }
 
@@ -247,151 +252,172 @@
 
         .featured-case-badge {
             display: inline-block;
-            background-color: var(--bg-dark);
+            background-color: var(--brand-slate);
             color: var(--bg-white);
             font-size: 11px;
             font-weight: 600;
             padding: 5px 12px;
             border-radius: var(--radius-badge);
+
             margin-top: 16px;
             margin-bottom: var(--space-16);
         }
 
         .featured-case-headline {
-            font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-            font-weight: 600;
-            color: var(--text-primary);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--brand-primary);
             margin: 0 0 var(--space-16);
-            line-height: 1.35;
-            letter-spacing: -0.01em;
-            font-family: 'Poppins', sans-serif;
+            line-height: 1.3;
+            font-family: 'Inter', sans-serif;
         }
 
         .featured-case-desc {
-            font-size: 14px;
-            line-height: 1.65;
+            font-size: 13.5px;
+            line-height: 1.6;
             color: var(--text-secondary);
             margin: 0 0 var(--space-16);
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         .featured-case-result {
-            font-size: 13.5px;
-            line-height: 1.55;
+            font-size: 13px;
+            line-height: 1.5;
             color: var(--text-primary);
             font-weight: 500;
             margin: 0 0 var(--space-24);
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
-        .capabilities-section {
-            background-color: var(--bg-dark);
-            color: var(--text-on-dark);
+        .tech-stack-section {
+            background-color: var(--bg-white);
             padding: var(--space-80) 0;
+            text-align: center;
+            overflow: hidden;
         }
 
-        .capabilities-head {
-            max-width: 680px;
-            margin-bottom: var(--space-48);
+        .tech-stack-title {
+            color: var(--brand-primary);
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0 0 var(--space-8);
+            font-family: 'Inter', sans-serif;
         }
 
-        .capabilities-kicker {
+        .tech-stack-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin: 0 0 var(--space-48);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tech-marquee {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+            padding: 10px 0;
+        }
+
+        .tech-marquee__track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            animation: tech-marquee-scroll 28s linear infinite;
+        }
+
+        @keyframes tech-marquee-scroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tech-marquee__track {
+                animation: none;
+            }
+        }
+
+        .tech-marquee__item {
+            flex: 0 0 auto;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--brand-primary);
-            margin-bottom: 10px;
-        }
-
-        .capabilities-kicker::before {
-            content: "";
-            display: inline-block;
-            width: 20px;
-            height: 2px;
-            background-color: var(--brand-primary);
-        }
-
-        .capabilities-title {
-            color: var(--text-on-dark);
-            font-size: clamp(1.75rem, 3vw, 2.5rem);
-            font-weight: 700;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-            margin: 0 0 12px;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .capabilities-subtitle {
-            color: var(--text-on-dark-muted);
-            font-size: 15px;
-            line-height: 1.65;
-            margin: 0;
-            max-width: 65ch;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .capabilities-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .capability-card {
-            background-color: var(--bg-dark-card);
-            border: 1px solid var(--border-dark);
-            border-radius: var(--radius-card);
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
+            justify-content: center;
             gap: 12px;
-            transition: border-color 0.25s ease, transform 0.25s ease;
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-pill);
+            padding: 12px 28px;
+            margin-right: var(--space-24);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+            cursor: default;
+            user-select: none;
+            filter: grayscale(100%);
+            opacity: 0.55;
+            color: #64748b;
         }
 
-        .capability-card:hover {
+        .tech-marquee__item:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: translateY(-3px) scale(1.02);
             border-color: var(--brand-primary);
-            transform: translateY(-3px);
-        }
-
-        .capability-card__scope {
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+            box-shadow: 0 8px 20px rgba(30, 58, 95, 0.12);
             color: var(--brand-primary);
         }
 
-        .capability-card__title {
-            font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+       
+.tech-marquee__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+}
+
+.tech-marquee__icon img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.tech-marquee__item:hover .tech-marquee__icon img {
+    transform: scale(1.12);
+}
+
+
+        .tech-marquee__item:hover .tech-icon-colored[data-color] {
+            color: attr(data-color color);
+        }
+
+        .tech-marquee__item:hover .tech-icon-colored[data-color="#FF2D20"] { color: #FF2D20; stroke: #FF2D20; }
+        .tech-marquee__item:hover .tech-icon-colored[data-color="#61DAFB"] { color: #61DAFB; stroke: #61DAFB; }
+        .tech-marquee__item:hover .tech-icon-colored[data-color="#61DAFB"] circle { fill: #61DAFB; }
+        .tech-marquee__item:hover .tech-icon-colored[data-color="#02569B"] { fill: #02569B; }
+        .tech-marquee__item:hover .tech-icon-colored[data-color="#339933"] { fill: #339933; }
+        .tech-marquee__item:hover .tech-icon-colored[data-color="#00758F"] { stroke: #00758F; }
+        .tech-marquee__item:hover .tech-icon-colored[data-color="#00979D"] { stroke: #00979D; }
+        .tech-marquee__item:hover .tech-icon-colored[data-color="#2496ED"] { fill: #2496ED; }
+
+        .tech-icon-figma .figma-p1 { fill: #64748b; transition: fill 0.3s ease; }
+        .tech-icon-figma .figma-p2 { fill: #64748b; transition: fill 0.3s ease; }
+        .tech-icon-figma .figma-p3 { fill: #64748b; transition: fill 0.3s ease; }
+        .tech-icon-figma .figma-p4 { fill: #64748b; transition: fill 0.3s ease; }
+        .tech-icon-figma .figma-p5 { fill: #64748b; transition: fill 0.3s ease; }
+
+        .tech-marquee__item:hover .tech-icon-figma .figma-p1 { fill: #F24E1E; }
+        .tech-marquee__item:hover .tech-icon-figma .figma-p2 { fill: #1ABCFE; }
+        .tech-marquee__item:hover .tech-icon-figma .figma-p3 { fill: #A259FF; }
+        .tech-marquee__item:hover .tech-icon-figma .figma-p4 { fill: #0ACF83; }
+        .tech-marquee__item:hover .tech-icon-figma .figma-p5 { fill: #FF7262; }
+
+        .tech-marquee__name {
+            font-family: 'Inter', sans-serif;
+            font-size: 14.5px;
             font-weight: 600;
-            color: var(--text-on-dark);
-            margin: 0;
-            line-height: 1.35;
-        }
-
-        .capability-card__desc {
-            font-size: 14px;
-            line-height: 1.65;
-            color: var(--text-on-dark-muted);
-            margin: 0;
-        }
-
-        .capability-card__outcome {
-            margin-top: auto;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-dark);
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-on-dark);
-        }
-
-        @media (max-width: 768px) {
-            .capabilities-grid {
-                grid-template-columns: 1fr;
-            }
+            white-space: nowrap;
         }
 
         html { -webkit-text-size-adjust: 100%; }
@@ -658,6 +684,37 @@
                 transform: none;
             }
         }
+
+        /* Ukuran gambar landscape */
+.portofolio-grid-item .card-img-top,
+.portofolio-grid-item .card-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Khusus 2 gambar portrait */
+.portofolio-grid-item.portrait-project .card-img-top,
+.portofolio-grid-item.portrait-project .card-img {
+    aspect-ratio: 9 / 16;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .portofolio-grid {
+        column-count: 2;
+    }
+}
+
+/* HP */
+@media (max-width: 640px) {
+    .portofolio-grid {
+        column-count: 1;
+    }
+}
     </style>
 </head>
 
@@ -681,7 +738,7 @@
 
                 <div class="featured-case-content">
                     <span class="featured-case-badge">Mobile App</span>
-                    <h3 class="featured-case-headline">Aplikasi Absensi Mahasiswa</h3>
+                    <h3 class="featured-case-headline">E Presensi Polije</h3>
                     <p class="featured-case-desc">
                         Aplikasi absensi mahasiswa berbasis digital yang memudahkan proses pencatatan kehadiran, pemantauan presensi, serta pengelolaan data kehadiran secara praktis dan efisien.
                     </p>
@@ -728,43 +785,14 @@
         </div>
     </section>
 
-    <section class="capabilities-section" aria-labelledby="capabilities-title">
+    <section class="tech-stack-section">
         <div class="container">
-            <div class="capabilities-head">
-                <span class="capabilities-kicker">Kapabilitas &amp; Arsitektur</span>
-                <h2 class="capabilities-title" id="capabilities-title">Solusi yang Kami Bangun &amp; Terapkan</h2>
-                <p class="capabilities-subtitle">Setiap proyek JTI NOVA dirancang untuk menyelesaikan kendala operasional mitra secara terukur, dari sistem informasi kampus hingga perangkat IoT lapangan.</p>
-            </div>
+            <h2 class="tech-stack-title">Tech Stack</h2>
+            <p class="tech-stack-subtitle">Teknologi yang kami gunakan</p>
+        </div>
 
-            <div class="capabilities-grid">
-                <article class="capability-card">
-                    <span class="capability-card__scope">Sistem Informasi &amp; Web</span>
-                    <h3 class="capability-card__title">Portal Akademik, Kantin &amp; Layanan Publik</h3>
-                    <p class="capability-card__desc">Menggantikan pencatatan manual dengan arsitektur web terpusat, manajemen hak akses berbasis peran, dan basis data relasional yang mudah diaudit.</p>
-                    <p class="capability-card__outcome">Deliverable: Sistem Informasi Akademik, Dikantin Polije, CDC Polije, &amp; Layanan Desa.</p>
-                </article>
-
-                <article class="capability-card">
-                    <span class="capability-card__scope">Aplikasi Mobile</span>
-                    <h3 class="capability-card__title">Presensi Mahasiswa &amp; Aplikasi Lapangan</h3>
-                    <p class="capability-card__desc">Mempercepat rekap kehadiran dan pelaporan aktivitas lapangan melalui aplikasi Android/iOS dengan validasi lokasi serta sinkronisasi API real-time.</p>
-                    <p class="capability-card__outcome">Deliverable: Aplikasi Absensi Mahasiswa &amp; integrasi portal layanan.</p>
-                </article>
-
-                <article class="capability-card">
-                    <span class="capability-card__scope">Internet of Things (IoT)</span>
-                    <h3 class="capability-card__title">Pemantauan Lahan &amp; Telemetri Sensor</h3>
-                    <p class="capability-card__desc">Menghubungkan sensor lapangan ke dashboard pemantauan jarak jauh untuk membantu pengelola lahan membaca kondisi lingkungan secara berkala.</p>
-                    <p class="capability-card__outcome">Deliverable: Smart Monitoring Pertanian &amp; modul praktikum Arduino.</p>
-                </article>
-
-                <article class="capability-card">
-                    <span class="capability-card__scope">Multimedia &amp; Edukasi Teknis</span>
-                    <h3 class="capability-card__title">Produksi Konten &amp; Pelatihan Vokasi</h3>
-                    <p class="capability-card__desc">Menyusun materi pembelajaran interaktif, webinar transformasi digital, serta kelas praktik Scratch dan Arduino di Lab Komputer JTI Polije.</p>
-                    <p class="capabilities-card__outcome">Deliverable: Coding Camp JTI Polije &amp; seri webinar literasi digital.</p>
-                </article>
-            </div>
+        <div class="tech-marquee" aria-label="Teknologi yang digunakan">
+            <div class="tech-marquee__track" id="techMarqueeTrack"></div>
         </div>
     </section>
 
@@ -832,71 +860,182 @@
             var proyekList = [
                 {
                     id: 1,
-                    slug: "sistem-informasi-akademik",
-                    title: "Sistem Informasi Akademik",
-                    category: "Website",
-                    category_slug: "website",
-                    image: imagesUrl + "sia.jpg",
+                    slug: "dikantin-polije",
+                    title: "Dikantin Polije",
+                    category: "Web & Mobile App",
+                    category_slug: "web-mobile-app",
+                    image: imagesUrl + "dikantin.png",
                     gradient: "linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #38bdf8 100%)",
                     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>'
                 },
                 {
                     id: 2,
-                    slug: "aplikasi-absensi-mahasiswa",
-                    title: "Aplikasi Absensi Mahasiswa",
-                    category: "Mobile App",
-                    category_slug: "mobile-app",
-                    image: imagesUrl + "aplikasi.png",
+                    slug: "aplikasi-kasir-tefa-backery-polije",
+                    title: "Aplikasi Kasir Tefa Backery Polije",
+                    category: "Web & Mobile App",
+                    category_slug: "web-mobile-app", 
+                    image: imagesUrl + "layanan-desa.png",
                     gradient: "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%)",
                     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>'
                 },
                 {
                     id: 3,
-                    slug: "smart-monitoring-pertanian",
-                    title: "Smart Monitoring Pertanian",
-                    category: "IoT",
-                    category_slug: "iot",
-                    image: imagesUrl + "pertanian.jpg",
+                    slug: "my-nch-mobile",
+                    title: "MY NCH Mobile",
+                    category: "Website",
+                    category_slug: "website",
+                    image: imagesUrl + "my-nch.png",
                     gradient: "linear-gradient(135deg, #14532d 0%, #166534 50%, #15803d 100%)",
                     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"/><path d="M12 6v6l4 2"/></svg>'
                 },
                 {
                     id: 4,
-                    slug: "aplikasi-kasir-tefa-backery-polije",
-                    title: "Aplikasi Kasir Tefa Backery Polije",
-                    category: "Web & Mobile App",
-                    category_slug: "web-mobile-app",
-                    image: imagesUrl + "layanan-desa.png",
+                    slug: "e-presensi-polije",
+                    title: "E Presensi Polije",
+                    category: "Website",
+                    category_slug: "website",
+                    image: imagesUrl + "aplikasi.png",
                     gradient: "linear-gradient(135deg, #0369a1 0%, #0284c7 50%, #38bdf8 100%)",
                     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
                 },
                 {
                     id: 5,
-                    slug: "multimedia",
-                    title: "Multimedia",
-                    category: "Multimedia",
-                    category_slug: "multimedia",
-                    image: imagesUrl + "pp.jpg",
-                    gradient: "linear-gradient(135deg, #1E1E1E 0%, #2A2A2A 60%, #DC2626 100%)",
+                    slug: "teras-jti",
+                    title: "Teras Jti",
+                    category: "Website",
+                    category_slug: "website",
+                    image: imagesUrl + "teras-jti.png",
+                    gradient: "linear-gradient(135deg, #312e81 0%, #4338ca 50%, #6366f1 100%)",
                     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>'
                 },
                 {
                     id: 6,
-                    slug: "webinar-transformasi-digital",
-                    title: "Webinar Transformasi Digital",
-                    category: "Webinar",
-                    category_slug: "webinar",
-                    image: imagesUrl + "webinar.jpg",
-                    gradient: "linear-gradient(135deg, #222222 0%, #2E2E2E 60%, #B91C1C 100%)",
+                    slug: "daftar-ulang-polije",
+                    title: "Daftar Ulang Polije",
+                    category: "Website",
+                    category_slug: "website",
+                    image: imagesUrl + "daftar-ulang.png",
+                    gradient: "linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #3b0764 100%)",
                     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
-                }
+                },
+                {
+                    id: 7,
+                    slug: "aplikasi-e-kerjasama-polije",
+                    title: "Aplikasi E Kerjasama Polije",
+                    category: "Website",
+                    category_slug: "website",
+                    image: imagesUrl + "kerjasama-polije.png",
+                    portrait: true,
+                    gradient: "linear-gradient(135deg, #9f1239, #fb7185)"
+                },
+                {
+                    id: 8,
+                    slug: "aplikasi-kenaikan-pangkat-pegawai",
+                    title: "Aplikasi Kenaikan Pangkat Pegawai",
+                    category: "Website",
+                    category_slug: "website",
+                    image: imagesUrl + "kenaikan-pangkat.png",
+                    gradient: "linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #3b0764 100%)",
+                    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
+                },
+                {
+                    id: 9,
+                    slug: "aplikasi-lomba-cerdas-cermat",
+                    title: "Aplikasi Lomba cerdas Cermat",
+                    category: "Website",
+                    category_slug: "website",
+                    image: imagesUrl + "cerdas-cermat.png",
+                    gradient: "linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fcd34d 100%)",
+                    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
+                },
+                {
+                    id: 10,
+                    slug: "cdc-polije",
+                    title: "CDC Polije",
+                    category: "Web & Mobile App",
+                    category_slug: "web-mobile-app",
+                    image: imagesUrl + "cdc-polije.png",
+                    gradient: "linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fcd34d 100%)",
+                    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
+                },
+                {
+                    id: 11,
+                    slug: "ssc-smasa-web-app",
+                    title: "SSC SMASA Web App",
+                    category: "Website",
+                    category_slug: "website",
+                    image: imagesUrl + "ssc-smasaweb.png",
+                    gradient: "linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fcd34d 100%)",
+                    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
+                },
+                {
+                    id: 12,
+                    slug: "aplikasi-penjualan-jti-merchandise",
+                    title: "Aplikasi Penjualan JTI merchandise",
+                    category: "Website",
+                    category_slug: "website",
+                    image: imagesUrl + "jti-merchandise.png",
+                    gradient: "linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #3b0764 100%)",
+                    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
+                },
+                {
+                    id: 13,
+                    slug: "aplikasi-olimpiade-akuntansi-vokasi",
+                    title: "Aplikasi Olimpiade Akuntansi Vokasi",
+                    category: "Website",
+                    category_slug: "website",
+                    image: imagesUrl + "sia.jpg",
+                    gradient: "linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #3b0764 100%)",
+                    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
+                },
+                {
+                    id: 14,
+                    slug: "aplikasi-belanja-koperasi-online",
+                    title: "Aplikasi Belanja Koperasi Online",
+                    category: "Website",
+                    category_slug: "website",
+                    image: imagesUrl + "belankon.jpg",
+                    portrait: true,
+                    gradient: "linear-gradient(135deg, #9f1239, #fb7185)"
+                },
             ];
 
+            
+var techStacks = [
+    {
+        name: "React",
+        icon: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="Logo React">'
+    },
+    {
+        name: "Flutter",
+        icon: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="Logo Flutter">'
+    },
+    {
+        name: "Node.js",
+        icon: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Logo Node.js">'
+    },
+    {
+        name: "MySQL",
+        icon: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="Logo MySQL">'
+    },
+    {
+        name: "Figma",
+        icon: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Logo Figma">'
+    },
+    {
+        name: "Docker",
+        icon: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Logo Docker">'
+    }
+];
+
+
+            // Mount Navbar
             var navContainer = document.getElementById("navbar-container");
             if (navContainer && typeof window.mountNavbar === "function") {
                 window.mountNavbar(navContainer, { current_page: "portofolio", base_url: baseUrl });
             }
 
+            // Mount Carousel
             var carouselContainer = document.getElementById("carousel-container");
             if (carouselContainer && typeof window.mountCarousel === "function") {
                 window.mountCarousel(carouselContainer, {
@@ -905,6 +1044,7 @@
                 });
             }
 
+            // Render Search, Reset Button, dan Featured Case Button menggunakan renderButton
             var searchWrap = document.getElementById("portofolio-search-container");
             if (searchWrap && typeof window.renderButton === "function") {
                 searchWrap.innerHTML = window.renderButton({
@@ -929,7 +1069,7 @@
             var featuredBtnWrap = document.getElementById("featured-case-btn-wrap");
             if (featuredBtnWrap && typeof window.renderButton === "function") {
                 featuredBtnWrap.innerHTML = window.renderButton({
-                    href: detailBaseUrl + "?id=2",
+                    href: detailBaseUrl + "?id=4",
                     text: "Lihat Detail",
                     variant: "outline",
                     size: "sm"
@@ -963,15 +1103,34 @@
                         image: item.image,
                     });
 
-                    return '<div class="portofolio-grid-item" ' +
+                    
+                    return '<div class="portofolio-grid-item ' +
+                        (item.portrait ? 'portrait-project' : '') + '" ' +
                         'data-category="' + item.category_slug + '" ' +
                         'data-title="' + item.title.toLowerCase() + '">' +
                         cardHtml +
-                        '</div>';
+                    '</div>';
+
                 }).join("");
             }
 
          
+            var marqueeTrack = document.getElementById("techMarqueeTrack");
+            if (marqueeTrack) {
+                var marqueeHtml = "";
+                for (var loop = 0; loop < 4; loop++) {
+                    for (var t = 0; t < techStacks.length; t++) {
+                        var tech = techStacks[t];
+                        marqueeHtml += '<div class="tech-marquee__item"' + (loop > 1 ? ' aria-hidden="true"' : '') + '>' +
+                            '<span class="tech-marquee__icon">' + tech.icon + '</span>' +
+                            '<span class="tech-marquee__name">' + tech.name + '</span>' +
+                            '</div>';
+                    }
+                }
+                marqueeTrack.innerHTML = marqueeHtml;
+            }
+
+            // Logika Filter & Pencarian
             var filterBtns = document.querySelectorAll('.portofolio-filter-btn');
             var items = document.querySelectorAll('.portofolio-grid-item');
             var searchInput = document.querySelector('.search-input-field');
@@ -1002,7 +1161,7 @@
                 if (visibleCount === 0) {
                     projectGrid.style.display = 'none';
                     emptyState.style.display = 'flex';
-                    notFoundPillContainer.style.display = 'block';
+                    notFoundPillContainer.style.display = 'grid';
 
                     if (searchQuery) {
                         notFoundPillText.textContent = 'Proyek "' + searchQuery + '" tidak ditemukan';
@@ -1061,6 +1220,7 @@
                 });
             }
 
+            // Mount CTA & Footer
             var ctaContainer = document.getElementById("cta-container");
             if (ctaContainer && typeof window.mountCta === "function") {
                 window.mountCta(ctaContainer, {

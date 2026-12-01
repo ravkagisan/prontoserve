@@ -69,15 +69,199 @@
         aspect-ratio: 4 / 3;
     }
 
+    
+
+/* ===== BUDAYA KERJA - MODERN DESIGN ===== */
+
+#budaya {
+    position: relative;
+    padding: 75px 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 5% 15%, rgba(220, 45, 55, .08), transparent 25%),
+        radial-gradient(circle at 95% 85%, rgba(50, 100, 160, .09), transparent 25%),
+        var(--bg-soft);
+}
+
+#budaya::before {
+    content: "OUR CULTURE";
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: clamp(40px, 8vw, 100px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: rgba(100, 100, 100, .035);
+    pointer-events: none;
+}
+
+#budaya .tm-head {
+    position: relative;
+    margin-bottom: 42px;
+}
+
+#budaya .tm-head::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    background: var(--brand-primary);
+}
+
+.culture-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.culture {
+    position: relative;
+    padding: 28px;
+    min-height: 245px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--bg-white);
+    border: 1px solid rgba(120, 120, 120, .12);
+    box-shadow: 0 8px 25px rgba(30, 50, 80, .06);
+
+    transition: .35s ease;
+}
+
+/* Lingkaran dekoratif */
+.culture::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -45px;
+    bottom: -55px;
+    border-radius: 50%;
+    background: var(--culture-color);
+    opacity: .08;
+    transition: .4s ease;
+}
+
+/* Garis atas */
+.culture::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--culture-color);
+}
+
+/* Warna setiap kartu */
+.culture:nth-child(1) {
+    --culture-color: #D8323B;
+}
+
+.culture:nth-child(2) {
+    --culture-color: #385B8C;
+}
+
+.culture:nth-child(3) {
+    --culture-color: #31966A;
+}
+
+.culture:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 35px rgba(30, 50, 80, .13);
+}
+
+.culture:hover::after {
+    transform: scale(1.6);
+    opacity: .13;
+}
+
+/* Icon */
+.culture__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 22px;
+    border-radius: 15px;
+    background: color-mix(in srgb, var(--culture-color) 12%, white);
+    color: var(--culture-color);
+    transition: .35s ease;
+}
+
+.culture__icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.culture:hover .culture__icon {
+    background: var(--culture-color);
+    color: white;
+    transform: rotate(-8deg);
+}
+
+.culture__title {
+    position: relative;
+    margin: 0 0 12px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.culture__text {
+    position: relative;
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.culture__detail {
+    position: relative;
+    max-height: none;
+    opacity: 1;
+    overflow: visible;
+    margin-top: 10px;
+}
+
+.culture__detail p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.culture__toggle {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
     .culture-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: var(--space-24);
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    #budaya {
+        padding: 50px 0;
+    }
+
+    .culture-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
     }
 
     .culture {
-        padding: 20px;
+        min-height: auto;
+        padding: 24px;
     }
+}
 
     .culture__icon {
         display: inline-flex;
@@ -503,6 +687,384 @@
         body > #navbar-container {
        
     }
+
+    .culture {
+    min-height: 290px;
+    padding: 26px;
+}
+
+.culture__title {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.culture__text {
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+.culture__detail {
+    margin-top: 8px;
+}
+
+.culture__detail p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   BUDAYA KERJA - CREATIVE MODERN
+===================================== */
+
+#budaya {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0;
+
+    background:
+        radial-gradient(circle at 5% 15%, rgba(220,45,55,.08), transparent 25%),
+        radial-gradient(circle at 95% 90%, rgba(45,100,170,.08), transparent 25%),
+        var(--bg-soft);
+}
+
+/* Dekorasi background */
+#budaya::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    top: -100px;
+    left: -80px;
+    border: 35px solid rgba(210,45,55,.04);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+#budaya::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -80px;
+    bottom: -80px;
+    border: 30px solid rgba(50,100,160,.05);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+#budaya .container {
+    position: relative;
+    z-index: 1;
+}
+
+#budaya .tm-head {
+    margin-bottom: 45px;
+}
+
+#budaya .tm-head__title {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+#budaya .tm-head::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    margin: 15px auto 0;
+    background: var(--brand-primary);
+    border-radius: 10px;
+}
+
+/* GRID */
+.culture-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.culture {
+    --culture-color: #D8323B;
+
+    position: relative;
+    min-height: 330px;
+    padding: 28px;
+    overflow: hidden;
+
+    background: var(--bg-white);
+    border: 1px solid rgba(100,100,100,.10);
+    border-radius: 20px;
+
+    box-shadow: 0 8px 25px rgba(20,40,70,.07);
+
+    transition: transform .35s ease,
+                box-shadow .35s ease;
+}
+
+/* Warna masing-masing kartu */
+.culture:nth-child(1) {
+    --culture-color: #D8323B;
+}
+
+.culture:nth-child(2) {
+    --culture-color: #38649B;
+}
+
+.culture:nth-child(3) {
+    --culture-color: #31966A;
+}
+
+/* Garis warna atas */
+.culture::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--culture-color);
+}
+
+/* Lingkaran dekoratif */
+.culture::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    right: -65px;
+    bottom: -75px;
+    border-radius: 50%;
+    background: var(--culture-color);
+    opacity: .07;
+    transition: .4s ease;
+}
+
+.culture:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 35px rgba(20,40,70,.13);
+}
+
+.culture:hover::after {
+    transform: scale(1.4);
+    opacity: .13;
+}
+
+/* HEADER CARD */
+.culture__top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 24px;
+}
+
+.culture__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: color-mix(
+        in srgb,
+        var(--culture-color) 12%,
+        white
+    );
+    color: var(--culture-color);
+    transition: .35s ease;
+}
+
+.culture__icon svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.culture:hover .culture__icon {
+    background: var(--culture-color);
+    color: white;
+    transform: rotate(-8deg) scale(1.1);
+}
+
+/* TITLE */
+.culture__title {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+/* DESCRIPTION */
+.culture__text {
+    margin: 0 0 15px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* DETAIL */
+.culture__detail {
+    position: relative;
+    max-height: none;
+    opacity: 1;
+    overflow: visible;
+    margin-top: 10px;
+}
+
+.culture__detail p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* FOOTER CARD */
+.culture__footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 22px;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(120,120,120,.15);
+
+    color: var(--culture-color);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.culture__footer span {
+    font-size: 17px;
+}
+
+/* Hilangkan tombol lama */
+.culture__toggle {
+    display: none;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .culture-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    #budaya {
+        padding: 50px 0;
+    }
+
+    #budaya .tm-head__title {
+        font-size: 25px;
+    }
+
+    .culture-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .culture {
+        min-height: auto;
+        padding: 24px;
+    }
+
+    .culture__number {
+        font-size: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .culture,
+    .culture::after,
+    .culture__icon {
+        transition: none;
+    }
+}
+
+
+/* =================================
+   AUTO HOVER ANIMATION
+================================= */
+
+/* Animasi kartu berjalan otomatis */
+.culture {
+    animation: autoFloat 3.5s ease-in-out infinite;
+}
+
+/* Jeda animasi setiap kartu */
+.culture:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.culture:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.culture:nth-child(3) {
+    animation-delay: 1.2s;
+}
+
+/* Kartu bergerak naik turun */
+@keyframes autoFloat {
+    0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 8px 25px rgba(20,40,70,.07);
+    }
+
+    50% {
+        transform: translateY(-9px);
+        box-shadow: 0 18px 35px rgba(20,40,70,.13);
+    }
+}
+
+/* Ikon bergerak otomatis */
+.culture__icon {
+    animation: iconMove 3.5s ease-in-out infinite;
+}
+
+.culture:nth-child(1) .culture__icon {
+    animation-delay: 0s;
+}
+
+.culture:nth-child(2) .culture__icon {
+    animation-delay: 0.6s;
+}
+
+.culture:nth-child(3) .culture__icon {
+    animation-delay: 1.2s;
+}
+
+@keyframes iconMove {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(-8deg) scale(1.1);
+    }
+}
+
+/* Hover asli tetap berfungsi */
+.culture:hover {
+    animation-play-state: paused;
+}
+
+/* Aksesibilitas */
+@media (prefers-reduced-motion: reduce) {
+    .culture,
+    .culture__icon {
+        animation: none;
+    }
+}
+
     </style>
 </head>
 
@@ -573,27 +1135,32 @@
                 { nama: "Ratna Dwi Kristina sari, S.Tr.Kom.", peran: "Administrasi dan Keuangan",         foto: "tim-1.jpg" }
             ];
 
-            
-            var budaya = [
-                {
-                    judul: "Kolaboratif",
-                    teks: "Mahasiswa, dosen, dan industri bekerja dalam satu tim.",
-                    detail: "Kami mendorong komunikasi, kerja sama, dan pertukaran ide untuk menghasilkan solusi yang lebih inovatif.",
-                    ikon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>'
-                },
-                {
-                    judul: "Profesional",
-                    teks: "Standar kerja mengikuti praktik industri.",
-                    detail: "Setiap pekerjaan mengutamakan tanggung jawab, kedisiplinan, kualitas, dan standar kerja yang baik.",
-                    ikon: '<path d="M4 7h16M4 12h16M4 17h16"/>'
-                },
-                {
-                    judul: "Bertumbuh",
-                    teks: "Setiap proyek menjadi sarana belajar.",
-                    detail: "Kami terus mengembangkan kemampuan, mempelajari teknologi baru, dan meningkatkan kualitas melalui pengalaman proyek.",
-                    ikon: '<path d="M5 13l4 4L19 7"/>'
-                }
-            ];
+                       
+
+var budaya = [
+    {
+        judul: "Kolaboratif",
+        slogan: "BETTER TOGETHER",
+        teks: "Mahasiswa, dosen, dan mitra industri bekerja sama dalam satu tim untuk menciptakan lingkungan kerja yang aktif, terbuka, dan saling mendukung.",
+        detail: "Kami mengutamakan komunikasi, diskusi, serta pertukaran ide dari berbagai sudut pandang. Melalui kolaborasi yang baik, setiap anggota dapat berkontribusi sesuai kemampuan untuk menghasilkan solusi teknologi yang kreatif dan inovatif.",
+        ikon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>'
+    },
+    {
+        judul: "Profesional",
+        slogan: "QUALITY IS PRIORITY",
+        teks: "Setiap anggota tim berkomitmen menerapkan standar kerja profesional dengan mengutamakan kedisiplinan, tanggung jawab, dan kualitas dalam setiap pekerjaan.",
+        detail: "Kami berusaha memberikan hasil terbaik melalui perencanaan yang matang, ketelitian, serta penyelesaian tugas sesuai target. Sikap profesional menjadi dasar dalam membangun kepercayaan dan menjaga kualitas setiap proyek yang dikerjakan.",
+        ikon: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+    },
+    {
+        judul: "Bertumbuh",
+        slogan: "LEARN AND GROW",
+        teks: "Setiap proyek menjadi kesempatan untuk belajar, mengembangkan keterampilan, serta meningkatkan kemampuan dalam menghadapi perkembangan teknologi.",
+        detail: "Kami terus mendorong anggota tim untuk mengeksplorasi teknologi baru, berbagi pengetahuan, dan mengembangkan potensi diri. Dengan semangat belajar berkelanjutan, kami berupaya menciptakan inovasi dan meningkatkan kualitas karya dari waktu ke waktu.",
+        ikon: '<path d="M5 13l4 4L19 7"/>'
+    }
+];
+
 
 
             var carouselSlides = [
@@ -671,55 +1238,50 @@
 
             
             var cultureGrid = document.getElementById("culture-grid");
-            if (cultureGrid) {
-                cultureGrid.innerHTML = budaya.map(function (nilai, index) {
-                    return (
-                        '<article class="card culture">' +
+            
 
-                            '<span class="culture__icon">' +
-                                '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' +
-                                    nilai.ikon +
-                                '</svg>' +
-                            '</span>' +
+var cultureGrid = document.getElementById("culture-grid");
 
-                             '<h3 class="culture__title">' +
-                                 nilai.judul +
-                            '</h3>' +
+if (cultureGrid) {
+    cultureGrid.innerHTML = budaya.map(function (nilai) {
+        return `
+            <article class="card culture">
 
-                            '<p class="culture__text">' +
-                                nilai.teks +
-                            '</p>' +
+                <!-- IKON (CUKUP SATU) -->
+                <div class="culture__top">
+                    <span class="culture__icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            ${nilai.ikon}
+                        </svg>
+                    </span>
+                </div>
 
-                            '<div class="culture__detail" id="culture-detail-' + index + '">' +
-                                '<p>' + nilai.detail + '</p>' +
-                            '</div>' +
+                <!-- JUDUL -->
+                <h3 class="culture__title">
+                    ${nilai.judul}
+                </h3>
 
-                            '<button class="culture__toggle" type="button" ' +
-                                'aria-expanded="false" ' +
-                                'aria-controls="culture-detail-' + index + '">' +
-                                'Lihat selengkapnya ↓' +
-                            '</button>' +
+                <!-- DESKRIPSI -->
+                <p class="culture__text">
+                    ${nilai.teks}
+                </p>
 
-                        '</article>'
-                    );
-                }).join("");
+                <!-- DETAIL -->
+                <div class="culture__detail">
+                    <p>${nilai.detail}</p>
+                </div>
 
-    
-                cultureGrid.querySelectorAll(".culture__toggle").forEach(function (button) {
+                <!-- SLOGAN -->
+                <div class="culture__footer">
+                    <span>✦</span>
+                    ${nilai.slogan}
+                </div>
 
-                    button.addEventListener("click", function () {
-                        var card = button.closest(".culture");
-                        var isExpanded = card.classList.toggle("is-expanded");
+            </article>
+        `;
+    }).join("");
+}
 
-                        button.setAttribute("aria-expanded", isExpanded);
-
-                        button.textContent = isExpanded
-                            ? "Tutup ↑"
-                            : "Lihat selengkapnya ↓";
-                    });
-
-                });
-            }
 
             var ctaContainer = document.getElementById("cta-container");
             if (ctaContainer && typeof window.mountCta === "function") {
