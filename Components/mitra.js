@@ -1,18 +1,18 @@
 (function () {
     var projectLogos = [
-        { name: "Snavdav 2024", img: "Assets/images/Foto-Project/foto1.png" },
-        { name: "Dikantin Polije", img: "Assets/images/Foto-Project/foto2.png" },
-        { name: "Dexagon", img: "Assets/images/Foto-Project/foto3.png" },
-        { name: "Kopi Polije", img: "Assets/images/Foto-Project/foto4.png" },
-        { name: "CDC Polije", img: "Assets/images/Foto-Project/foto5.png" }
+        { name: "Snavdav 2024", img: "Assets/images/Foto-Project/foto1.webp" },
+        { name: "Dikantin Polije", img: "Assets/images/Foto-Project/foto2.webp" },
+        { name: "Dexagon", img: "Assets/images/Foto-Project/foto3.webp" },
+        { name: "Kopi Polije", img: "Assets/images/Foto-Project/foto4.webp" },
+        { name: "CDC Polije", img: "Assets/images/Foto-Project/foto5.webp" }
     ];
 
     var mitraLogos = [
-        { name: "Dinas pendidikan kabupaten Jember", img: "Assets/images/Foto-Mitra/foto1.png" },
-        { name: "DWP (Dharma Wanita Persatuan)", img: "Assets/images/Foto-Mitra/foto2.png" },
-        { name: "SD Al-Furqan", img: "Assets/images/Foto-Mitra/foto3.png" },
-        { name: "Yayasan Nurul Chotib Al-Qodiri", img: "Assets/images/Foto-Mitra/foto4.png" },
-        { name: "Esolusindo", img: "Assets/images/Foto-Mitra/foto5.png" }
+        { name: "Dinas pendidikan kabupaten Jember", img: "Assets/images/Foto-Mitra/foto1.webp" },
+        { name: "DWP (Dharma Wanita Persatuan)", img: "Assets/images/Foto-Mitra/foto2.webp" },
+        { name: "SD Al-Furqan", img: "Assets/images/Foto-Mitra/foto3.webp" },
+        { name: "Yayasan Nurul Chotib Al-Qodiri", img: "Assets/images/Foto-Mitra/foto4.webp" },
+        { name: "Esolusindo", img: "Assets/images/Foto-Mitra/foto5.webp" }
     ];
 
     var defaultSpacing = {
@@ -84,8 +84,8 @@
                 "padding: var(--marquee-wrapper-padding, 10px 0);" +
                 "overflow: hidden;" +
                 "display: flex;" +
-                "-webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);" +
-                "mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);" +
+                "-webkit-mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);" +
+                "mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);" +
             "}" +
             ".logo-marquee-section .logo-marquee__track {" +
                 "display: flex;" +
