@@ -8,10 +8,10 @@
     ];
 
     var mitraLogos = [
-        { name: "Dinas pendidikan kabupaten  Jember", img: "Assets/images/Foto-Mitra/foto1.png" },
-        { name: "DWP(dharma wanita persatuan)", img: "Assets/images/Foto-Mitra/foto2.png" },
-        { name: "SD al-furqan", img: "Assets/images/Foto-Mitra/foto3.png" },
-        { name: "Yayasan nurul chotib al-qodiri", img: "Assets/images/Foto-Mitra/foto4.png" },
+        { name: "Dinas pendidikan kabupaten Jember", img: "Assets/images/Foto-Mitra/foto1.png" },
+        { name: "DWP (Dharma Wanita Persatuan)", img: "Assets/images/Foto-Mitra/foto2.png" },
+        { name: "SD Al-Furqan", img: "Assets/images/Foto-Mitra/foto3.png" },
+        { name: "Yayasan Nurul Chotib Al-Qodiri", img: "Assets/images/Foto-Mitra/foto4.png" },
         { name: "Esolusindo", img: "Assets/images/Foto-Mitra/foto5.png" }
     ];
 
@@ -42,6 +42,15 @@
         mobileTitleMarginBottom: "24px"
     };
 
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
     function injectMarqueeStyles() {
         var styleId = "jti-marquee-style";
         if (document.getElementById(styleId)) return;
@@ -64,7 +73,7 @@
             ".logo-marquee-section .logo-marquee__title {" +
                 "font-size: var(--marquee-title-size, 28px);" +
                 "font-weight: 700;" +
-                "color: var(--brand-primary);" +
+                "color: var(--brand-primary, #16324f);" +
                 "margin: 0 0 var(--marquee-title-mb, 32px);" +
                 "padding: 0 16px;" +
                 "line-height: 1.25;" +
@@ -78,9 +87,6 @@
                 "-webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);" +
                 "mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);" +
             "}" +
-           ".logo-marquee-section .logo-marquee__track:has(.logo-marquee__item:hover) {" +
-                "animation-play-state: paused;" +
-            "}" +
             ".logo-marquee-section .logo-marquee__track {" +
                 "display: flex;" +
                 "align-items: center;" +
@@ -91,6 +97,10 @@
                 "will-change: transform;" +
                 "-webkit-backface-visibility: hidden;" +
                 "backface-visibility: hidden;" +
+            "}" +
+            ".logo-marquee-section .logo-marquee__wrapper:hover .logo-marquee__track," +
+            ".logo-marquee-section .logo-marquee__track:hover {" +
+                "animation-play-state: paused;" +
             "}" +
             ".logo-marquee__track--reverse {" +
                 "animation: marqueeScrollRight var(--marquee-speed, 20s) linear infinite;" +
@@ -175,31 +185,73 @@
         var styleEl = document.createElement("style");
         styleEl.id = styleId;
         styleEl.textContent = css;
-        document.head.appendChild(styleEl);
+        (document.head || document.documentElement).appendChild(styleEl);
     }
 
     function getBaseUrl() {
-        if (typeof window.base_url === "string" && window.base_url !== "") {
-            return window.base_url.replace(/\/+$/, "");
+        if (typeof window.base_url === "string" && window.base_url.trim() !== "") {
+            return window.base_url.trim().replace(/\/+$/, "");
         }
         return "..";
     }
 
-    function buildImgUrl(imgPath) {
-        if (!imgPath) return "";
+    function buildImgCandidates(imgPath) {
+        if (!imgPath) return [];
         if (/^(https?:\/\/|\/|\.\.\/)/.test(imgPath)) {
-            return imgPath;
+            return [imgPath];
         }
-        return getBaseUrl() + "/" + imgPath.replace(/^\/+/, "");
+        var clean = imgPath.replace(/^\/+/, "");
+        var base = getBaseUrl();
+        var candidates = [
+            base + "/" + clean,
+            clean,
+            "./" + clean,
+            "../" + clean
+        ];
+        return candidates.filter(function (item, idx, arr) {
+            return arr.indexOf(item) === idx;
+        });
+    }
+
+    function bindImageFallbacks(rootEl, onReady) {
+        var imgs = rootEl.querySelectorAll("img[data-fallbacks]");
+        imgs.forEach(function (img) {
+            var list = [];
+            try {
+                list = JSON.parse(img.getAttribute("data-fallbacks") || "[]");
+            } catch (e) {
+                list = [];
+            }
+            var index = 0;
+            if (list.length > 0) {
+                img.src = list[0];
+            }
+
+            img.addEventListener("error", function () {
+                index += 1;
+                if (index < list.length) {
+                    img.src = list[index];
+                } else {
+                    img.style.display = "none";
+                    if (typeof onReady === "function") onReady();
+                }
+            });
+
+            img.addEventListener("load", function () {
+                if (typeof onReady === "function") onReady();
+            });
+        });
     }
 
     function syncTrackSpeed(container, track, pixelsPerSecond) {
         if (!container || !track) return;
-        var halfTrackWidth = track.scrollWidth / 2;
-        if (halfTrackWidth > 0 && pixelsPerSecond > 0) {
-            var duration = (halfTrackWidth / pixelsPerSecond).toFixed(2) + "s";
-            container.style.setProperty("--marquee-speed", duration);
-        }
+        requestAnimationFrame(function () {
+            var halfTrackWidth = track.scrollWidth / 2;
+            if (halfTrackWidth > 0 && pixelsPerSecond > 0) {
+                var duration = Math.max(6, halfTrackWidth / pixelsPerSecond).toFixed(2) + "s";
+                container.style.setProperty("--marquee-speed", duration);
+            }
+        });
     }
 
     function mountMarquee(containerId, titleText, items, options) {
@@ -207,7 +259,7 @@
 
         var opts = options || {};
         var container = document.getElementById(containerId);
-        if (!container) return;
+        if (!container || !Array.isArray(items) || items.length === 0) return;
 
         var pps = Number(container.dataset.pixelsPerSecond || opts.pixelsPerSecond || defaultSpacing.pixelsPerSecond);
 
@@ -270,40 +322,37 @@
 
         container.innerHTML =
             '<section class="logo-marquee-section">' +
-                '<h2 class="logo-marquee__title">' + titleText + '</h2>' +
+                '<h2 class="logo-marquee__title">' + escapeHtml(titleText) + '</h2>' +
                 '<div class="logo-marquee__wrapper">' +
                     '<div class="logo-marquee__track' + reverseClass + '" id="' + trackId + '"></div>' +
                 '</div>' +
             '</section>';
 
         var marqueeTrack = document.getElementById(trackId);
-        if (marqueeTrack) {
-            var repeatCount = items.length <= 3 ? 6 : 4;
-            var marqueeHtml = "";
-            for (var loop = 0; loop < repeatCount; loop++) {
-                for (var t = 0; t < items.length; t++) {
-                    var item = items[t];
-                    marqueeHtml +=
-                        '<div class="logo-marquee__item"' + (loop > 0 ? ' aria-hidden="true"' : '') + '>' +
-                            '<img src="' + buildImgUrl(item.img) + '" alt="' + item.name + '" class="logo-marquee__img">' +
-                        '</div>';
-                }
-            }
-            marqueeTrack.innerHTML = marqueeHtml;
+        if (!marqueeTrack) return;
 
-            var recalc = function () {
-                syncTrackSpeed(container, marqueeTrack, pps);
-            };
-
-            var imgs = marqueeTrack.querySelectorAll("img");
-            for (var i = 0; i < imgs.length; i++) {
-                if (!imgs[i].complete) {
-                    imgs[i].addEventListener("load", recalc);
-                }
+        var repeatCount = items.length <= 3 ? 6 : 4;
+        var marqueeHtml = "";
+        for (var loop = 0; loop < repeatCount; loop++) {
+            for (var t = 0; t < items.length; t++) {
+                var item = items[t];
+                var candidates = buildImgCandidates(item.img);
+                marqueeHtml +=
+                    '<div class="logo-marquee__item"' + (loop > 0 ? ' aria-hidden="true"' : '') + '>' +
+                        '<img data-fallbacks="' + escapeHtml(JSON.stringify(candidates)) + '" alt="' + escapeHtml(item.name) + '" class="logo-marquee__img">' +
+                    '</div>';
             }
-            recalc();
-            window.addEventListener("resize", recalc);
         }
+        marqueeTrack.innerHTML = marqueeHtml;
+
+        var recalc = function () {
+            syncTrackSpeed(container, marqueeTrack, pps);
+        };
+
+        bindImageFallbacks(marqueeTrack, recalc);
+        recalc();
+        window.addEventListener("load", recalc);
+        window.addEventListener("resize", recalc);
     }
 
     function initAllMarquees() {
