@@ -43,7 +43,7 @@
         padding-top: var(--space-80);
         padding-bottom: var(--space-80);
       }
-      .section--soft { background-color: var(--bg-soft); }
+      .section--soft { background-color: var(--bg-surface); }
       #tentangkami { scroll-margin-top: 80px; }
 
       .section__head {
@@ -52,7 +52,7 @@
       }
       .section__title {
         margin: 0;
-        color: var(--brand-primary);
+        color: var(--text-primary);
         text-align: center;
       }
       .section__subtitle {
@@ -68,23 +68,33 @@
         gap: var(--space-48);
       }
       .about__eyebrow {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
         margin-bottom: var(--space-8);
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
-        color: var(--brand-slate);
+        color: var(--brand-primary);
+      }
+      .about__eyebrow::before {
+        content: "";
+        display: inline-block;
+        width: 20px;
+        height: 2px;
+        background-color: var(--brand-primary);
       }
       .about__title {
         margin: 0 0 var(--space-16);
-        color: var(--brand-primary);
+        color: var(--text-primary);
       }
       .about__text {
         margin: 0 0 var(--space-16);
-        font-size: 14px;
-        line-height: 1.6;
+        font-size: 15px;
+        line-height: 1.65;
         color: var(--text-secondary);
+        max-width: 65ch;
       }
       .about__tags {
         display: flex;
@@ -97,8 +107,9 @@
         font-size: 12px;
         font-weight: 600;
         border-radius: 999px;
-        background-color: var(--bg-soft);
-        color: var(--brand-primary);
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-default);
+        color: var(--text-primary);
       }
       .about__image {
         width: 100%;
@@ -223,13 +234,13 @@
         }
         .adv-card:hover {
           transform: translateY(-4px);
-          border-color: var(--brand-slate);
-          box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+          border-color: var(--brand-primary);
+          box-shadow: 0 10px 24px rgba(17, 24, 39, 0.06);
         }
       }
 
       .to-top:focus-visible {
-        outline: 2px solid var(--brand-slate);
+        outline: 2px solid var(--brand-primary);
         outline-offset: 3px;
       }
 
@@ -466,24 +477,29 @@
     <section class="section section--soft">
       <div class="container">
         <div class="section__head">
-          <h2 class="heading-2 section__title">Pencapaian</h2>
+          <h2 class="heading-2 section__title">Rekam Jejak &amp; Deliverables</h2>
+          <p class="section__subtitle">Implementasi nyata bersama unit Politeknik Negeri Jember dan mitra eksternal.</p>
         </div>
         <div class="stat-grid">
-          <div class="card stat-card">
-            <p class="stat-card__value" data-count="14" data-suffix="+">14+</p>
-            <p class="stat-card__label">Proyek selesai</p>
+          <div class="card stat-card" style="text-align:left; border-top:3px solid var(--brand-primary);">
+            <p class="caption tabular-nums" style="color:var(--brand-primary); font-weight:600; margin:0 0 6px;">2024 | Kampus Polije</p>
+            <h3 class="heading-3" style="margin:0 0 8px; color:var(--text-primary);">Snavdav &amp; Dikantin</h3>
+            <p class="stat-card__label" style="margin:0;">Pengembangan sistem layanan dan operasional digital di lingkungan Politeknik Negeri Jember.</p>
           </div>
-          <div class="card stat-card">
-            <p class="stat-card__value" data-count="7" data-suffix="+">7+</p>
-            <p class="stat-card__label">Mitra kerja sama</p>
+          <div class="card stat-card" style="text-align:left; border-top:3px solid var(--brand-primary);">
+            <p class="caption tabular-nums" style="color:var(--brand-primary); font-weight:600; margin:0 0 6px;">Unit Bisnis &amp; Karier</p>
+            <h3 class="heading-3" style="margin:0 0 8px; color:var(--text-primary);">CDC &amp; Kopi Polije</h3>
+            <p class="stat-card__label" style="margin:0;">Platform pusat informasi karier mahasiswa serta sistem pendukung unit usaha TEFA.</p>
           </div>
-          <div class="card stat-card">
-            <p class="stat-card__value" data-count="10" data-suffix="+">10+</p>
-            <p class="stat-card__label">Program pelatihan</p>
+          <div class="card stat-card" style="text-align:left; border-top:3px solid var(--brand-primary);">
+            <p class="caption tabular-nums" style="color:var(--brand-primary); font-weight:600; margin:0 0 6px;">5 Mitra Aktif</p>
+            <h3 class="heading-3" style="margin:0 0 8px; color:var(--text-primary);">Instansi &amp; Industri</h3>
+            <p class="stat-card__label" style="margin:0;">Dinas Pendidikan Kab. Jember, DWP, SD Al-Furqan, Yayasan Nurul Chotib, dan Esolusindo.</p>
           </div>
-          <div class="card stat-card">
-            <p class="stat-card__value" data-count="8" data-suffix="+">8+</p>
-            <p class="stat-card__label">Tenaga profesional</p>
+          <div class="card stat-card" style="text-align:left; border-top:3px solid var(--brand-primary);">
+            <p class="caption tabular-nums" style="color:var(--brand-primary); font-weight:600; margin:0 0 6px;">Batch Juni-Juli 2025</p>
+            <h3 class="heading-3" style="margin:0 0 8px; color:var(--text-primary);">Coding Camp JTI</h3>
+            <p class="stat-card__label" style="margin:0;">Program pelatihan Scratch dan Arduino di Lab Komputer JTI dengan sertifikat kompetensi.</p>
           </div>
         </div>
       </div>
@@ -543,35 +559,6 @@
           });
         }
 
-        function setupCounters() {
-          var counters = document.querySelectorAll("[data-count]");
-          if (!canObserve || reduceMotion) return;
-
-          function run(el) {
-            var target = parseInt(el.getAttribute("data-count"), 10);
-            var suffix = el.getAttribute("data-suffix") || "";
-            var duration = 1400;
-            var start = performance.now();
-
-            (function frame(now) {
-              var t = Math.min((now - start) / duration, 1);
-              var eased = 1 - Math.pow(1 - t, 3);
-              el.textContent = Math.round(target * eased) + suffix;
-              if (t < 1) requestAnimationFrame(frame);
-            })(start);
-          }
-
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (!e.isIntersecting) return;
-              run(e.target);
-              io.unobserve(e.target);
-            });
-          }, { threshold: 0.6 });
-
-          counters.forEach(function (el) { io.observe(el); });
-        }
-
         function setupBackToTop() {
           var btn = document.getElementById("toTop");
           if (!btn) return;
@@ -593,7 +580,6 @@
 
         setupImages();
         setupReveal();
-        setupCounters();
         setupBackToTop();
       })();
     </script>

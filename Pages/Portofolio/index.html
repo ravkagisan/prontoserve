@@ -24,14 +24,14 @@
             font-size: 32px;
             font-weight: 700;
             margin: 0 0 var(--space-8);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         .portofolio-page-subtitle {
             color: var(--text-secondary);
             font-size: 14.5px;
             margin: 0;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         .portofolio-search-container {
@@ -68,7 +68,7 @@
             border: 1px solid var(--border-default);
             background-color: var(--bg-white);
             color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 13px;
             font-weight: 500;
             padding: 8px 18px;
@@ -101,7 +101,7 @@
             border: 1.5px solid #ef4444;
             background-color: #fef2f2;
             color: #dc2626;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 13.5px;
             font-weight: 500;
             padding: 9px 24px;
@@ -157,7 +157,7 @@
             font-size: 20px;
             font-weight: 700;
             margin: 0 0 var(--space-8);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         .empty-desc {
@@ -165,7 +165,7 @@
             font-size: 14px;
             margin: 0 0 var(--space-24);
             line-height: 1.5;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
             max-width: 440px;
         }
 
@@ -184,14 +184,14 @@
             font-size: 28px;
             font-weight: 700;
             margin: 0 0 var(--space-8);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         .featured-case-subtitle {
             color: var(--text-secondary);
             font-size: 14px;
             margin: 0;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         .featured-case-card {
@@ -229,7 +229,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #1e3a5f 0%, #5f7a94 100%);
+            background: linear-gradient(135deg, #1E1E1E 0%, #DC2626 100%);
             color: var(--bg-white);
         }
 
@@ -247,157 +247,151 @@
 
         .featured-case-badge {
             display: inline-block;
-            background-color: var(--brand-slate);
+            background-color: var(--bg-dark);
             color: var(--bg-white);
             font-size: 11px;
             font-weight: 600;
             padding: 5px 12px;
             border-radius: var(--radius-badge);
-
             margin-top: 16px;
             margin-bottom: var(--space-16);
         }
 
         .featured-case-headline {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--brand-primary);
+            font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+            font-weight: 600;
+            color: var(--text-primary);
             margin: 0 0 var(--space-16);
-            line-height: 1.3;
-            font-family: 'Inter', sans-serif;
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+            font-family: 'Poppins', sans-serif;
         }
 
         .featured-case-desc {
-            font-size: 13.5px;
-            line-height: 1.6;
+            font-size: 14px;
+            line-height: 1.65;
             color: var(--text-secondary);
             margin: 0 0 var(--space-16);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         .featured-case-result {
-            font-size: 13px;
-            line-height: 1.5;
+            font-size: 13.5px;
+            line-height: 1.55;
             color: var(--text-primary);
             font-weight: 500;
             margin: 0 0 var(--space-24);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
-        .tech-stack-section {
-            background-color: var(--bg-white);
+        .capabilities-section {
+            background-color: var(--bg-dark);
+            color: var(--text-on-dark);
             padding: var(--space-80) 0;
-            text-align: center;
-            overflow: hidden;
         }
 
-        .tech-stack-title {
-            color: var(--brand-primary);
-            font-size: 26px;
-            font-weight: 700;
-            margin: 0 0 var(--space-8);
-            font-family: 'Inter', sans-serif;
+        .capabilities-head {
+            max-width: 680px;
+            margin-bottom: var(--space-48);
         }
 
-        .tech-stack-subtitle {
-            color: var(--text-secondary);
-            font-size: 14px;
-            margin: 0 0 var(--space-48);
-            font-family: 'Inter', sans-serif;
-        }
-
-        .tech-marquee {
-            overflow: hidden;
-            -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-            mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-            padding: 10px 0;
-        }
-
-        .tech-marquee__track {
-            display: flex;
-            align-items: center;
-            width: max-content;
-            animation: tech-marquee-scroll 28s linear infinite;
-        }
-
-        @keyframes tech-marquee-scroll {
-            from { transform: translateX(0); }
-            to   { transform: translateX(-50%); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .tech-marquee__track {
-                animation: none;
-            }
-        }
-
-        .tech-marquee__item {
-            flex: 0 0 auto;
+        .capabilities-kicker {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background-color: var(--bg-white);
-            border: 1px solid var(--border-default);
-            border-radius: var(--radius-pill);
-            padding: 12px 28px;
-            margin-right: var(--space-24);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-            transition: all 0.3s ease;
-            cursor: default;
-            user-select: none;
-            filter: grayscale(100%);
-            opacity: 0.55;
-            color: #64748b;
-        }
-
-        .tech-marquee__item:hover {
-            filter: grayscale(0%);
-            opacity: 1;
-            transform: translateY(-3px) scale(1.02);
-            border-color: var(--brand-primary);
-            box-shadow: 0 8px 20px rgba(30, 58, 95, 0.12);
-            color: var(--brand-primary);
-        }
-
-        .tech-marquee__icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: color 0.3s ease;
-        }
-
-        .tech-marquee__item:hover .tech-icon-colored[data-color] {
-            color: attr(data-color color);
-        }
-
-        .tech-marquee__item:hover .tech-icon-colored[data-color="#FF2D20"] { color: #FF2D20; stroke: #FF2D20; }
-        .tech-marquee__item:hover .tech-icon-colored[data-color="#61DAFB"] { color: #61DAFB; stroke: #61DAFB; }
-        .tech-marquee__item:hover .tech-icon-colored[data-color="#61DAFB"] circle { fill: #61DAFB; }
-        .tech-marquee__item:hover .tech-icon-colored[data-color="#02569B"] { fill: #02569B; }
-        .tech-marquee__item:hover .tech-icon-colored[data-color="#339933"] { fill: #339933; }
-        .tech-marquee__item:hover .tech-icon-colored[data-color="#00758F"] { stroke: #00758F; }
-        .tech-marquee__item:hover .tech-icon-colored[data-color="#00979D"] { stroke: #00979D; }
-        .tech-marquee__item:hover .tech-icon-colored[data-color="#2496ED"] { fill: #2496ED; }
-
-        .tech-icon-figma .figma-p1 { fill: #64748b; transition: fill 0.3s ease; }
-        .tech-icon-figma .figma-p2 { fill: #64748b; transition: fill 0.3s ease; }
-        .tech-icon-figma .figma-p3 { fill: #64748b; transition: fill 0.3s ease; }
-        .tech-icon-figma .figma-p4 { fill: #64748b; transition: fill 0.3s ease; }
-        .tech-icon-figma .figma-p5 { fill: #64748b; transition: fill 0.3s ease; }
-
-        .tech-marquee__item:hover .tech-icon-figma .figma-p1 { fill: #F24E1E; }
-        .tech-marquee__item:hover .tech-icon-figma .figma-p2 { fill: #1ABCFE; }
-        .tech-marquee__item:hover .tech-icon-figma .figma-p3 { fill: #A259FF; }
-        .tech-marquee__item:hover .tech-icon-figma .figma-p4 { fill: #0ACF83; }
-        .tech-marquee__item:hover .tech-icon-figma .figma-p5 { fill: #FF7262; }
-
-        .tech-marquee__name {
-            font-family: 'Inter', sans-serif;
-            font-size: 14.5px;
+            gap: 8px;
+            font-size: 0.75rem;
             font-weight: 600;
-            white-space: nowrap;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--brand-primary);
+            margin-bottom: 10px;
+        }
+
+        .capabilities-kicker::before {
+            content: "";
+            display: inline-block;
+            width: 20px;
+            height: 2px;
+            background-color: var(--brand-primary);
+        }
+
+        .capabilities-title {
+            color: var(--text-on-dark);
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin: 0 0 12px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .capabilities-subtitle {
+            color: var(--text-on-dark-muted);
+            font-size: 15px;
+            line-height: 1.65;
+            margin: 0;
+            max-width: 65ch;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .capability-card {
+            background-color: var(--bg-dark-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-card);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .capability-card:hover {
+            border-color: var(--brand-primary);
+            transform: translateY(-3px);
+        }
+
+        .capability-card__scope {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--brand-primary);
+        }
+
+        .capability-card__title {
+            font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+            font-weight: 600;
+            color: var(--text-on-dark);
+            margin: 0;
+            line-height: 1.35;
+        }
+
+        .capability-card__desc {
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text-on-dark-muted);
+            margin: 0;
+        }
+
+        .capability-card__outcome {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-dark);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-on-dark);
+        }
+
+        @media (max-width: 768px) {
+            .capabilities-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         html { -webkit-text-size-adjust: 100%; }
@@ -734,14 +728,43 @@
         </div>
     </section>
 
-    <section class="tech-stack-section">
+    <section class="capabilities-section" aria-labelledby="capabilities-title">
         <div class="container">
-            <h2 class="tech-stack-title">Tech Stack</h2>
-            <p class="tech-stack-subtitle">Teknologi yang kami gunakan</p>
-        </div>
+            <div class="capabilities-head">
+                <span class="capabilities-kicker">Kapabilitas &amp; Arsitektur</span>
+                <h2 class="capabilities-title" id="capabilities-title">Solusi yang Kami Bangun &amp; Terapkan</h2>
+                <p class="capabilities-subtitle">Setiap proyek JTI NOVA dirancang untuk menyelesaikan kendala operasional mitra secara terukur, dari sistem informasi kampus hingga perangkat IoT lapangan.</p>
+            </div>
 
-        <div class="tech-marquee" aria-label="Teknologi yang digunakan">
-            <div class="tech-marquee__track" id="techMarqueeTrack"></div>
+            <div class="capabilities-grid">
+                <article class="capability-card">
+                    <span class="capability-card__scope">Sistem Informasi &amp; Web</span>
+                    <h3 class="capability-card__title">Portal Akademik, Kantin &amp; Layanan Publik</h3>
+                    <p class="capability-card__desc">Menggantikan pencatatan manual dengan arsitektur web terpusat, manajemen hak akses berbasis peran, dan basis data relasional yang mudah diaudit.</p>
+                    <p class="capability-card__outcome">Deliverable: Sistem Informasi Akademik, Dikantin Polije, CDC Polije, &amp; Layanan Desa.</p>
+                </article>
+
+                <article class="capability-card">
+                    <span class="capability-card__scope">Aplikasi Mobile</span>
+                    <h3 class="capability-card__title">Presensi Mahasiswa &amp; Aplikasi Lapangan</h3>
+                    <p class="capability-card__desc">Mempercepat rekap kehadiran dan pelaporan aktivitas lapangan melalui aplikasi Android/iOS dengan validasi lokasi serta sinkronisasi API real-time.</p>
+                    <p class="capability-card__outcome">Deliverable: Aplikasi Absensi Mahasiswa &amp; integrasi portal layanan.</p>
+                </article>
+
+                <article class="capability-card">
+                    <span class="capability-card__scope">Internet of Things (IoT)</span>
+                    <h3 class="capability-card__title">Pemantauan Lahan &amp; Telemetri Sensor</h3>
+                    <p class="capability-card__desc">Menghubungkan sensor lapangan ke dashboard pemantauan jarak jauh untuk membantu pengelola lahan membaca kondisi lingkungan secara berkala.</p>
+                    <p class="capability-card__outcome">Deliverable: Smart Monitoring Pertanian &amp; modul praktikum Arduino.</p>
+                </article>
+
+                <article class="capability-card">
+                    <span class="capability-card__scope">Multimedia &amp; Edukasi Teknis</span>
+                    <h3 class="capability-card__title">Produksi Konten &amp; Pelatihan Vokasi</h3>
+                    <p class="capability-card__desc">Menyusun materi pembelajaran interaktif, webinar transformasi digital, serta kelas praktik Scratch dan Arduino di Lab Komputer JTI Polije.</p>
+                    <p class="capabilities-card__outcome">Deliverable: Coding Camp JTI Polije &amp; seri webinar literasi digital.</p>
+                </article>
+            </div>
         </div>
     </section>
 
@@ -854,7 +877,7 @@
                     category: "Multimedia",
                     category_slug: "multimedia",
                     image: imagesUrl + "pp.jpg",
-                    gradient: "linear-gradient(135deg, #312e81 0%, #4338ca 50%, #6366f1 100%)",
+                    gradient: "linear-gradient(135deg, #1E1E1E 0%, #2A2A2A 60%, #DC2626 100%)",
                     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>'
                 },
                 {
@@ -864,45 +887,16 @@
                     category: "Webinar",
                     category_slug: "webinar",
                     image: imagesUrl + "webinar.jpg",
-                    gradient: "linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #3b0764 100%)",
+                    gradient: "linear-gradient(135deg, #222222 0%, #2E2E2E 60%, #B91C1C 100%)",
                     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
                 }
             ];
 
-            var techStacks = [
-                {
-                    name: "React",
-                    icon: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" class="tech-icon-colored" data-color="#61DAFB"><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>'
-                },
-                {
-                    name: "Flutter",
-                    icon: '<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" class="tech-icon-colored" data-color="#02569B"><path d="M14.3 2.5L5.4 11.4l2.8 2.8 11.7-11.7h-5.6zm0 11.3l-5.6 5.6 2.8 2.8 8.4-8.4h-5.6z"/></svg>'
-                },
-                {
-                    name: "Node.js",
-                    icon: '<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" class="tech-icon-colored" data-color="#339933"><path d="M12 2l8.5 4.9v9.8L12 21.6 3.5 16.7V6.9L12 2zm0 2.3L5.5 8.1v7.9L12 19.8l6.5-3.8V8.1L12 4.3z"/></svg>'
-                },
-                {
-                    name: "MySQL",
-                    icon: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" class="tech-icon-colored" data-color="#00758F"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>'
-                },
-                {
-                    name: "Figma",
-                    icon: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" class="tech-icon-colored tech-icon-figma"><path d="M8 2h4a4 4 0 0 1 4 4 4 4 0 0 1-4 4H8a4 4 0 0 1 0-8z" class="figma-p1"/><path d="M12 10a4 4 0 0 1 4 4 4 4 0 0 1-4 4H8a4 4 0 0 1 0-8z" class="figma-p2"/><path d="M8 10h4v4H8a4 4 0 0 1 0-4z" class="figma-p3"/><path d="M8 18a4 4 0 0 1 4-4v4a4 4 0 0 1-4 4 4 4 0 0 1 0-4z" class="figma-p4"/><circle cx="16" cy="6" r="4" class="figma-p5"/></svg>'
-                },
-                {
-                    name: "Docker",
-                    icon: '<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" class="tech-icon-colored" data-color="#2496ED"><path d="M22.5 11.5c-.3-.2-1.7-.8-2.6-.1-.1-.7-.6-1.4-1.3-1.8l-.8-.5-.5.8c-.3.5-.4 1.1-.3 1.7-.5.3-1.6.4-2.6 0l-.3-.1c-.1 2.3-1.5 4.2-3.6 5.1-1.3.6-2.9.7-4.4.4-1.5-.3-2.9-1.1-3.9-2.2-.2-.2-.4-.2-.5 0-.7.8-1 1.8-.8 2.8.3 1.6 1.6 2.9 3.2 3.3 3.6 1 7.4.4 10.5-1.7 2.3-1.5 3.7-4 3.7-6.8 0-.4 0-.7-.1-.9h4zm-14.7-2h2.2v2.1H7.8V9.5zm3.1 0h2.2v2.1h-2.2V9.5zm3.1 0h2.2v2.1H14V9.5zm-6.2-3.1h2.2v2.1H7.8V6.4zm3.1 0h2.2v2.1h-2.2V6.4zm3.1 0h2.2v2.1H14V6.4zm-6.2-3.2h2.2v2.1H7.8V3.2zm3.1 0h2.2v2.1h-2.2V3.2z"/></svg>'
-                }
-            ];
-
-            // Mount Navbar
             var navContainer = document.getElementById("navbar-container");
             if (navContainer && typeof window.mountNavbar === "function") {
                 window.mountNavbar(navContainer, { current_page: "portofolio", base_url: baseUrl });
             }
 
-            // Mount Carousel
             var carouselContainer = document.getElementById("carousel-container");
             if (carouselContainer && typeof window.mountCarousel === "function") {
                 window.mountCarousel(carouselContainer, {
@@ -911,7 +905,6 @@
                 });
             }
 
-            // Render Search, Reset Button, dan Featured Case Button menggunakan renderButton
             var searchWrap = document.getElementById("portofolio-search-container");
             if (searchWrap && typeof window.renderButton === "function") {
                 searchWrap.innerHTML = window.renderButton({
@@ -979,22 +972,6 @@
             }
 
          
-            var marqueeTrack = document.getElementById("techMarqueeTrack");
-            if (marqueeTrack) {
-                var marqueeHtml = "";
-                for (var loop = 0; loop < 4; loop++) {
-                    for (var t = 0; t < techStacks.length; t++) {
-                        var tech = techStacks[t];
-                        marqueeHtml += '<div class="tech-marquee__item"' + (loop > 1 ? ' aria-hidden="true"' : '') + '>' +
-                            '<span class="tech-marquee__icon">' + tech.icon + '</span>' +
-                            '<span class="tech-marquee__name">' + tech.name + '</span>' +
-                            '</div>';
-                    }
-                }
-                marqueeTrack.innerHTML = marqueeHtml;
-            }
-
-            // Logika Filter & Pencarian
             var filterBtns = document.querySelectorAll('.portofolio-filter-btn');
             var items = document.querySelectorAll('.portofolio-grid-item');
             var searchInput = document.querySelector('.search-input-field');
@@ -1084,7 +1061,6 @@
                 });
             }
 
-            // Mount CTA & Footer
             var ctaContainer = document.getElementById("cta-container");
             if (ctaContainer && typeof window.mountCta === "function") {
                 window.mountCta(ctaContainer, {

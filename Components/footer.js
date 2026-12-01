@@ -126,7 +126,7 @@
             '</div>' +
             '</div>' +
             '<div class="footer-bottom">' +
-            '<p class="footer-copyright">&copy; ' + new Date().getFullYear() + ' JTI NOVA &bull; TEFA Jurusan Teknologi Informasi &bull; Politeknik Negeri Jember.</p>' +
+            '<p class="footer-copyright tabular-nums">&copy; ' + new Date().getFullYear() + ' JTI NOVA | TEFA Jurusan Teknologi Informasi | Politeknik Negeri Jember.</p>' +
             '<ul class="footer-bottom-links">' +
             '<li><a href="' + escapeHtml(base) + '/Pages/HubungiKami/index.html">Bantuan</a></li>' +
             '<li><a href="' + escapeHtml(base) + '/Pages/TentangKami/index.html">Tentang</a></li>' +
@@ -139,8 +139,8 @@
     var footerCss = `
 .site-footer {
     background-color: var(--bg-dark);
-    color: var(--bg-gray);
-    font-family: 'Inter', sans-serif;
+    color: var(--text-on-dark-muted);
+    font-family: 'Poppins', sans-serif;
     padding-top: 56px;
     padding-bottom: 56px;
     margin: 0 !important;
@@ -175,7 +175,7 @@
 .footer-address {
     font-size: 13.5px;
     line-height: 1.65;
-    color: rgba(255,255,255,0.55);
+    color: var(--text-on-dark-muted);
     margin: 0 0 20px;
 }
 
@@ -258,7 +258,7 @@
     width: 18px;
     height: 18px;
     margin-top: 1px;
-    color: var(--brand-teal);
+    color: var(--brand-primary);
 }
 
 .footer-contact-icon svg {
@@ -266,7 +266,7 @@
     height: 18px;
     stroke: currentColor;
     fill: none;
-    stroke-width: 1.8;
+    stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
@@ -274,7 +274,7 @@
 .footer-contact-text {
     font-size: 13.5px;
     line-height: 1.55;
-    color: rgba(255,255,255,0.65);
+    color: var(--text-on-dark-muted);
     text-decoration: none;
     transition: color 0.2s ease;
 }
@@ -286,7 +286,7 @@ a.footer-contact-text:hover {
 .footer-bottom {
     margin-top: 48px;
     padding-top: 24px;
-    border-top: 1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid var(--border-dark);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -296,7 +296,7 @@ a.footer-contact-text:hover {
 
 .footer-copyright {
     font-size: 12.5px;
-    color: rgba(255,255,255,0.4);
+    color: var(--text-on-dark-subtle);
     margin: 0;
 }
 
@@ -310,7 +310,7 @@ a.footer-contact-text:hover {
 
 .footer-bottom-links a {
     font-size: 12.5px;
-    color: rgba(255,255,255,0.4);
+    color: var(--text-on-dark-subtle);
     text-decoration: none;
     transition: color 0.2s ease;
 }
