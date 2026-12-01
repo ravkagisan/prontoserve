@@ -9,120 +9,157 @@
     <link rel="stylesheet" href="../../../Style/style.css">
 
     <style>
-       
-            .detail-page-section {
-                padding: 48px 0 80px;
-                background-color: var(--bg-white);
+        /* =====================================
+           DETAIL SECTION & BACK BUTTON
+        ===================================== */
+        .detail-page-section {
+            padding: 48px 0 80px;
+            background-color: var(--bg-white);
         }
 
-            .detail-layout-grid {
-                display: grid;
-                grid-template-columns: 2fr 1fr;
-                gap: 28px;
-                align-items: stretch;
+        .dt-hero__back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            border-radius: 50%;
+            margin-bottom: 24px;
+            transition: 0.3s ease;
         }
 
-            /* Bagian gambar proyek */
-            .detail-main-content {
-                display: flex;
-                flex-direction: column;
-                min-width: 0;
+        .dt-hero__back svg {
+            width: 44px;
+            height: 44px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
-            .detail-hero-banner {
-                width: 100%;
-                height: 370px;
-                overflow: hidden;
-                background-color: #f1f1f1;
-                margin: 0;
-                border-radius: 0;
-                box-shadow: none;
+        .dt-hero__back:hover {
+            color: var(--brand-primary);
+            transform: translateX(-4px);
         }
 
-            .detail-hero-banner img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
+        .dt-hero__back:focus-visible {
+            outline: 2px solid var(--brand-primary);
+            outline-offset: 3px;
         }
 
-            /* Area abu-abu di bawah gambar */
-            .detail-image-bottom {
-                width: 100%;
-                height: 90px;
-                background-color: #eeeeee;
+        /* =====================================
+           MAIN GRID & PROJECT IMAGE
+        ===================================== */
+        .detail-layout-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 28px;
+            align-items: stretch;
         }
 
-            /* Informasi project sebelah kanan */
-            .detail-sidebar-card {
-                background-color: var(--bg-white);
-                border: none;
-                border-radius: 0;
-                box-shadow: 0 4px 35px rgba(0, 0, 0, 0.07);
-                padding: 32px;
-                position: static;
-                min-width: 0;
+        .detail-main-content {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
         }
 
-            .sidebar-card-title {
-                font-size: 23px;
-                font-weight: 700;
-                color: var(--brand-primary);
-                margin: 0 0 22px;
-                padding-bottom: 20px;
-                border-bottom: 1px solid #dddddd;
-                font-family: 'Poppins', sans-serif;
+        .detail-hero-banner {
+            width: 100%;
+            height: 370px;
+            overflow: hidden;
+            background-color: #f1f1f1;
+            margin: 0;
+            border-radius: 0;
+            box-shadow: none;
         }
 
-            .project-info-list {
-                display: flex;
-                flex-direction: column;
-                gap: 15px;
-                margin-bottom: 22px;
+        .detail-hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
-            .project-info-item {
-                font-size: 15px;
-                line-height: 1.5;
-                color: var(--text-primary);
-                font-family: 'Poppins', sans-serif;
+        .detail-image-bottom {
+            width: 100%;
+            height: 90px;
+            background-color: #eeeeee;
         }
 
-            .project-info-item strong {
-                font-weight: 700;
+        /* =====================================
+           SIDEBAR PROJECT INFO
+        ===================================== */
+        .detail-sidebar-card {
+            background-color: var(--bg-white);
+            border: none;
+            border-radius: 0;
+            box-shadow: 0 4px 35px rgba(0, 0, 0, 0.07);
+            padding: 32px;
+            position: static;
+            min-width: 0;
         }
 
-            .project-info-heading {
-                font-size: 23px;
-                font-weight: 700;
-                color: var(--brand-primary);
-                margin: 20px 0 18px;
-                font-family: 'Poppins', sans-serif;
+        .sidebar-card-title {
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--brand-primary);
+            margin: 0 0 22px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #dddddd;
+            font-family: 'Poppins', sans-serif;
         }
 
-            .project-info-content {
-                font-size: 15px;
-                line-height: 1.6;
-                color: var(--text-secondary);
-                padding: 22px 0;
-                border-top: 1px solid #dddddd;
-                font-family: 'Poppins', sans-serif;
+        .project-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 22px;
         }
 
-            .project-developer {
-                border-top: 1px solid #dddddd;
-                padding-top: 20px;
-                margin-top: 20px;
+        .project-info-item {
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
         }
 
-            .project-developer h3 {
-                font-size: 23px;
-                color: var(--brand-primary);
-                margin: 0;
-                font-family: 'Poppins', sans-serif;
+        .project-info-item strong {
+            font-weight: 700;
         }
 
-            /* Responsive tablet */
+        .project-info-heading {
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--brand-primary);
+            margin: 20px 0 18px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .project-info-content {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            padding: 22px 0;
+            border-top: 1px solid #dddddd;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .project-developer {
+            border-top: 1px solid #dddddd;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .project-developer h3 {
+            font-size: 23px;
+            color: var(--brand-primary);
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* =====================================
+           RESPONSIVE MEDIA QUERIES
+        ===================================== */
         @media (max-width: 1024px) {
             .detail-layout-grid {
                 grid-template-columns: 1.5fr 1fr;
@@ -138,7 +175,6 @@
             }
         }
 
-            /* Responsive HP */
         @media (max-width: 768px) {
             .detail-page-section {
                 padding: 32px 0 52px;
@@ -182,124 +218,74 @@
                 font-size: 14px;
             }
         }
-
-            .dt-hero__back {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                color: var(--text-primary);
-                border-radius: 50%;
-                margin-bottom: 24px;
-                transition: 0.3s ease;
-        }
-
-            .dt-hero__back svg {
-                width: 44px;
-                height: 44px;
-                fill: none;
-                stroke: currentColor;
-                stroke-width: 1.5;
-                stroke-linecap: round;
-                stroke-linejoin: round;
-        }   
-
-            .dt-hero__back:hover {
-                color: var(--brand-primary);
-                transform: translateX(-4px);
-        }
-
-            .dt-hero__back:focus-visible {
-                outline: 2px solid var(--brand-primary);
-                outline-offset: 3px;
-        }
     </style>
 </head>
 
-    <body>
+<body>
 
-        <div id="navbar-container"></div>
+    <div id="navbar-container"></div>
+    <div id="carousel-container"></div>
 
-        <div id="carousel-container"></div>
-
-    
     <section class="detail-page-section">
         <div class="container">
             <a class="dt-hero__back"
-                id="detail-back-link"
-                href="../index.html"
-                aria-label="Kembali ke Portofolio">
+               id="detail-back-link"
+               href="../index.html"
+               aria-label="Kembali ke Portofolio">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M16 12H8M12 8l-4 4 4 4" />
+                </svg>
+            </a>
 
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M16 12H8M12 8l-4 4 4 4"/>
-        </svg>
+            <div class="detail-layout-grid">
 
-    </a>
-        <div class="detail-layout-grid">
+                <!-- BAGIAN KIRI: GAMBAR -->
+                <main class="detail-main-content">
+                    <div class="detail-hero-banner">
+                        <img id="detail-banner-img" src="" alt="Gambar Project">
+                    </div>
+                    <div class="detail-image-bottom"></div>
+                </main>
 
-            <!-- BAGIAN KIRI: GAMBAR -->
-            <main class="detail-main-content">
+                <!-- BAGIAN KANAN: INFORMASI PROJECT -->
+                <aside class="detail-sidebar-card">
+                    <h2 class="sidebar-card-title">Informasi Project</h2>
 
-                <div class="detail-hero-banner">
-                    <img
-                        id="detail-banner-img"
-                        src=""
-                        alt="Gambar Project"
-                    >
-                </div>
+                    <div class="project-info-list">
+                        <div class="project-info-item">
+                            <strong>Kategori:</strong>
+                            <span id="project-category">Mobile App</span>
+                        </div>
 
-                <div class="detail-image-bottom"></div>
+                        <div class="project-info-item">
+                            <strong>Klien:</strong>
+                            <span id="project-client">Mahasiswa Polije</span>
+                        </div>
 
-            </main>
+                        <div class="project-info-item">
+                            <strong>Tanggal Mulai:</strong>
+                            <span id="project-start">22 June 2024</span>
+                        </div>
 
-            <!-- BAGIAN KANAN: INFORMASI PROJECT -->
-            <aside class="detail-sidebar-card">
-
-                <h2 class="sidebar-card-title">
-                    Informasi Project
-                </h2>
-
-                <div class="project-info-list">
-
-                    <div class="project-info-item">
-                        <strong>Kategori:</strong>
-                        <span id="project-category">Mobile App</span>
+                        <div class="project-info-item">
+                            <strong>Tanggal Selesai:</strong>
+                            <span id="project-end">23 June 2024</span>
+                        </div>
                     </div>
 
-                    <div class="project-info-item">
-                        <strong>Klien:</strong>
-                        <span id="project-client">Mahasiswa Polije</span>
+                    <h2 class="project-info-heading" id="project-name">E Presensi Polije</h2>
+
+                    <div class="project-info-content" id="project-overview">
+                        Aplikasi Absensi Mahasiswa berbasis digital
                     </div>
+                </aside>
 
-                    <div class="project-info-item">
-                        <strong>Tanggal Mulai:</strong>
-                        <span id="project-start">22 June 2024</span>
-                    </div>
-
-                    <div class="project-info-item">
-                        <strong>Tanggal Selesai:</strong>
-                        <span id="project-end">23 June 2024</span>
-                    </div>
-
-                </div>
-
-                <h2 class="project-info-heading" id="project-name">
-                    E Presensi Polije
-                </h2>
-
-                <div class="project-info-content" id="project-overview">
-                    Aplikasi Absensi Mahasiswa berbasis digital
-                </div>
-
-            </aside>
-
+            </div>
         </div>
-    </div>
-</section>
-
+    </section>
 
     <div id="cta-container"></div>
-
     <div id="footer-container"></div>
 
     <script>
@@ -320,122 +306,200 @@
         (function () {
             "use strict";
 
+            // Konfigurasi URL Dasar
             var baseUrl = (typeof window.baseUrl === 'string' && window.baseUrl !== '') ? window.baseUrl : '../../..';
             var imagesUrl = baseUrl + '/Assets/images/Foto-Portofolio/';
             var portofolioUrl = baseUrl + '/Pages/Portofolio/index.html';
             var hubungiUrl = baseUrl + '/Pages/HubungiKami/index.html';
 
+            // Data Katalog Proyek
             var proyekKatalog = {
                 1: {
                     id: 1,
-                    title: "Sistem Informasi Akademik",
+                    title: "Dikantin Polije",
+                    category: "Web & Mobile App",
+                    client: "DWP Polije",
+                    start: "12 December 2023",
+                    end: "23 June 2024",
+                    image: "dikantin.png",
+                    overview: "Welcome to DIKANTIN POLIJE the JTINOVA affiliated application designed to assist you in streamlining report management, sales recapitulation, and simplifying the sales process."
+                },
+                2: {
+                    id: 2,
+                    title: "Aplikasi Tefa Backery Polije",
+                    category: "Web & Mobile App",
+                    client: "Tefa Backery Polije",
+                    start: "22 June 2024",
+                    end: "23 June 2024",
+                    image: "layanan-desa.png",
+                    overview: "Aplikasi Kasir Tefa Backery Polije untuk mempermudah proses transaksi dan pengelolaan penjualan."
+                },
+                3: {
+                    id: 3,
+                    title: "MY NCH Mobile",
+                    category: "Website",
+                    client: "Yayasan Nurul Chotib Al Qodiri",
+                    start: "01 July 2025",
+                    end: "01 July 2026",
+                    image: "my-nch.png",
+                    overview: "NCH Mobile adalah aplikasi resmi Yayasan Nurul Chotib Al Qodiri, yang dirancang untuk menjembatani komunikasi antara guru, siswa, dan orang tua."
+                },
+                4: {
+                    id: 4,
+                    title: "E Presensi Polije",
+                    category: "Website",
+                    client: "Polije",
+                    start: "01 February 2023",
+                    end: "05 May 2023",
+                    image: "aplikasi.png",
+                    overview: "E Presensi polije adalah aplikasi absensi berbasis digital yang dirancang untuk mempermudah proses presensi mahasiswa di Politeknik Negeri Jember."
+                },
+                5: {
+                    id: 5,
+                    title: "Aplikasi Kasir Tefa Backery Polije",
+                    category: "Website",
+                    client: "Teras JTI",
+                    start: "01 February 2025",
+                    end: "01 May 2025",
+                    image: "teras-jti.png",
+                    overview: "Aplikasi Kasir Teras JTI Polije untuk mempermudah proses transaksi dan pengelolaan penjualan."
+                },
+                6: {
+                    id: 6,
+                    title: "Daftar Ulang Polije",
+                    category: "Website",
+                    client: "Polije",
+                    start: "01 March 2025",
+                    end: "01 July 2025",
+                    image: "webinar.jpg",
+                    overview: "Aplikasi untuk daftar ulnag mahasiswa baru Politeknik Negeri Jember, mempermudah proses administrasi pendaftaran."
+                },
+                7: {
+                    id: 7,
+                    title: "Aplikasi E Kerjasama Polije",
+                    category: "Website",
+                    client: "Polije",
+                    start: "01 January 2024",
+                    end: "01 July 2024",
+                    image: "kerjasama-polije.png",
+                    overview: "Aplikasi web untuk mengelola kerjasama dengan pihak luar, mempermudah proses administrasi dan pelaporan."
+                },
+                8: {
+                    id: 8,
+                    title: "Aplikasi Belanja Koperasi Online",
+                    category: "Website",
+                    client: "Koperasi Polije",
+                    start: "01 January 2024",
+                    end: "01 July 2024",
+                    image: "belankon.jpg",
+                    overview: "Platform belanja online untuk koperasi, memudahkan anggota dalam bertransaksi."
+                },
+                9: {
+                    id: 9,
+                    title: "Aplikasi Kenaikan Pangkat Pegawai",
+                    category: "Website",
+                    client: "Polije",
+                    start: "01 July 2024",
+                    end: "01 December 2024",
+                    image: "kenaikan-pangkat.png",
+                    overview: "Aplikasi kenaikan pangkat pegawai berbasis web, mempermudah proses administrasi dan pengajuan kenaikan pangkat."
+                },
+                10: {
+                    id: 10,
+                    title: "Aplikasi Lomba Cerdas Cermat",
                     category: "Website",
                     client: "Jurusan Bisnis Polije",
                     start: "22 June 2024",
                     end: "23 June 2024",
-                    image: "sia.jpg",
-                    overview: "Sistem Informasi Akademik terpadu yang dirancang untuk memfasilitasi manajemen data perkuliahan."
+                    image: "cerdas-cermat.png",
+                    overview: "Aplikasi Lomba Cerdas Cermat Olimpiade Akuntansi Vokasi (OAV) 2024"
                 },
-
-                2: {
-                    id: 2,
-                    title: "E Presensi Polije",
-                    category: "Mobile App",
+                11: {
+                    id: 11,
+                    title: "SSC SMASA Web App",
+                    category: "Website",
+                    client: "SMA Negeri 1 Bondowoso",
+                    start: "22 June 2024",
+                    end: "23 June 2024",
+                    image: "ssc-smasaweb.png",
+                    overview: "Aplikasi web untuk SSC SMASA, memfasilitasi proses seleksi dan administrasi sekolah."
+                },
+                12: {
+                    id: 12,
+                    title: "Aplikasi Penjualan JTI merchandise",
+                    category: "Website",
+                    client: "Jurusan Teknologi Informasi Polije",
+                    start: "01 April 2025",
+                    end: "01 July 2025",
+                    image: "jti-merchandise.png",
+                    overview: "Aplikasi web untuk penjualan merchandise resmi Jurusan Teknologi Informasi Polije."
+                },
+                13: {
+                    id: 13,
+                    title: "Aplikasi Olimpiade Akuntansi Vokasi",
+                    category: "Website",
                     client: "Mahasiswa Polije",
                     start: "22 June 2024",
                     end: "23 June 2024",
-                    image: "aplikasi.png",
-                    overview: "Aplikasi Absensi Mahasiswa berbasis digital yang memudahkan proses pencatatan kehadiran."
+                    image: "sia.jpg",
+                    overview: "Aplikasi web untuk mengelola dan memfasilitasi Olimpiade Akuntansi bagi mahasiswa vokasi."
                 },
-
-                3: {
-                    id: 3,
-                    title: "Smart Monitoring Pertanian",
-                    category: "IoT",
-                    client: "Mitra Pertanian",
-                    start: "Sesuaikan tanggal",
-                    end: "Sesuaikan tanggal",
-                    image: "pertanian.jpg",
-                    overview: "Sistem pemantauan lingkungan pertanian cerdas berbasis Internet of Things."
-                },
-
-                4: {
-                    id: 4,
-                    title: "Aplikasi Kasir Tefa Backery Polije",
-                    category: "Web & Mobile App",
-                    client: "TEFA Polije",
-                    start: "Sesuaikan tanggal",
-                    end: "Sesuaikan tanggal",
-                    image: "layanan-desa.png",
-                    overview: "Aplikasi kasir digital untuk membantu proses transaksi dan pengelolaan penjualan."
-                },
-
-                5: {
-                    id: 5,
-                    title: "Video Profil Instansi",
-                    category: "Multimedia",
-                    client: "Instansi Mitra",
-                    start: "Sesuaikan tanggal",
-                    end: "Sesuaikan tanggal",
-                    image: "pp.jpg",
-                    overview: "Produksi video profil instansi yang menampilkan visi, pencapaian, dan layanan."
-                },
-
-                6: {
-                    id: 6,
-                    title: "Webinar Transformasi Digital",
-                    category: "Webinar",
-                    client: "Peserta Webinar",
-                    start: "Sesuaikan tanggal",
-                    end: "Sesuaikan tanggal",
-                    image: "webinar.jpg",
-                    overview: "Pelaksanaan seminar daring mengenai transformasi dan perkembangan teknologi digital."
+                14: {
+                    id: 14,
+                    title: "Aplikasi Belanja Koperasi Online",
+                    category: "Website",
+                    client: "Koperasi Polije",
+                    start: "01 February 2023",
+                    end: "01 May 2023",
+                    image: "belankon.jpg",
+                    overview: "Platform belanja online untuk koperasi, memudahkan anggota dalam bertransaksi."
                 }
             };
 
+            // Mengambil Parameter ID dari URL
             var params = new URLSearchParams(window.location.search);
             var rawId = params.get("id");
             var parsedId = rawId !== null ? parseInt(rawId, 10) : 1;
             var proyek = proyekKatalog[parsedId] || proyekKatalog[1];
             var proyekImageUrl = imagesUrl + (proyek.image || "dummy.jpg");
 
-            // Menampilkan informasi project berdasarkan ID
-            document.getElementById("project-category").textContent =
-                proyek.category || "-";
-
-            document.getElementById("project-client").textContent =
-                proyek.client || "-";
-
-            document.getElementById("project-start").textContent =
-                proyek.start || "-";
-
-            document.getElementById("project-end").textContent =
-                proyek.end || "-";
-
-            // Menampilkan nama project
-            document.getElementById("project-name").textContent =
-                proyek.title;
-
-            // Menampilkan deskripsi project
-            document.getElementById("project-overview").textContent =
-                proyek.overview;
-
+            // Menampilkan Informasi Project ke DOM
             document.title = proyek.title + " - Detail Portofolio JTI NOVA";
+            document.getElementById("project-category").textContent = proyek.category || "-";
+            document.getElementById("project-client").textContent = proyek.client || "-";
+            document.getElementById("project-start").textContent = proyek.start || "-";
+            document.getElementById("project-end").textContent = proyek.end || "-";
+            document.getElementById("project-name").textContent = proyek.title;
+            document.getElementById("project-overview").textContent = proyek.overview;
 
             var backLink = document.getElementById("detail-back-link");
             if (backLink) {
                 backLink.href = portofolioUrl;
             }
 
+            // Render Banner Gambar Proyek
+            var bannerImg = document.getElementById("detail-banner-img");
+            if (bannerImg) {
+                bannerImg.src = proyekImageUrl;
+                bannerImg.alt = proyek.title;
+                bannerImg.addEventListener("error", function () {
+                    if (bannerImg.src.indexOf("dummy.jpg") === -1) {
+                        bannerImg.src = imagesUrl + "dummy.jpg";
+                    }
+                });
+            }
+
+            // Render Navbar
             var navContainer = document.getElementById("navbar-container");
             if (navContainer && typeof window.mountNavbar === "function") {
                 window.mountNavbar(navContainer, { current_page: "portofolio", base_url: baseUrl });
             }
 
+            // Render Carousel
             var carouselSlides = [
                 {
                     id: proyek.id,
-                    image: proyekImageUrl + "dummy.jpg",
+                    image: proyekImageUrl,
                     title: proyek.title,
                     description: proyek.overview,
                     buttons: [
@@ -463,17 +527,7 @@
                 });
             }
 
-            var bannerImg = document.getElementById("detail-banner-img");
-            if (bannerImg) {
-                bannerImg.src = proyekImageUrl;
-                bannerImg.alt = proyek.title;
-                bannerImg.addEventListener("error", function () {
-                    if (bannerImg.src.indexOf("dummy.jpg") === -1) {
-                        bannerImg.src = imagesUrl + "dummy.jpg";
-                    }
-                });
-            }
-
+            // Render Elemen Opsional (Jika ID Tersedia di Halaman)
             var titleEl = document.getElementById("detail-main-title");
             if (titleEl) titleEl.textContent = proyek.title;
 
@@ -502,6 +556,7 @@
                     });
             }
 
+            // Render CTA
             var ctaContainer = document.getElementById("cta-container");
             if (ctaContainer && typeof window.mountCta === "function") {
                 window.mountCta(ctaContainer, {
@@ -513,6 +568,7 @@
                 });
             }
 
+            // Render Footer
             var footerContainer = document.getElementById("footer-container");
             if (footerContainer && typeof window.mountFooter === "function") {
                 window.mountFooter(footerContainer, { current_page: "portofolio", base_url: baseUrl });

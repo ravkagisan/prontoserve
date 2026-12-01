@@ -146,6 +146,7 @@
     margin: 0 !important;
     position: relative;
     border: none;
+    border-top: 70px solid #ffffff;
 }
 
 .site-footer .footer-container {
