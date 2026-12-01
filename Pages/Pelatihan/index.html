@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <title>jtinova - Pelatihan</title>
 
     <link rel="stylesheet" href="../../Style/style.css" />
@@ -326,11 +328,6 @@
       }
 
       @media (max-width: 1024px) {
-        .container {
-          padding-left: 40px;
-          padding-right: 40px;
-        }
-
         .catalog-item {
           flex: 0 1 calc((100% - 20px) / 2);
         }
@@ -341,11 +338,6 @@
       }
 
       @media (max-width: 768px) {
-        .container {
-          padding-left: 24px;
-          padding-right: 24px;
-        }
-
         .syllabus__row {
           grid-template-columns: 1fr;
           gap: 6px;
@@ -354,11 +346,6 @@
       }
 
       @media (max-width: 640px) {
-        .container {
-          padding-left: 16px;
-          padding-right: 16px;
-        }
-
         .catalog-item {
           flex: 0 1 100%;
         }
@@ -495,6 +482,8 @@
       </div>
     </section>
 
+    <script src="../../Components/album.js"></script>
+
     <div id="cta-container"></div>
     <div id="footer-container"></div>
 
@@ -553,7 +542,7 @@
             mode: "Tatap muka",
             kuota: "Terbatas",
             instruktur: "Reza Putra Pradana, S.Kom., M.T",
-            gambar: "Foto-Pelatihan/foto1.jpg",
+            gambar: "Foto-Pelatihan/foto1.webp",
             silabus: [
               {
                 pertemuan: "Pertemuan 1",
@@ -591,7 +580,7 @@
             mode: "Tatap muka",
             kuota: "Terbatas",
             instruktur: "Beni Widiawan, S.ST, MT",
-            gambar: "Foto-Pelatihan/foto2.jpg",
+            gambar: "Foto-Pelatihan/foto2.webp",
             silabus: [
               {
                 pertemuan: "Pertemuan 1",
@@ -626,42 +615,43 @@
             id: 1,
             nama: "Reza Putra Pradana, S.Kom., M.T",
             peran: "Scratch",
-            foto: "Foto-Instruktur/foto1.jpg",
+            foto: "Foto-Instruktur/foto1.webp",
           },
           {
             id: 2,
             nama: "Beni Widiawan, S.ST, MT",
             peran: "Pictoblox",
-            foto: "Foto-Instruktur/foto2.jpg",
+            foto: "Foto-Instruktur/foto2.webp",
           },
           {
             id: 3,
             nama: "Muhammad Beni Fajri, S. Tr.Kom",
             peran: "Microsoft",
-            foto: "Foto-Instruktur/foto3.jpg",
+            foto: "Foto-Instruktur/foto3.webp",
           },
           {
             id: 4,
             nama: "Ely Mulyadi, SE, M.Kom",
             peran: "DM",
-            foto: "Foto-Instruktur/foto4.jpg",
+            foto: "Foto-Instruktur/foto4.webp",
           },
           {
             id: 5,
             nama: "Egy Raka Tiony, A.Md",
             peran: "Video Content Creator",
-            foto: "Foto-Instruktur/foto5.jpg",
+            foto: "Foto-Instruktur/foto5.webp",
           },
         ];
 
         var jadwal = katalog.slice(0, 3);
 
-        function buatSlide(id, title, description) {
-          return {
-            id: id,
-            image: imagesUrl + "Foto-Carousel/foto" + id + ".png",
-            title: title,
-            description: description,
+        var carouselSlides = [
+          {
+            id: 1,
+            kicker: "PROGRAM PELATIHAN & SERTIFIKASI INDUSTRI",
+            title: "Program Pelatihan\nKompetensi Vokasi",
+            description:
+              "Tingkatkan keahlian teknis di bidang pemrograman, IoT, dan teknologi informasi melalui kurikulum praktis bersama instruktur berpengalaman.",
             buttons: [
               { text: "Lihat Katalog", link: "#katalog", variant: "primary" },
               {
@@ -670,37 +660,7 @@
                 variant: "outline-white",
               },
             ],
-          };
-        }
-
-        var carouselSlides = [
-          buatSlide(
-            3,
-            "Closing MBKM\nBatch 3",
-            "Kegiatan MBKM Batch 3 Ditutup dengan Liburan Ke Banyuwangi",
-          ),
-          buatSlide(
-            1,
-            "Podcast\nJTI NOVA",
-            "Behind The Scene Podcast JTI NOVA.",
-          ),
-          buatSlide(2, "Simulasi\nS-LEARN", "Pengujian Website S-LEARN."),
-          buatSlide(4, "Free\nTime", "Kegiatan Setelah Evaluasi Pertama."),
-          buatSlide(
-            5,
-            "Weekly\nMeet",
-            "Rapat Mingguan yang Dilaksanakan untuk Membahas Progres.",
-          ),
-          buatSlide(
-            6,
-            "Nurul Chotib\nMoU",
-            "Penandatanganan nota kesepahaman dan perjanjian kerja sama antara Politeknik Negeri Jember dengan Yayasan Nurul Chotib Al Qodiri Jember.",
-          ),
-          buatSlide(
-            7,
-            "Pelatihan\nGame Developer",
-            "Pelatihan Offline yang disediakan TEFA untuk usia dini.",
-          ),
+          },
         ];
 
         var state = {
@@ -1038,5 +998,7 @@
         pasangInteraksi();
       })();
     </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.1.9/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js"></script>
   </body>
 </html>

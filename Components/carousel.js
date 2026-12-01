@@ -63,75 +63,112 @@
     }
 
     var carouselCss = `
-  @keyframes zoomRight {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
-  }
-
   .carousel-wrapper {
     position: relative;
     width: 100%;
-    height: 480px;
+    height: 440px;
     overflow: hidden;
-    background-color: #000000;
+    background-color: var(--bg-dark, #1E1E1E);
+    border-bottom: 3px solid var(--brand-primary, #DC2626);
+    font-family: 'Poppins', sans-serif;
   }
 
   @media (min-width: 768px) {
     .carousel-wrapper {
-      height: 520px;
+      height: 480px;
     }
   }
 
   @media (min-width: 1200px) {
     .carousel-wrapper {
-      height: 560px;
+      height: 500px;
     }
   }
 
-  .carousel-slide {
+  .carousel-vanta {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    visibility: hidden;
-    z-index: 1;
-    pointer-events: none;
-    transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+    z-index: 0;
+    background-color: #1E1E1E;
   }
 
-  .carousel-slide.active {
+  .carousel-vanta .vanta-canvas {
+    opacity: 0;
+    transition: opacity 250ms ease-out;
+  }
+
+  .carousel-vanta.is-ready .vanta-canvas {
+    opacity: 1;
+  }
+
+  .carousel-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(30, 30, 30, 0.78) 0%, rgba(30, 30, 30, 0.35) 100%);
+    pointer-events: none;
+  }
+
+  .carousel-slide {
+    position: relative;
+    width: 100%;
+    height: 100%;
     opacity: 1;
     visibility: visible;
     z-index: 2;
     pointer-events: auto;
   }
 
-  .carousel-bg-wrap {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
+  .carousel-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand-primary, #DC2626);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 14px;
   }
 
-  .carousel-bg {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    opacity: 0.8;
-    will-change: transform;
+  .carousel-kicker::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--brand-primary, #DC2626);
   }
 
-  .carousel-slide.active .carousel-bg {
-    animation: zoomRight 30s ease-out infinite;
-    transform-origin: right center;
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-dark, #374151);
+    background-color: var(--bg-dark-card, #2A2A2A);
+    color: var(--text-on-dark, #FFFFFF);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
-  .carousel-overlay {
-    position: absolute;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.4);
+  .carousel-arrow:hover {
+    background-color: var(--brand-primary, #DC2626);
+    border-color: var(--brand-primary, #DC2626);
+  }
+
+  .carousel-arrow--prev { left: 20px; }
+  .carousel-arrow--next { right: 20px; }
+
+  @media (max-width: 900px) {
+    .carousel-arrow { display: none; }
   }
 
   .carousel-content-wrap {
@@ -140,9 +177,9 @@
     height: 100%;
     display: flex;
     align-items: center;
-    max-width: var(--container-max-width, 1440px);
+    max-width: var(--container-max-width, 1280px);
     margin: 0 auto;
-    padding: 0 var(--container-padding-x, 64px);
+    padding: 0 var(--container-padding-x, clamp(1.25rem, 4vw, 3rem));
     box-sizing: border-box;
     width: 100%;
   }
@@ -305,9 +342,9 @@
 
   .cards-carousel-section {
     width: 100%;
-    max-width: var(--container-max-width, 1440px);
+    max-width: var(--container-max-width, 1280px);
     margin: 0 auto;
-    padding: var(--space-48, 48px) var(--container-padding-x, 64px);
+    padding: var(--space-48, 48px) var(--container-padding-x, clamp(1.25rem, 4vw, 3rem));
     box-sizing: border-box;
     position: relative;
   }
@@ -427,7 +464,6 @@
     overflow: hidden;
   }
 
-  /* ===== Mobile: hero carousel ringkas (HARUS paling akhir) ===== */
   @media (max-width: 640px) {
     .carousel-wrapper {
       display: grid;
@@ -447,7 +483,7 @@
       height: auto;
       min-height: 300px;
       align-items: center;
-      padding: 68px var(--space-16, 16px) 44px;
+      padding: 68px var(--container-padding-x, 1.25rem) 44px;
     }
 
     .carousel-text-box {
@@ -520,7 +556,7 @@
         return [
             {
             id: 1,
-            image: assetBase + 'Foto-Carousel/foto1.png',
+            image: assetBase + 'Foto-Carousel/foto1.webp',
             title: 'Podcast\nJTI NOVA',
             description: 'Behind The Scene Podcast JTI NOVA',
             buttons: [
@@ -530,7 +566,7 @@
         },
         {
             id: 2,
-            image: assetBase + 'Foto-Carousel/foto2.png',
+            image: assetBase + 'Foto-Carousel/foto2.webp',
             title: 'Simulasi\nS-LEARN',
             description: 'Pengujian Website S-LEARN.',
             buttons: [
@@ -547,21 +583,21 @@
                 id: 1,
                 title: 'Sistem Informasi Manajemen Terintegrasi',
                 desc: 'Platform digital enterprise untuk otomatisasi operasional dan pelaporan terpadu.',
-                img: assetBase + 'dummy.jpg',
+                img: assetBase + 'dummy.webp',
                 link: 'Pages/Portofolio/index.php'
             },
             {
                 id: 2,
                 title: 'Aplikasi Pembelajaran Interaktif EduTech',
                 desc: 'Media pembelajaran digital dengan fitur interaktif untuk meningkatkan kualitas edukasi.',
-                img: assetBase + 'ajasendiri.jpg',
+                img: assetBase + 'ajasendiri.webp',
                 link: 'Pages/Portofolio/index.php'
             },
             {
                 id: 3,
                 title: 'Implementasi IoT Smart Monitoring',
                 desc: 'Sensor jaringan cerdas dan dashboard analitik data real-time berbasis cloud.',
-                img: assetBase + 'dummy.jpg',
+                img: assetBase + 'dummy.webp',
                 link: 'Pages/Portofolio/index.php'
             }
         ];
@@ -572,14 +608,18 @@
         var h2 = pick(config.cards_h2, 'Jelajahi inovasi dan produk yang telah kami kembangkan bersama mitra industri.');
         var cards = pick(config.cards_data, defaultCards(assetBase));
 
-        var cardsHtml = cards.map(function (card) {
+        var cardsHtml = cards.map(function (card, idx) {
+            var num = idx + 1 < 10 ? '0' + (idx + 1) : String(idx + 1);
             return '' +
                 '<a href="' + escapeHtml(pick(card.link, '#')) + '" class="card-item-link">' +
-                '<div class="carousel-card-box">' +
-                '<div class="carousel-card-img-wrap">' +
-                '<img src="' + escapeHtml(card.img) + '" alt="' + escapeHtml(card.title) + '" class="carousel-card-img">' +
+                '<div class="carousel-card-box" style="padding: 24px; border: 1px solid var(--border-default); border-top: 3px solid var(--brand-primary);">' +
+                '<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">' +
+                '<span style="width:40px; height:40px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-default); display:inline-flex; align-items:center; justify-content:center; color:var(--brand-primary);">' +
+                '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>' +
+                '</span>' +
+                '<span style="font-size:0.75rem; font-weight:600; color:var(--brand-primary); font-variant-numeric:tabular-nums;">' + num + '</span>' +
                 '</div>' +
-                '<div class="carousel-card-body">' +
+                '<div class="carousel-card-body" style="padding:0;">' +
                 '<h3 class="carousel-card-title">' + escapeHtml(card.title) + '</h3>' +
                 '<p class="carousel-card-desc">' + escapeHtml(card.desc) + '</p>' +
                 '</div>' +
@@ -599,178 +639,156 @@
             '</section>';
     }
 
-    function buildHeroCarousel(config, carouselId, assetBase) {
+    function buildHeroCarousel(config, carouselId) {
         var slides = config.carousel_slides;
         if (!Array.isArray(slides) || slides.length === 0) {
-            slides = defaultSlides(assetBase);
+            slides = defaultSlides();
         }
 
-        slides = slides.map(function (slide) {
-            var copy = {};
-            for (var key in slide) {
-                if (Object.prototype.hasOwnProperty.call(slide, key)) {
-                    copy[key] = slide[key];
+        var slide = slides[0] || {};
+        var buttons = [];
+
+        if (!isEmpty(slide.buttons) && Array.isArray(slide.buttons)) {
+            buttons = slide.buttons;
+        } else if (!isEmpty(slide.ctaText) && !isEmpty(slide.ctaLink)) {
+            buttons = [{ text: slide.ctaText, link: slide.ctaLink, variant: 'outline-white' }];
+        }
+
+        var descHtml = !isEmpty(slide.description)
+            ? '<p class="carousel-desc">' + escapeHtml(slide.description) + '</p>'
+            : '<p class="carousel-desc carousel-desc--empty" aria-hidden="true">&nbsp;</p>';
+
+        var buttonsHtml = '';
+        if (buttons.length > 0) {
+            buttonsHtml = '<div class="carousel-buttons">' + buttons.map(function (btn) {
+                var variant = pick(btn.variant, 'primary');
+                if (variant === 'secondary' || variant === 'outline') {
+                    variant = 'outline-white';
                 }
-            }
-            if (!isEmpty(copy.image) && !isUrlLike(copy.image) && copy.image.indexOf('Assets/') !== 0 && copy.image.indexOf('../') !== 0) {
-    copy.image = assetBase + copy.image.replace(/^\/+/, '');
-}
-            return copy;
-        });
-
-        var slidesHtml = slides.map(function (slide, index) {
-            var isActive = index === 0;
-            var buttons = [];
-
-            if (!isEmpty(slide.buttons) && Array.isArray(slide.buttons)) {
-                buttons = slide.buttons;
-            } else if (!isEmpty(slide.ctaText) && !isEmpty(slide.ctaLink)) {
-                buttons = [{ text: slide.ctaText, link: slide.ctaLink, variant: 'outline-white' }];
-            }
-
-            var descHtml = !isEmpty(slide.description)
-                ? '<p class="carousel-desc">' + escapeHtml(slide.description) + '</p>'
-                : '<p class="carousel-desc carousel-desc--empty" aria-hidden="true">&nbsp;</p>';
-
-            var buttonsHtml = '';
-            if (buttons.length > 0) {
-                buttonsHtml = '<div class="carousel-buttons">' + buttons.map(function (btn) {
-                    var variant = pick(btn.variant, 'primary');
-                    if (variant === 'secondary' || variant === 'outline') {
-                        variant = 'outline-white';
-                    }
-                    var href = pick(btn.link, pick(btn.href, null));
-                    return buttonRenderer({
-                        variant: variant,
-                        text: pick(btn.text, ''),
-                        href: href,
-                        size: pick(btn.size, 'md'),
-                        icon: pick(btn.icon, null),
-                        icon_position: pick(btn.icon_position, 'right'),
-                        class: ('carousel-hero-btn ' + pick(btn.class, '')).trim()
-                    });
-                }).join('') + '</div>';
-            }
-
-            return '' +
-                '<div class="carousel-slide ' + (isActive ? 'active' : '') + '" data-index="' + index + '">' +
-                '<div class="carousel-bg-wrap">' +
-                '<div class="carousel-bg" style="background-image: url(\'' + escapeHtml(slide.image) + '\');"></div>' +
-                '<div class="carousel-overlay"></div>' +
-                '</div>' +
-                '<div class="carousel-content-wrap">' +
-                '<div class="carousel-text-box">' +
-                '<h2 class="carousel-title">' + escapeHtml(slide.title) + '</h2>' +
-                descHtml +
-                buttonsHtml +
-                '</div>' +
-                '</div>' +
-                '</div>';
-        }).join('');
-
-        var dotsHtml = '';
-        if (slides.length > 1) {
-            dotsHtml = '<div class="carousel-dots">' + slides.map(function (slide, index) {
-                return '<button type="button" class="carousel-dot ' + (index === 0 ? 'active' : '') + '" data-target="' + index + '" aria-label="Menuju slide ' + (index + 1) + '"></button>';
+                var href = pick(btn.link, pick(btn.href, null));
+                return buttonRenderer({
+                    variant: variant,
+                    text: pick(btn.text, ''),
+                    href: href,
+                    size: pick(btn.size, 'md'),
+                    icon: pick(btn.icon, null),
+                    icon_position: pick(btn.icon_position, 'right'),
+                    class: ('carousel-hero-btn ' + pick(btn.class, '')).trim()
+                });
             }).join('') + '</div>';
         }
 
-        return '<div class="carousel-wrapper" id="' + escapeHtml(carouselId) + '">' + slidesHtml + dotsHtml + '</div>';
+        var kickerText = !isEmpty(slide.kicker) ? slide.kicker : 'TEFA JTI POLIJE | JTI NOVA';
+
+        var slideHtml = '' +
+            '<div class="carousel-slide active" data-index="0">' +
+            '<div class="carousel-content-wrap">' +
+            '<div class="carousel-text-box">' +
+            '<span class="carousel-kicker">' + escapeHtml(kickerText) + '</span>' +
+            '<h1 class="carousel-title">' + escapeHtml(slide.title) + '</h1>' +
+            descHtml +
+            buttonsHtml +
+            '</div>' +
+            '</div>' +
+            '</div>';
+
+        return '' +
+            '<div class="carousel-wrapper" id="' + escapeHtml(carouselId) + '">' +
+            '<div class="carousel-vanta" id="page-vanta" aria-hidden="true"></div>' +
+            '<div class="carousel-vignette" aria-hidden="true"></div>' +
+            slideHtml +
+            '</div>';
     }
 
-    function initSlider(carouselId, intervalDuration) {
-        var root = document.getElementById(carouselId);
-        if (!root) return;
+    var vantaLoaderPromise = null;
 
-        var slides = root.querySelectorAll('.carousel-slide');
-        var dots = root.querySelectorAll('.carousel-dot');
-        var totalSlides = slides.length;
-
-        if (totalSlides <= 1) return;
-
-        var current = 0;
-        var timer = null;
-        var isPaused = false;
-
-        function goTo(index) {
-            if (index < 0) {
-                current = totalSlides - 1;
-            } else if (index >= totalSlides) {
-                current = 0;
-            } else {
-                current = index;
-            }
-
-            slides.forEach(function (slide, idx) {
-                slide.classList.toggle('active', idx === current);
-            });
-
-            dots.forEach(function (dot, idx) {
-                dot.classList.toggle('active', idx === current);
-            });
-        }
-
-        function next() {
-            goTo(current + 1);
-        }
-
-        function prev() {
-            goTo(current - 1);
-        }
-
-        function stopTimer() {
-            if (timer) {
-                clearInterval(timer);
-                timer = null;
-            }
-        }
-
-        function startTimer() {
-            stopTimer();
-            timer = setInterval(function () {
-                if (!isPaused) {
-                    next();
+    function loadScriptOnce(src) {
+        return new Promise(function (resolve, reject) {
+            var existing = document.querySelector('script[src="' + src + '"]');
+            if (existing) {
+                if (existing.getAttribute('data-loaded') === 'true') {
+                    resolve();
+                    return;
                 }
-            }, intervalDuration);
-        }
+                existing.addEventListener('load', resolve);
+                existing.addEventListener('error', reject);
+                return;
+            }
+            var script = document.createElement('script');
+            script.src = src;
+            script.async = true;
+            script.onload = function () {
+                script.setAttribute('data-loaded', 'true');
+                resolve();
+            };
+            script.onerror = reject;
+            document.head.appendChild(script);
+        });
+    }
 
-        dots.forEach(function (dot) {
-            dot.addEventListener('click', function () {
-                var target = parseInt(dot.getAttribute('data-target'), 10);
-                goTo(target);
-                startTimer();
+    function ensureVantaTopology() {
+        if (window.VANTA && typeof window.VANTA.TOPOLOGY === 'function') {
+            return Promise.resolve();
+        }
+        if (vantaLoaderPromise) {
+            return vantaLoaderPromise;
+        }
+        var domReady = document.readyState === 'loading'
+            ? new Promise(function (resolve) { document.addEventListener('DOMContentLoaded', resolve, { once: true }); })
+            : Promise.resolve();
+
+        vantaLoaderPromise = domReady.then(function () {
+            if (window.VANTA && typeof window.VANTA.TOPOLOGY === 'function') {
+                return;
+            }
+            var p5Ready = window.p5
+                ? Promise.resolve()
+                : loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.1.9/p5.min.js');
+            return p5Ready.then(function () {
+                return loadScriptOnce('https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js');
             });
         });
+        return vantaLoaderPromise;
+    }
 
-        root.addEventListener('mouseenter', function () {
-            isPaused = true;
+    function runPageVanta() {
+        if (!window.VANTA || typeof window.VANTA.TOPOLOGY !== 'function') return;
+        var target = document.getElementById('page-vanta');
+        if (!target) return;
+        var effect = window.VANTA.TOPOLOGY({
+            el: '#page-vanta',
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0xdc2626,
+            backgroundColor: 0x1e1e1e
         });
-
-        root.addEventListener('mouseleave', function () {
-            isPaused = false;
-        });
-
-        var touchStartX = 0;
-        var touchEndX = 0;
-
-        root.addEventListener('touchstart', function (e) {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-
-        root.addEventListener('touchend', function (e) {
-            touchEndX = e.changedTouches[0].screenX;
-            var diff = touchStartX - touchEndX;
-            if (Math.abs(diff) > 40) {
-                if (diff > 0) {
-                    next();
-                } else {
-                    prev();
+        try {
+            if (effect && effect.p5 && typeof effect.p5.redraw === 'function') {
+                for (var i = 0; i < 16; i++) {
+                    effect.p5.redraw();
                 }
-                startTimer();
             }
-        }, { passive: true });
+        } catch (err) {}
+        requestAnimationFrame(function () {
+            target.classList.add('is-ready');
+        });
+    }
 
-        startTimer();
+    function initHeroVanta() {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+        if (!document.getElementById('page-vanta')) return;
+        if (window.VANTA && typeof window.VANTA.TOPOLOGY === 'function') {
+            runPageVanta();
+            return;
+        }
+        ensureVantaTopology().then(runPageVanta).catch(function () {});
     }
 
     function renderCarousel(config) {
@@ -779,21 +797,20 @@
 
         var type = pick(config.carousel_type, 'hero');
         var carouselId = randomId();
-        var interval = parseInt(pick(config.auto_slide_interval, 7000), 10) || 0;
         var assetBase = detectAssetBase();
 
         var html = type === 'cards'
             ? buildCardsCarousel(config, carouselId, assetBase)
-            : buildHeroCarousel(config, carouselId, assetBase);
+            : buildHeroCarousel(config, carouselId);
 
-        return { html: html, id: carouselId, type: type, interval: interval };
+        return { html: html, id: carouselId, type: type };
     }
 
     function mountCarousel(target, config, position) {
         var result = renderCarousel(config);
         target.insertAdjacentHTML(position || 'beforeend', result.html);
         if (result.type !== 'cards') {
-            initSlider(result.id, result.interval);
+            initHeroVanta();
         }
         return result.id;
     }

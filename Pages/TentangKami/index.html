@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <title>jtinova - Tentang Kami</title>
 
     <script>
@@ -255,19 +257,7 @@
       .adv-card__text,
       .about__text { overflow-wrap: break-word; }
 
-      @media (max-width: 1280px) {
-        .container {
-          padding-left: 64px;
-          padding-right: 64px;
-        }
-      }
-
       @media (max-width: 1024px) {
-        .container,
-        .section .container {
-          padding-left: 40px;
-          padding-right: 40px;
-        }
         .section {
           padding-top: 64px;
           padding-bottom: 64px;
@@ -280,11 +270,6 @@
       }
 
       @media (max-width: 768px) {
-        .container,
-        .section .container {
-          padding-left: 24px;
-          padding-right: 24px;
-        }
         .section {
           padding-top: var(--space-48);
           padding-bottom: var(--space-48);
@@ -305,11 +290,6 @@
       }
 
       @media (max-width: 480px) {
-        .container,
-        .section .container {
-          padding-left: 16px;
-          padding-right: 16px;
-        }
         .section {
           padding-top: 40px;
           padding-bottom: 40px;
@@ -344,27 +324,17 @@
       (function () {
         var contactUrl = window.base_url + "/Pages/HubungiKami/index.html";
 
-        function makeSlide(id, title, description) {
-          return {
-            id: id,
-            image: window.base_url + "/Assets/images/Foto-Carousel/foto" + id + ".png",
-            title: title,
-            description: description,
+        window.carousel_slides = [
+          {
+            id: 1,
+            kicker: "PROFIL TEACHING FACTORY JTI POLIJE",
+            title: "Tentang JTI NOVA\nProfil & Visi Kami",
+            description: "Mengenal lebih dekat unit Teaching Factory Jurusan Teknologi Informasi Politeknik Negeri Jember yang menjembatani pendidikan vokasi dengan kebutuhan industri.",
             buttons: [
               { text: "Lihat Tentang Kami", link: "#tentangkami", variant: "primary" },
-              { text: "Hubungi Kami", link: contactUrl, variant: "secondary" },
+              { text: "Hubungi Kami", link: contactUrl, variant: "outline-white" },
             ],
-          };
-        }
-
-        window.carousel_slides = [
-          makeSlide(1, "Podcast\nJTI NOVA", "Behind The Scene Podcast JTI NOVA"),
-          makeSlide(2, "Simulasi\nS-LEARN", "Pengujian Website S-LEARN."),
-          makeSlide(3, "Closing MBKM\nBatch 3", "Kegiatan MBKM Batch 3 Ditutup dengan Liburan Ke Banyuwangi"),
-          makeSlide(4, "Free\nTime", "Kegiatan Setelah Evaluasi Pertama."),
-          makeSlide(5, "Weekly\nMeet", "Rapat Mingguan yang Dilaksanakan untuk Membahas Progres."),
-          makeSlide(6, "Nurul Chotib\nMoU", "Penandatanganan nota kesepahaman dan perjanjian kerja sama antara Politeknik Negeri Jember dengan Yayasan Nurul Chotib Al Qodiri Jember."),
-          makeSlide(7, "Pelatihan\nGame Developer", "Pelatihan Offline yang disediakan TEFA untuk usia dini."),
+          },
         ];
       })();
     </script>
@@ -372,7 +342,7 @@
 
     <section class="section" id="tentangkami">
       <div class="container about">
-        <img class="about__image" data-src="/Assets/images/foto_tentang_kami.jpg" alt="Siapa Kami" decoding="async" />
+        <img class="about__image" data-src="/Assets/images/foto-tentang-kami.webp" alt="Siapa Kami" decoding="async" />
         <div>
           <span class="about__eyebrow">TEACHING FACTORY</span>
           <h2 class="heading-3 about__title">Siapa Kami</h2>
@@ -507,6 +477,7 @@
 
     <div id="projectMarqueeContainer"></div>
     <div id="mitraMarqueeContainer"></div>
+    <script src="../../Components/album.js"></script>
 
     <button type="button" class="to-top" id="toTop" aria-label="Kembali ke atas">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -583,5 +554,7 @@
         setupBackToTop();
       })();
     </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.1.9/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js"></script>
   </body>
 </html>
