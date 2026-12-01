@@ -91,6 +91,7 @@ img { max-width: 100%; }
 
 .hero-tech {
     position: relative;
+    z-index: 1;
     background-color: var(--bg-dark);
     min-height: calc(100vh / var(--page-zoom, 1));
     min-height: calc(100svh / var(--page-zoom, 1));
@@ -99,47 +100,10 @@ img { max-width: 100%; }
     justify-content: center;
     overflow-x: clip;
     overflow-y: visible;
-    padding: 128px 0 96px;
+    padding: 128px 0 calc(96px + var(--slant));
     color: var(--text-on-dark);
     border-bottom: none;
-}
-
-.hero-tech::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 90px;
-    background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.35) 60%,
-        rgba(255, 255, 255, 0.6) 100%
-    );
-    z-index: 3;
-    pointer-events: none;
-}
-
-.hero-tech::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -80px;
-    height: 160px;
-    background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.55) 50%,
-        rgba(255, 255, 255, 0) 100%
-    );
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 50%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 50%, transparent 100%);
-    z-index: 3;
-    pointer-events: none;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%);
 }
 
 .hero-tech__container {
@@ -214,12 +178,14 @@ img { max-width: 100%; }
 }
 
 .alur-section {
+    position: relative;
+    z-index: 1;
     background: var(--bg-dark);
-    padding-top: calc(88px + 3vw);
-    padding-bottom: 88px;
+    padding-top: calc(88px + var(--slant));
+    padding-bottom: calc(88px + var(--slant));
     overflow: hidden;
-    clip-path: polygon(0 3vw, 100% 0, 100% 100%, 0 100%);
-    margin-top: -3vw;
+    clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+    margin-top: calc(var(--slant) * -1);
 }
 .alur-section .hs__title { color: var(--text-on-dark); }
 .alur-section .hs__sub { color: var(--text-on-dark-muted); }
@@ -475,11 +441,13 @@ img { max-width: 100%; }
 .kg-card__text { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin: 0; }
 
 .achieve-section {
+    position: relative;
+    z-index: 1;
     background: var(--bg-dark);
-    padding-top: calc(88px + 3vw);
-    padding-bottom: 88px;
-    clip-path: polygon(0 3vw, 100% 0, 100% 100%, 0 100%);
-    margin-top: -3vw;
+    padding-top: calc(88px + var(--slant));
+    padding-bottom: calc(88px + var(--slant));
+    clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+    margin-top: calc(var(--slant) * -1);
 }
 .achieve-inner {
     display: grid;
@@ -587,6 +555,12 @@ img { max-width: 100%; }
     gap: 16px;
 }
 
+/* Section setelah kotak hitam ditarik ke atas agar tidak ada celah di area miring */
+.hero-tech + .hs { margin-top: calc(var(--slant) * -1); padding-top: calc(80px + var(--slant)); }
+.alur-section + .proyek-section { margin-top: calc(var(--slant) * -1); padding-top: calc(80px + var(--slant)); border-top: none; }
+.achieve-section + .promo-strip { margin-top: calc(var(--slant) * -1); }
+.achieve-section + .promo-strip .promo-strip__content { padding-top: calc(56px + var(--slant)); }
+
 .pel-kg-split > *,
 .layanan-grid > *,
 .proyek-grid > *,
@@ -602,7 +576,7 @@ img { max-width: 100%; }
 .alur-card__title,
 .pel-row__judul { overflow-wrap: anywhere; }
 
-:root { --page-zoom: 1; }
+:root { --page-zoom: 1; --slant: 3vw; }
 html { zoom: var(--page-zoom); }
 body > nav,
 body > header,
@@ -646,11 +620,13 @@ footer {
     .promo-strip__content { padding: 40px 32px; }
     .hero-tech {
         min-height: calc(100svh / var(--page-zoom, 1));
-        padding: 96px 0 140px;
+        padding: 96px 0 calc(100px + var(--slant));
     }
     .alur-section,
-    .achieve-section { padding-top: calc(72px + 3vw); padding-bottom: 72px; }
+    .achieve-section { padding-top: calc(72px + var(--slant)); padding-bottom: calc(72px + var(--slant)); }
     .proyek-section { padding: 64px 0; }
+    .alur-section + .proyek-section { padding-top: calc(64px + var(--slant)); }
+    .achieve-section + .promo-strip .promo-strip__content { padding-top: calc(40px + var(--slant)); }
 }
 
 @media (max-width: 768px) {
@@ -669,16 +645,16 @@ footer {
     .pel-row__date { display: none; }
     .promo-strip__sub { max-width: 100%; }
     .alur-section,
-    .achieve-section { padding-top: calc(56px + 3vw); padding-bottom: 56px; }
+    .achieve-section { padding-top: calc(56px + var(--slant)); padding-bottom: calc(56px + var(--slant)); }
+    .hero-tech + .hs { padding-top: calc(56px + var(--slant)); }
     .proyek-section { padding: 52px 0; }
+    .alur-section + .proyek-section { padding-top: calc(52px + var(--slant)); }
     .alur-grid { margin-top: 36px; }
     .alur-card { padding: 22px 18px; }
     .hero-tech {
         min-height: calc(100svh / var(--page-zoom, 1));
-        padding: 64px 0 190px;
+        padding: 64px 0 calc(64px + var(--slant));
     }
-    .hero-tech::before { height: 70px; }
-    .hero-tech::after { height: 120px; bottom: -60px; }
     .hero-tech__title { font-size: clamp(30px, 5.2vw, 44px); }
     .hero-tech__desc { font-size: clamp(15px, 2.2vw, 17px); }
     .hero-tech__actions {
@@ -716,6 +692,7 @@ footer {
     .pel-row__right { align-self: center; gap: 10px; }
     .promo-strip__img { height: 200px; }
     .promo-strip__content { padding: 32px 20px; }
+    .achieve-section + .promo-strip .promo-strip__content { padding-top: calc(32px + var(--slant)); }
     .promo-strip__big { font-size: 30px; }
     .promo-strip__actions { flex-direction: column; align-items: stretch; }
     .promo-strip__actions a,
@@ -727,7 +704,7 @@ footer {
         padding-left: max(16px, env(safe-area-inset-left, 0px));
         padding-right: max(16px, env(safe-area-inset-right, 0px));
     }
-    .hero-tech { padding: 60px 0 170px; }
+    .hero-tech { padding: 60px 0 calc(60px + var(--slant)); }
     .hs__title { font-size: 23px; }
     .kg-card { padding: 20px 16px; }
     .achieve-stat__value { font-size: 30px; }
@@ -744,12 +721,10 @@ footer {
 @media (max-height: 560px) and (orientation: landscape) {
     .hero-tech {
         min-height: calc(100svh / var(--page-zoom, 1));
-        padding: 100px 0 120px;
+        padding: 100px 0 calc(100px + var(--slant));
     }
     .hero-tech__title { font-size: clamp(24px, 3.6vw, 34px); margin-bottom: 16px; }
     .hero-tech__desc { font-size: 14px; margin-bottom: 22px; }
-    .hero-tech::before { height: 60px; }
-    .hero-tech::after { height: 100px; bottom: -50px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
