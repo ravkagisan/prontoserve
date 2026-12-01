@@ -203,15 +203,22 @@
 
         var clean = imgPath.replace(/^\/+/, "");
         var base = getBaseUrl();
+        var pathname = (window.location.pathname || "").replace(/\\/g, "/");
         var candidates = [];
 
         if (base) {
             candidates.push(base + "/" + clean);
         }
 
+        if (/\/Pages\/[^/]+\//.test(pathname)) {
+            candidates.push("../../" + clean);
+        } else if (/\/Pages\//.test(pathname)) {
+            candidates.push("../" + clean);
+        }
+
+        candidates.push("../" + clean);
         candidates.push("../../" + clean);
         candidates.push("/" + clean);
-        candidates.push("../" + clean);
         candidates.push("./" + clean);
         candidates.push(clean);
 
@@ -246,6 +253,7 @@
             });
 
             img.addEventListener("load", function () {
+                img.style.display = "";
                 if (typeof onReady === "function") onReady();
             });
 
