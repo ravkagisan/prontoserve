@@ -14,7 +14,7 @@ $current_page = 'error';
 $errors = [
     400 => [
         'code'     => 400,
-        'badge'    => 'STATUS 400 • BAD REQUEST',
+        'badge'    => 'STATUS 400 | BAD REQUEST',
         'title'    => 'Permintaan Tidak Valid',
         'subtitle' => 'Server tidak dapat memproses permintaan yang dikirimkan.',
         'desc'     => 'Format data atau parameter yang dikirim oleh peramban Anda tidak sesuai atau mengalami kerusakan. Silakan periksa kembali tautan yang Anda tuju.',
@@ -22,7 +22,7 @@ $errors = [
     ],
     401 => [
         'code'     => 401,
-        'badge'    => 'STATUS 401 • UNAUTHORIZED',
+        'badge'    => 'STATUS 401 | UNAUTHORIZED',
         'title'    => 'Autentikasi Diperlukan',
         'subtitle' => 'Akses ke halaman ini membutuhkan verifikasi kredensial.',
         'desc'     => 'Anda belum melakukan otentikasi atau sesi Anda telah kedaluwarsa. Silakan masuk terlebih dahulu untuk melanjutkan akses ke layanan JTI NOVA.',
@@ -30,7 +30,7 @@ $errors = [
     ],
     403 => [
         'code'     => 403,
-        'badge'    => 'STATUS 403 • FORBIDDEN',
+        'badge'    => 'STATUS 403 | FORBIDDEN',
         'title'    => 'Akses Terbatas',
         'subtitle' => 'Anda tidak memiliki hak akses untuk membuka halaman ini.',
         'desc'     => 'Halaman atau direktori ini dibatasi khusus bagi pihak yang memiliki wewenang. Jika Anda memerlukan izin akses, silakan hubungi tim administrator JTI NOVA.',
@@ -38,7 +38,7 @@ $errors = [
     ],
     404 => [
         'code'     => 404,
-        'badge'    => 'STATUS 404 • NOT FOUND',
+        'badge'    => 'STATUS 404 | NOT FOUND',
         'title'    => 'Halaman Tidak Ditemukan',
         'subtitle' => 'Alamat yang Anda tuju tidak tersedia di server JTI NOVA.',
         'desc'     => 'Halaman mungkin telah dipindahkan, diganti tautannya, atau alamat URL yang Anda masukkan mengalami salah pengetikan. Silakan kembali ke beranda atau telusuri layanan kami.',
@@ -46,7 +46,7 @@ $errors = [
     ],
     500 => [
         'code'     => 500,
-        'badge'    => 'STATUS 500 • INTERNAL SERVER ERROR',
+        'badge'    => 'STATUS 500 | INTERNAL SERVER ERROR',
         'title'    => 'Kesalahan Server Internal',
         'subtitle' => 'Terjadi kendala teknis tak terduga pada sistem kami.',
         'desc'     => 'Sistem kami mengalami kesalahan internal saat memproses halaman ini. Tim teknis JTI NOVA segera menangani kendala ini agar layanan kembali normal.',
@@ -54,7 +54,7 @@ $errors = [
     ],
     503 => [
         'code'     => 503,
-        'badge'    => 'STATUS 503 • SERVICE UNAVAILABLE',
+        'badge'    => 'STATUS 503 | SERVICE UNAVAILABLE',
         'title'    => 'Layanan Sedang Dipelihara',
         'subtitle' => 'Server sedang dalam proses peningkatan sistem.',
         'desc'     => 'Kami sedang melakukan pemeliharaan berkala untuk meningkatkan keandalan dan keamanan sistem JTI NOVA. Mohon tunggu beberapa saat dan muat ulang halaman.',
@@ -149,7 +149,7 @@ $error_data = $errors[$code];
 .error-badge svg {
     width: 15px;
     height: 15px;
-    stroke: var(--brand-teal);
+    stroke: var(--brand-primary);
     stroke-width: 2.2;
     fill: none;
     stroke-linecap: round;
@@ -165,16 +165,13 @@ $error_data = $errors[$code];
     margin: 10px 0 20px;
     position: relative;
     display: inline-block;
-    background: linear-gradient(135deg, var(--brand-primary) 0%, #162c48 50%, var(--brand-teal) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 4px 16px rgba(30, 58, 95, 0.15));
+    font-variant-numeric: tabular-nums;
 }
 
 .error-title {
     font-size: clamp(24px, 3.2vw, 34px);
     font-weight: 700;
-    color: var(--brand-primary);
+    color: var(--text-primary);
     line-height: 1.25;
     margin: 0 0 12px;
 }
@@ -182,7 +179,7 @@ $error_data = $errors[$code];
 .error-subtitle {
     font-size: clamp(15.5px, 1.8vw, 17px);
     font-weight: 600;
-    color: var(--brand-slate);
+    color: var(--text-secondary);
     line-height: 1.5;
     margin: 0 0 16px;
 }

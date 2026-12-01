@@ -167,7 +167,7 @@
         background: linear-gradient(
           90deg,
           var(--brand-primary) 0%,
-          var(--brand-teal) 100%
+          var(--brand-primary) 100%
         );
       }
 
@@ -359,7 +359,7 @@
       .cycle-wheel-area.is-hovering .cycle-arc.is-active {
         opacity: 1;
         stroke-width: 4.5;
-        stroke: var(--brand-teal);
+        stroke: var(--brand-primary);
       }
 
       .cycle-arc-flow {
@@ -492,9 +492,9 @@
       }
 
       .cycle-node.is-next {
-        border-color: var(--brand-teal);
+        border-color: var(--brand-primary);
         box-shadow: 0 14px 30px rgba(13, 39, 74, 0.12),
-          0 0 0 2px color-mix(in srgb, var(--brand-teal) 28%, transparent);
+          0 0 0 2px color-mix(in srgb, var(--brand-primary) 28%, transparent);
       }
 
       .cycle-node__badge {
@@ -519,7 +519,7 @@
       }
 
       .cycle-node.is-next .cycle-node__badge {
-        background: var(--brand-teal);
+        background: var(--brand-primary);
         color: var(--brand-primary);
       }
 
@@ -998,7 +998,7 @@
   <body>
     <div id="navbar-container"></div>
 
-    <div id="carousel-container" data-reveal="zoom"></div>
+    <div id="carousel-container"></div>
 
     <section class="pl-section" id="layanan">
       <div class="container">
@@ -1061,9 +1061,9 @@
       </div>
     </section>
 
-    <div id="cta-container" data-reveal="up"></div>
+    <div id="cta-container"></div>
 
-    <div id="footer-container" data-reveal="up"></div>
+    <div id="footer-container"></div>
 
     <script>
       window.current_page = "pelayanan";
@@ -1161,7 +1161,7 @@
 
         var kontak = [
           {
-            ikon: "\uD83D\uDCAC",
+            ikon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
             judul: "WhatsApp Admin",
             nilai: kontakLayanan,
             deskripsi:
@@ -1177,7 +1177,7 @@
             external: true,
           },
           {
-            ikon: "\u2709\uFE0F",
+            ikon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
             judul: "Email Resmi",
             nilai: "jtinova@polije.ac.id",
             deskripsi:
@@ -1191,9 +1191,9 @@
             external: false,
           },
           {
-            ikon: "\u23F0",
+            ikon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
             judul: "Jam Layanan",
-            nilai: "Senin\u2013Jumat, 08.00\u201316.00 WIB",
+            nilai: "Senin-Jumat, 08.00-16.00 WIB",
             deskripsi:
               "Gedung Teaching Factory JTI, Politeknik Negeri Jember.",
             badge: "Cek Status",
@@ -1351,7 +1351,7 @@
               "Setiap tahapan dirancang sistematis dan didampingi langsung oleh tim dosen mentor serta talenta digital JTI NOVA untuk memastikan kualitas hasil.",
             icon: bannerHighlights,
             gradient:
-              "linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-teal) 100%)",
+              "linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary) 100%)",
             class: "alur-info-card",
             attributes: 'data-reveal="left"',
             button_config: {
@@ -1700,7 +1700,8 @@
             var icon = document.createElement("span");
             icon.className = "contact-hub-card__icon";
             icon.setAttribute("aria-hidden", "true");
-            icon.textContent = info.ikon;
+            icon.style.color = "var(--brand-primary)";
+            icon.innerHTML = info.ikon;
 
             var status = document.createElement("span");
             status.className = "contact-hub-card__status";
@@ -1749,7 +1750,7 @@
             var primaryLink = document.createElement("a");
             primaryLink.className = "contact-action-btn";
             primaryLink.href = info.actionHref;
-            primaryLink.textContent = info.actionText + " \u2197";
+            primaryLink.textContent = info.actionText;
             if (info.external) {
               primaryLink.target = "_blank";
               primaryLink.rel = "noopener noreferrer";

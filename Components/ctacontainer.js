@@ -112,18 +112,18 @@
 }
 
 .cta-variant-dark {
-    background-color: var(--brand-primary);
-    color: var(--bg-white);
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
 }
 
 .cta-variant-light {
-    background-color: var(--bg-soft);
-    color: var(--brand-primary);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
 }
 
 .cta-variant-teal {
-    background-color: var(--brand-teal);
-    color: var(--brand-primary);
+    background-color: var(--bg-dark-alt);
+    color: var(--text-on-dark);
 }
 
 .cta-container {
@@ -147,24 +147,24 @@
 }
 
 .cta-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 26px;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.25;
     margin: 0 0 var(--space-8);
-    letter-spacing: -0.3px;
+    letter-spacing: -0.02em;
     color: inherit;
 }
 
 .cta-subtitle {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-size: 15px;
     font-weight: 400;
-    line-height: 1.6;
+    line-height: 1.65;
     margin: 0;
     opacity: 0.88;
     color: inherit;
-    max-width: 700px;
+    max-width: 65ch;
 }
 
 .cta-action {

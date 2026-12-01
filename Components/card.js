@@ -216,8 +216,9 @@
                 size: 'sm'
             });
 
+            var calendarIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
             var trainingExtra = truthy(extraInfo)
-                ? '<div class="card-extra-info"><span class="card-extra-icon">📅</span><span>' + escapeHtml(joinInfo(extraInfo)) + '</span></div>'
+                ? '<div class="card-extra-info"><span class="card-extra-icon">' + calendarIcon + '</span><span>' + escapeHtml(joinInfo(extraInfo)) + '</span></div>'
                 : '';
 
             inner = '' +
@@ -336,7 +337,7 @@
 }
 
 .card-img-training {
-    background-color: var(--brand-slate);
+    background-color: var(--bg-dark);
 }
 
 .card-img-service {
@@ -359,7 +360,7 @@
     width: 100%;
     height: 185px;
     overflow: hidden;
-    background-color: var(--brand-teal);
+    background-color: var(--bg-soft);
     position: relative;
     flex-shrink: 0;
     display: flex;
@@ -416,12 +417,13 @@
 }
 
 .card-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 18px;
-    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+    font-weight: 600;
     color: var(--text-primary);
     margin: 0 0 var(--space-8) 0;
     line-height: 1.35;
+    letter-spacing: -0.01em;
     transition: color 0.2s ease;
 }
 
@@ -436,7 +438,7 @@
 }
 
 .card-subtitle {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-size: 13px;
     color: var(--text-secondary);
     margin: 0 0 var(--space-16) 0;
@@ -444,16 +446,17 @@
 }
 
 .card-desc {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-size: 13.5px;
     color: var(--text-secondary);
     margin: 0 0 var(--space-16) 0;
-    line-height: 1.55;
+    line-height: 1.6;
     flex-grow: 1;
 }
 
 .card-extra-info {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
+    font-variant-numeric: tabular-nums;
     font-size: 12.5px;
     color: var(--text-secondary);
     margin: 0 0 var(--space-16) 0;
@@ -464,9 +467,10 @@
 }
 
 .card-extra-icon {
-    font-size: 13px;
+    color: var(--brand-primary);
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .card-contact-info {
@@ -492,7 +496,7 @@
     aspect-ratio: 1 / 1.12;
     border-radius: var(--radius-input);
     overflow: hidden;
-    background-color: var(--brand-teal);
+    background-color: var(--bg-soft);
     margin-bottom: var(--space-16);
     flex-shrink: 0;
 }
@@ -524,7 +528,7 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background-color: var(--brand-slate);
+    background-color: var(--bg-dark);
     display: inline-flex;
     align-items: center;
     justify-content: center;
