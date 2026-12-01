@@ -101,7 +101,7 @@
             '<div class="footer-container">' +
             '<div class="site-footer__grid">' +
             '<div class="footer-col-brand">' +
-            '<img src="' + escapeHtml(base) + '/Assets/images/logo1.png" alt="JTI NOVA" class="footer-logo-img">' +
+            '<img src="' + escapeHtml(base) + '/Assets/images/logo1.webp" alt="JTI NOVA" class="footer-logo-img">' +
             '<p class="footer-address">' + escapeHtml(tentang) + '</p>' +
             '<div class="footer-socials">' + socialsHtml + '</div>' +
             '</div>' +
@@ -322,8 +322,8 @@ a.footer-contact-text:hover {
 
 @media (max-width: 1024px) {
     .site-footer .footer-container {
-        padding-left: var(--space-24);
-        padding-right: var(--space-24);
+        padding-left: var(--container-padding-x);
+        padding-right: var(--container-padding-x);
     }
 }
 

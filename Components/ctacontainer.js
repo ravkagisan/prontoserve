@@ -180,8 +180,8 @@
 
 @media (max-width: 1024px) {
     .cta-container {
-        padding-left: var(--space-24);
-        padding-right: var(--space-24);
+        padding-left: var(--container-padding-x);
+        padding-right: var(--container-padding-x);
     }
 
     .cta-title {

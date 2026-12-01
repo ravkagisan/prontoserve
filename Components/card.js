@@ -64,7 +64,7 @@
     }
 
     var assetBase = detectAssetBase();
-    var defaultPlaceholderImage = assetBase + 'dummy.jpg';
+    var defaultPlaceholderImage = assetBase + 'dummy.webp';
 
     function isUrl(value) {
         return /^[a-z][a-z0-9+.\-]*:\/\//i.test(value);

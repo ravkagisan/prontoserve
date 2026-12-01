@@ -35,8 +35,8 @@
   --space-48: 48px;
   --space-80: 80px;
 
-  --container-max-width: 1440px;
-  --container-padding-x: clamp(24px, 4vw, 64px);
+  --container-max-width: 1280px;
+  --container-padding-x: clamp(1.25rem, 4vw, 3rem);
 
   --radius-card: 16px;
   --radius-pill: 999px;
@@ -136,12 +136,15 @@ p, .body-text {
   line-height: 1.4;
 }
 
+.site-container,
 .container {
+  width: 100%;
   max-width: var(--container-max-width);
   margin-left: auto;
   margin-right: auto;
   padding-left: var(--container-padding-x);
   padding-right: var(--container-padding-x);
+  box-sizing: border-box;
 }
 
 .card {
