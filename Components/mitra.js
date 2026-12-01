@@ -192,24 +192,31 @@
         if (typeof window.base_url === "string" && window.base_url.trim() !== "") {
             return window.base_url.trim().replace(/\/+$/, "");
         }
-        return "..";
+        return "";
     }
 
     function buildImgCandidates(imgPath) {
         if (!imgPath) return [];
-        if (/^(https?:\/\/|\/|\.\.\/)/.test(imgPath)) {
+        if (/^(https?:\/\/|data:|blob:)/.test(imgPath)) {
             return [imgPath];
         }
+
         var clean = imgPath.replace(/^\/+/, "");
         var base = getBaseUrl();
-        var candidates = [
-            base + "/" + clean,
-            clean,
-            "./" + clean,
-            "../" + clean
-        ];
+        var candidates = [];
+
+        if (base) {
+            candidates.push(base + "/" + clean);
+        }
+
+        candidates.push("../../" + clean);
+        candidates.push("/" + clean);
+        candidates.push("../" + clean);
+        candidates.push("./" + clean);
+        candidates.push(clean);
+
         return candidates.filter(function (item, idx, arr) {
-            return arr.indexOf(item) === idx;
+            return item && arr.indexOf(item) === idx;
         });
     }
 
@@ -223,23 +230,26 @@
                 list = [];
             }
             var index = 0;
-            if (list.length > 0) {
-                img.src = list[0];
-            }
 
-            img.addEventListener("error", function () {
-                index += 1;
+            function tryNext() {
                 if (index < list.length) {
                     img.src = list[index];
+                    index += 1;
                 } else {
                     img.style.display = "none";
                     if (typeof onReady === "function") onReady();
                 }
+            }
+
+            img.addEventListener("error", function () {
+                tryNext();
             });
 
             img.addEventListener("load", function () {
                 if (typeof onReady === "function") onReady();
             });
+
+            tryNext();
         });
     }
 
