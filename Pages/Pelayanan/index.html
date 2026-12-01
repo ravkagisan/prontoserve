@@ -173,9 +173,10 @@
 
       .alur-split-layout {
         display: grid;
-        grid-template-columns: minmax(280px, 340px) 1fr;
+        grid-template-columns: minmax(300px, 360px) minmax(440px, 580px);
+        justify-content: center;
         align-items: center;
-        gap: 28px;
+        gap: clamp(28px, 4vw, 56px);
         width: 100%;
         box-sizing: border-box;
       }
@@ -278,9 +279,9 @@
       .cycle-wheel-area {
         position: relative;
         width: 100%;
-        max-width: 630px;
+        max-width: 580px;
         aspect-ratio: 1 / 1;
-        margin: 12px auto;
+        margin: 0 auto;
         display: flex;
         align-items: center;
         justify-content: center;
