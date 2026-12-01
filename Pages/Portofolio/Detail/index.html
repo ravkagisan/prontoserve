@@ -321,7 +321,7 @@
                     client: "DWP Polije",
                     start: "12 December 2023",
                     end: "23 June 2024",
-                    image: "dikantin.png",
+                    image: "dikantin.webp",
                     overview: "Welcome to DIKANTIN POLIJE the JTINOVA affiliated application designed to assist you in streamlining report management, sales recapitulation, and simplifying the sales process."
                 },
                 2: {
@@ -331,7 +331,7 @@
                     client: "Tefa Backery Polije",
                     start: "22 June 2024",
                     end: "23 June 2024",
-                    image: "layanan-desa.png",
+                    image: "layanan-desa.webp",
                     overview: "Aplikasi Kasir Tefa Backery Polije untuk mempermudah proses transaksi dan pengelolaan penjualan."
                 },
                 3: {
@@ -341,7 +341,7 @@
                     client: "Yayasan Nurul Chotib Al Qodiri",
                     start: "01 July 2025",
                     end: "01 July 2026",
-                    image: "my-nch.png",
+                    image: "my-nch.webp",
                     overview: "NCH Mobile adalah aplikasi resmi Yayasan Nurul Chotib Al Qodiri, yang dirancang untuk menjembatani komunikasi antara guru, siswa, dan orang tua."
                 },
                 4: {
@@ -351,7 +351,7 @@
                     client: "Polije",
                     start: "01 February 2023",
                     end: "05 May 2023",
-                    image: "aplikasi.png",
+                    image: "aplikasi.webp",
                     overview: "E Presensi polije adalah aplikasi absensi berbasis digital yang dirancang untuk mempermudah proses presensi mahasiswa di Politeknik Negeri Jember."
                 },
                 5: {
@@ -361,7 +361,7 @@
                     client: "Teras JTI",
                     start: "01 February 2025",
                     end: "01 May 2025",
-                    image: "teras-jti.png",
+                    image: "teras-jti.webp",
                     overview: "Aplikasi Kasir Teras JTI Polije untuk mempermudah proses transaksi dan pengelolaan penjualan."
                 },
                 6: {
@@ -371,7 +371,7 @@
                     client: "Polije",
                     start: "01 March 2025",
                     end: "01 July 2025",
-                    image: "webinar.jpg",
+                    image: "webinar.webp",
                     overview: "Aplikasi untuk daftar ulnag mahasiswa baru Politeknik Negeri Jember, mempermudah proses administrasi pendaftaran."
                 },
                 7: {
@@ -381,7 +381,7 @@
                     client: "Polije",
                     start: "01 January 2024",
                     end: "01 July 2024",
-                    image: "kerjasama-polije.png",
+                    image: "kerjasama-polije.webp",
                     overview: "Aplikasi web untuk mengelola kerjasama dengan pihak luar, mempermudah proses administrasi dan pelaporan."
                 },
                 8: {
@@ -391,7 +391,7 @@
                     client: "Koperasi Polije",
                     start: "01 January 2024",
                     end: "01 July 2024",
-                    image: "belankon.jpg",
+                    image: "belankon.webp",
                     overview: "Platform belanja online untuk koperasi, memudahkan anggota dalam bertransaksi."
                 },
                 9: {
@@ -401,7 +401,7 @@
                     client: "Polije",
                     start: "01 July 2024",
                     end: "01 December 2024",
-                    image: "kenaikan-pangkat.png",
+                    image: "kenaikan-pangkat.webp",
                     overview: "Aplikasi kenaikan pangkat pegawai berbasis web, mempermudah proses administrasi dan pengajuan kenaikan pangkat."
                 },
                 10: {
@@ -411,7 +411,7 @@
                     client: "Jurusan Bisnis Polije",
                     start: "22 June 2024",
                     end: "23 June 2024",
-                    image: "cerdas-cermat.png",
+                    image: "cerdas-cermat.webp",
                     overview: "Aplikasi Lomba Cerdas Cermat Olimpiade Akuntansi Vokasi (OAV) 2024"
                 },
                 11: {
@@ -421,7 +421,7 @@
                     client: "SMA Negeri 1 Bondowoso",
                     start: "22 June 2024",
                     end: "23 June 2024",
-                    image: "ssc-smasaweb.png",
+                    image: "ssc-smasaweb.webp",
                     overview: "Aplikasi web untuk SSC SMASA, memfasilitasi proses seleksi dan administrasi sekolah."
                 },
                 12: {
@@ -431,7 +431,7 @@
                     client: "Jurusan Teknologi Informasi Polije",
                     start: "01 April 2025",
                     end: "01 July 2025",
-                    image: "jti-merchandise.png",
+                    image: "jti-merchandise.webp",
                     overview: "Aplikasi web untuk penjualan merchandise resmi Jurusan Teknologi Informasi Polije."
                 },
                 13: {
@@ -441,7 +441,7 @@
                     client: "Mahasiswa Polije",
                     start: "22 June 2024",
                     end: "23 June 2024",
-                    image: "sia.jpg",
+                    image: "sia.webp",
                     overview: "Aplikasi web untuk mengelola dan memfasilitasi Olimpiade Akuntansi bagi mahasiswa vokasi."
                 },
                 14: {
@@ -451,7 +451,7 @@
                     client: "Koperasi Polije",
                     start: "01 February 2023",
                     end: "01 May 2023",
-                    image: "belankon.jpg",
+                    image: "belankon.webp",
                     overview: "Platform belanja online untuk koperasi, memudahkan anggota dalam bertransaksi."
                 }
             };
@@ -461,7 +461,7 @@
             var rawId = params.get("id");
             var parsedId = rawId !== null ? parseInt(rawId, 10) : 1;
             var proyek = proyekKatalog[parsedId] || proyekKatalog[1];
-            var proyekImageUrl = imagesUrl + (proyek.image || "dummy.jpg");
+            var proyekImageUrl = imagesUrl + (proyek.image || "dummy.webp");
 
             // Menampilkan Informasi Project ke DOM
             document.title = proyek.title + " - Detail Portofolio JTI NOVA";
@@ -483,8 +483,8 @@
                 bannerImg.src = proyekImageUrl;
                 bannerImg.alt = proyek.title;
                 bannerImg.addEventListener("error", function () {
-                    if (bannerImg.src.indexOf("dummy.jpg") === -1) {
-                        bannerImg.src = imagesUrl + "dummy.jpg";
+                    if (bannerImg.src.indexOf("dummy.webp") === -1) {
+                        bannerImg.src = imagesUrl + "dummy.webp";
                     }
                 });
             }
@@ -509,7 +509,7 @@
                 },
                 {
                     id: "overview",
-                    image: imagesUrl + "ajasendiri.jpg",
+                    image: imagesUrl + "ajasendiri.webp",
                     title: "Portofolio Proyek Unggulan\nSolusi Digital JTI NOVA",
                     description: "Eksplorasi karya inovatif aplikasi web, mobile, IoT, dan multimedia yang dikembangkan oleh mahasiswa dan talenta profesional TEFA JTI Polije.",
                     buttons: [

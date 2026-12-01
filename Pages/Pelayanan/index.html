@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <title>jtinova - Pelayanan</title>
 
     <link rel="stylesheet" href="../../Style/style.css" />
@@ -760,11 +762,6 @@
       }
 
       @media (max-width: 1024px) {
-        .container {
-          padding-left: 40px;
-          padding-right: 40px;
-        }
-
         .service-grid,
         .info-grid {
           grid-template-columns: repeat(2, 1fr);
@@ -796,11 +793,6 @@
       }
 
       @media (max-width: 768px) {
-        .container {
-          padding-left: 24px;
-          padding-right: 24px;
-        }
-
         .pl-section {
           padding-top: 52px;
           padding-bottom: 52px;
@@ -862,11 +854,6 @@
       }
 
       @media (max-width: 640px) {
-        .container {
-          padding-left: 16px;
-          padding-right: 16px;
-        }
-
         .service-grid,
         .info-grid {
           grid-template-columns: 1fr;
@@ -1100,41 +1087,41 @@
             judul: "IT Consultant",
             deskripsi:
               "Konsultasi kebutuhan, perancangan, dan strategi transformasi digital.",
-            gambar: "Foto-Pelayanan/foto1.png",
+            gambar: "Foto-Pelayanan/foto1.webp",
             href: baseUrl + "/Pages/Pelayanan/Detail/index.html?id=1",
           },
           {
             judul: "IT Solution",
             deskripsi:
               "Pengembangan website, aplikasi mobile, dan sistem informasi.",
-            gambar: "Foto-Pelayanan/foto2.png",
+            gambar: "Foto-Pelayanan/foto2.webp",
             href: baseUrl + "/Pages/Pelayanan/Detail/index.html?id=2",
           },
           {
             judul: "Pelatihan",
             deskripsi:
               "Pelatihan teknologi informasi dengan kurikulum berbasis industri.",
-            gambar: "Foto-Pelayanan/foto3.png",
+            gambar: "Foto-Pelayanan/foto3.webp",
             href: baseUrl + "/Pages/Pelayanan/Detail/index.html?id=3",
           },
           {
             judul: "Pendampingan",
             deskripsi: "Pendampingan pengembangan produk digital dan UMKM.",
-            gambar: "Foto-Pelayanan/foto4.png",
+            gambar: "Foto-Pelayanan/foto4.webp",
             href: baseUrl + "/Pages/Pelayanan/Detail/index.html?id=4",
           },
           {
             judul: "Instruktur",
             deskripsi:
               "Penyediaan instruktur profesional untuk program pelatihan.",
-            gambar: "Foto-Pelayanan/foto5.png",
+            gambar: "Foto-Pelayanan/foto5.webp",
             href: baseUrl + "/Pages/Pelayanan/Detail/index.html?id=5",
           },
           {
             judul: "Magang Mahasiswa MBKM",
             deskripsi:
               "Program magang MBKM pada proyek nyata teaching factory.",
-            gambar: "Foto-Pelayanan/foto6.png",
+            gambar: "Foto-Pelayanan/foto6.webp",
             href: baseUrl + "/Pages/Pelayanan/Detail/index.html?id=6",
           },
         ];
@@ -1222,56 +1209,11 @@
 
         var carouselSlides = [
           {
-            id: 2,
-            image: imagesUrl + "Foto-Carousel/foto2.png",
-            title: "Simulasi\nS-LEARN",
-            description: "Pengujian Website S-LEARN.",
-            buttons: heroButtons,
-          },
-          {
             id: 1,
-            image: imagesUrl + "Foto-Carousel/foto1.png",
-            title: "Podcast\nJTI NOVA",
-            description: "Behind The Scene Podcast JTI NOVA",
-            buttons: heroButtons,
-          },
-          {
-            id: 3,
-            image: imagesUrl + "Foto-Carousel/foto3.png",
-            title: "Closing MBKM\nBatch 3",
+            kicker: "LAYANAN PENGEMBANGAN SISTEM & SOLUSI DIGITAL",
+            title: "Layanan Solusi Digital\nBerstandar Industri",
             description:
-              "Kegiatan MBKM Batch 3 Ditutup dengan Liburan Ke Banyuwangi",
-            buttons: heroButtons,
-          },
-          {
-            id: 4,
-            image: imagesUrl + "Foto-Carousel/foto4.png",
-            title: "Free\nTime",
-            description: "Kegiatan Setelah Evaluasi Pertama.",
-            buttons: heroButtons,
-          },
-          {
-            id: 5,
-            image: imagesUrl + "Foto-Carousel/foto5.png",
-            title: "Weekly\nMeet",
-            description:
-              "Rapat Mingguan yang Dilaksanakan untuk Membahas Progres.",
-            buttons: heroButtons,
-          },
-          {
-            id: 6,
-            image: imagesUrl + "Foto-Carousel/foto6.png",
-            title: "Nurul Chotib\nMoU",
-            description:
-              "Penandatanganan nota kesepahaman dan perjanjian kerja sama antara Politeknik Negeri Jember dengan Yayasan Nurul Chotib Al Qodiri Jember.",
-            buttons: heroButtons,
-          },
-          {
-            id: 7,
-            image: imagesUrl + "Foto-Carousel/foto7.png",
-            title: "Pelatihan\nGame Developer",
-            description:
-              "Pelatihan Offline yang disediakan TEFA untuk usia dini.",
+              "Pengembangan aplikasi web, mobile, sistem IoT, dan desain multimedia yang dirancang khusus untuk menjawab tantangan transformasi digital mitra.",
             buttons: heroButtons,
           },
         ];
@@ -1834,5 +1776,7 @@
         initScrollReveal();
       })();
     </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.1.9/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js"></script>
   </body>
 </html>

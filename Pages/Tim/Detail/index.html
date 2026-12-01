@@ -138,23 +138,6 @@
     .at-profile__list li { overflow-wrap: break-word; }
     .at-hero__title { overflow-wrap: anywhere; }
 
-    @media (max-width: 1280px) {
-        .container {
-            padding-left: 64px;
-            padding-right: 64px;
-        }
-
-        .navbar .navbar-container {
-            padding-left: 64px;
-            padding-right: 64px;
-        }
-
-        body .carousel-wrapper .carousel-content-wrap {
-            padding-left: 64px;
-            padding-right: 64px;
-        }
-    }
-
     @media (min-width: 901px) and (max-width: 1100px) {
         .navbar .navbar-menu-wrapper {
             gap: 16px;
@@ -170,23 +153,6 @@
     }
 
     @media (max-width: 1024px) {
-        .container,
-        .at-hero .container,
-        .at-profile .container {
-            padding-left: 40px;
-            padding-right: 40px;
-        }
-
-        .navbar .navbar-container {
-            padding-left: 40px;
-            padding-right: 40px;
-        }
-
-        body .carousel-wrapper .carousel-content-wrap {
-            padding-left: 40px;
-            padding-right: 40px;
-        }
-
         .at-hero {
             padding-top: 48px;
             padding-bottom: 48px;
@@ -214,25 +180,7 @@
         }
     }
 
-    @media (max-width: 900px) {
-        .navbar .navbar-container {
-            padding-left: 24px;
-            padding-right: 24px;
-        }
-    }
-
     @media (max-width: 768px) {
-        .container,
-        .at-hero .container,
-        .at-profile .container {
-            padding-left: 24px;
-            padding-right: 24px;
-        }
-
-        body .carousel-wrapper .carousel-content-wrap {
-            padding: 72px 24px 48px;
-        }
-
         .at-hero {
             padding-top: 40px;
             padding-bottom: 40px;
@@ -284,22 +232,6 @@
     }
 
     @media (max-width: 480px) {
-        .container,
-        .at-hero .container,
-        .at-profile .container {
-            padding-left: 16px;
-            padding-right: 16px;
-        }
-
-        .navbar .navbar-container {
-            padding-left: 16px;
-            padding-right: 16px;
-        }
-
-        body .carousel-wrapper .carousel-content-wrap {
-            padding: 72px 16px 48px;
-        }
-
         body .mobile-overlay {
             padding: 84px 24px 32px;
         }
@@ -355,7 +287,7 @@
         <div class="container at-profile__grid">
             <img class="at-profile__photo"
                  id="profile-photo"
-                 src="../../../Assets/images/dummy.jpg"
+                 src="../../../Assets/images/dummy.webp"
                  alt="">
             <ul class="at-profile__list" id="profile-list"></ul>
         </div>
@@ -382,20 +314,20 @@
 
             var baseUrl = (typeof window.baseUrl === "string" && window.baseUrl !== "") ? window.baseUrl : "../../..";
             var imagesUrl = baseUrl + "/Assets/images/Foto-Tim/";
-            var fallbackImg = imagesUrl + "dummy.jpg";
+            var fallbackImg = imagesUrl + "dummy.webp";
 
             var timUrl = baseUrl + "/Pages/Tim/index.html";
             var hubungiUrl = baseUrl + "/Pages/HubungiKami/index.html";
 
             var fotoAnggota = {
-                1: "tim-4.jpg",
-                2: "tim-7.jpg",
-                3: "tim-6.jpg",
-                4: "tim-8.jpg",
-                5: "tim-5.jpg",
-                6: "tim-3.jpg",
-                7: "tim-2.jpg",
-                8: "tim-1.jpg"
+                1: "tim-4.webp",
+                2: "tim-7.webp",
+                3: "tim-6.webp",
+                4: "tim-8.webp",
+                5: "tim-5.webp",
+                6: "tim-3.webp",
+                7: "tim-2.webp",
+                8: "tim-1.webp"
             };
 
             var anggotaKatalog = {
@@ -450,8 +382,8 @@
         ];
 
             var carouselGambar = [
-                imagesUrl + "dummy.jpg",
-                imagesUrl + "ajasendiri.jpg"
+                imagesUrl + "dummy.webp",
+                imagesUrl + "ajasendiri.webp"
             ];
 
             var carouselSlides = carouselGambar.map(function (gambar, no) {

@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <title>Hubungi Kami - JTI NOVA</title>
     <script>
         (function () {
@@ -526,11 +528,6 @@
         }
 
         @media (max-width: 1024px) {
-            .container {
-                padding-left: 40px;
-                padding-right: 40px;
-            }
-
             .contact-layout-grid {
                 grid-template-columns: 1fr;
                 gap: var(--space-32);
@@ -542,11 +539,6 @@
         }
 
         @media (max-width: 768px) {
-            .container {
-                padding-left: 24px;
-                padding-right: 24px;
-            }
-
             .contact-card {
                 padding: 28px 20px;
             }
@@ -558,11 +550,6 @@
         }
 
         @media (max-width: 640px) {
-            .container {
-                padding-left: 16px;
-                padding-right: 16px;
-            }
-
             .form-row-2col {
                 grid-template-columns: 1fr;
                 gap: 12px;
@@ -604,7 +591,7 @@
         window.carousel_slides = [
             {
                 id: 1,
-                image: window.base_url + '/Assets/images/foto-hubungikami.png',
+                kicker: 'HUBUNGI TIM & LOKASI TEFA JTI',
                 title: 'Hubungi JTI NOVA\nSolusi Digital & Kemitraan',
                 description: 'Kami siap membantu mewujudkan transformasi digital, kolaborasi proyek nyata, serta pelatihan teknologi informasi berstandar industri.',
                 buttons: [
@@ -913,5 +900,7 @@
         })();
     </script>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.1.9/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js"></script>
 </body>
 </html>
