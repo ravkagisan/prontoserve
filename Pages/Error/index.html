@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Halaman Tidak Ditemukan - JTI NOVA</title>
+  <script>
+    (function () {
+      var path = (window.location.pathname || '').replace(/\\/g, '/');
+      var matches = path.match(/^(.*?)\/(Pages|api|Components|error)/);
+      var base = matches ? matches[1] : '../..';
+      window.base_url = base;
+      window.current_page = 'error';
+      document.write('<link rel="stylesheet" href="' + base + '/Style/style.css">');
+    })();
+  </script>
+  <script src="../../Components/button.js"></script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-white);
+      color: var(--text-primary);
+    }
+
+    .error-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px var(--container-padding-x) 80px;
+    }
+
+    .error-card {
+      max-width: 640px;
+      width: 100%;
+      text-align: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-top: 3px solid var(--brand-primary);
+      border-radius: var(--radius-card);
+      padding: 48px 36px;
+    }
+
+    .error-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-primary);
+      margin-bottom: 16px;
+    }
+
+    .error-badge svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--brand-primary);
+      stroke-width: 1.75;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .error-digits {
+      font-size: clamp(4.5rem, 12vw, 7.5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin: 0 0 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .error-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+
+    .error-desc {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 52ch;
+      margin: 0 auto 32px;
+    }
+
+    .error-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .error-card {
+        padding: 36px 20px;
+      }
+      .error-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script src="../../Components/navbar.js"></script>
+
+  <main class="error-main">
+    <section class="error-card" aria-labelledby="error-title">
+      <div class="error-badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <span>Status 404 | Not Found</span>
+      </div>
+      <p class="error-digits" id="error-code">404</p>
+      <h1 class="error-title" id="error-title">Halaman Tidak Ditemukan</h1>
+      <p class="error-desc" id="error-desc">
+        Alamat yang Anda tuju tidak tersedia atau telah dipindahkan. Silakan kembali ke beranda atau hubungi tim JTI NOVA untuk bantuan lebih lanjut.
+      </p>
+      <div class="error-actions">
+        <script>
+          document.currentScript.insertAdjacentHTML('beforebegin', renderButton({
+            text: 'Kembali ke Beranda',
+            href: '/Pages/index.html',
+            variant: 'primary-solid',
+            size: 'md'
+          }));
+          document.currentScript.insertAdjacentHTML('beforebegin', renderButton({
+            text: 'Hubungi Kami',
+            href: '/Pages/HubungiKami/index.html',
+            variant: 'outline',
+            size: 'md'
+          }));
+        </script>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../Components/footer.js"></script>
+</body>
+</html>
