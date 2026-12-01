@@ -9,461 +9,294 @@
     <link rel="stylesheet" href="../../../Style/style.css">
 
     <style>
-        .detail-page-section {
-            padding: var(--space-48) 0 var(--space-80);
-            background-color: var(--bg-white);
-        }
-
-        .dt-hero__back {
-            display: inline-flex;
-            color: var(--text-primary);
-            border-radius: 50%;
-            margin-bottom: var(--space-24);
-        }
-
-        .dt-hero__back svg {
-            width: 44px;
-            height: 44px;
-            fill: none;
-            stroke: currentColor;
-        }
-
-        .dt-hero__back:focus-visible {
-            outline: 2px solid var(--brand-teal);
-            outline-offset: 3px;
-        }
-
-        .detail-hero-banner {
-            width: 100%;
-            height: 380px;
-            border-radius: var(--radius-card);
-            overflow: hidden;
-            background-color: var(--brand-primary);
-            margin-bottom: var(--space-48);
-            position: relative;
-            box-shadow: var(--shadow-card);
-        }
-
-        .detail-hero-banner img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .detail-layout-grid {
-            display: grid;
-            grid-template-columns: 1.6fr 1fr;
-            gap: 48px;
-            align-items: start;
-        }
-
-        .detail-main-content {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .detail-main-title {
-            font-size: 36px;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin: 0 0 var(--space-24);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.25;
-        }
-
-        .detail-paragraph {
-            font-size: 14.5px;
-            line-height: 1.75;
-            color: var(--text-secondary);
-            margin: 0 0 var(--space-24);
-            font-family: 'Inter', sans-serif;
-            text-align: justify;
-        }
-
-        .detail-sidebar-card {
-            background-color: var(--bg-white);
-            border-radius: var(--radius-card);
-            border: 1px solid var(--border-default);
-            box-shadow: var(--shadow-card);
-            padding: 32px 28px;
-            position: sticky;
-            top: 96px;
-        }
-
-        .sidebar-card-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--brand-primary);
-            margin: 0 0 var(--space-16);
-            font-family: 'Inter', sans-serif;
-        }
-
-        .sidebar-card-desc {
-            font-size: 13.5px;
-            line-height: 1.5;
-            color: var(--text-secondary);
-            margin: 0 0 var(--space-16);
-            font-family: 'Inter', sans-serif;
-        }
-
-        .sidebar-contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin-bottom: var(--space-24);
-            font-size: 13.5px;
-            color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
-        }
-
-        .sidebar-contact-item {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .sidebar-contact-label {
-            color: var(--text-secondary);
-        }
-
-        .sidebar-contact-value {
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .sidebar-card-hours {
-            font-size: 12px;
-            color: var(--text-secondary);
-            margin: 0 0 var(--space-24);
-            font-family: 'Inter', sans-serif;
-        }
-
-        .sidebar-btn-group {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        html { -webkit-text-size-adjust: 100%; }
-        body { overflow-x: clip; margin: 0; }
-        img  { max-width: 100%; }
-
-        .detail-layout-grid > *,
-        .detail-main-content > * { min-width: 0; }
-
-        .detail-main-title { overflow-wrap: anywhere; }
-        .detail-paragraph { overflow-wrap: break-word; }
-
-        .sidebar-contact-item { flex-wrap: wrap; }
-        .sidebar-contact-value { overflow-wrap: anywhere; }
-
-        @media (max-width: 1280px) {
-            .container {
-                padding-left: 64px;
-                padding-right: 64px;
-            }
-
-            .navbar .navbar-container {
-                padding-left: 64px;
-                padding-right: 64px;
-            }
-
-            body .carousel-wrapper .carousel-content-wrap {
-                padding-left: 64px;
-                padding-right: 64px;
-            }
-        }
-
-        @media (min-width: 901px) and (max-width: 1100px) {
-            .navbar .navbar-menu-wrapper {
-                gap: 16px;
-            }
-
-            .navbar .navbar-menu {
-                gap: 16px;
-            }
-
-            .navbar .nav-link {
-                font-size: 14px;
-            }
-        }
-
-        @media (max-width: 1024px) {
-            .container {
-                padding-left: 40px;
-                padding-right: 40px;
-            }
-
-            .navbar .navbar-container {
-                padding-left: 40px;
-                padding-right: 40px;
-            }
-
-            body .carousel-wrapper .carousel-content-wrap {
-                padding-left: 40px;
-                padding-right: 40px;
-            }
-
+       
             .detail-page-section {
-                padding: 40px 0 64px;
+                padding: 48px 0 80px;
+                background-color: var(--bg-white);
+        }
+
+            .detail-layout-grid {
+                display: grid;
+                grid-template-columns: 2fr 1fr;
+                gap: 28px;
+                align-items: stretch;
+        }
+
+            /* Bagian gambar proyek */
+            .detail-main-content {
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+        }
+
+            .detail-hero-banner {
+                width: 100%;
+                height: 370px;
+                overflow: hidden;
+                background-color: #f1f1f1;
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+        }
+
+            .detail-hero-banner img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+        }
+
+            /* Area abu-abu di bawah gambar */
+            .detail-image-bottom {
+                width: 100%;
+                height: 90px;
+                background-color: #eeeeee;
+        }
+
+            /* Informasi project sebelah kanan */
+            .detail-sidebar-card {
+                background-color: var(--bg-white);
+                border: none;
+                border-radius: 0;
+                box-shadow: 0 4px 35px rgba(0, 0, 0, 0.07);
+                padding: 32px;
+                position: static;
+                min-width: 0;
+        }
+
+            .sidebar-card-title {
+                font-size: 23px;
+                font-weight: 700;
+                color: var(--brand-primary);
+                margin: 0 0 22px;
+                padding-bottom: 20px;
+                border-bottom: 1px solid #dddddd;
+                font-family: 'Inter', sans-serif;
+        }
+
+            .project-info-list {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                margin-bottom: 22px;
+        }
+
+            .project-info-item {
+                font-size: 15px;
+                line-height: 1.5;
+                color: var(--text-primary);
+                font-family: 'Inter', sans-serif;
+        }
+
+            .project-info-item strong {
+                font-weight: 700;
+        }
+
+            .project-info-heading {
+                font-size: 23px;
+                font-weight: 700;
+                color: var(--brand-primary);
+                margin: 20px 0 18px;
+                font-family: 'Inter', sans-serif;
+        }
+
+            .project-info-content {
+                font-size: 15px;
+                line-height: 1.6;
+                color: var(--text-secondary);
+                padding: 22px 0;
+                border-top: 1px solid #dddddd;
+                font-family: 'Inter', sans-serif;
+        }
+
+            .project-developer {
+                border-top: 1px solid #dddddd;
+                padding-top: 20px;
+                margin-top: 20px;
+        }
+
+            .project-developer h3 {
+                font-size: 23px;
+                color: var(--brand-primary);
+                margin: 0;
+                font-family: 'Inter', sans-serif;
+        }
+
+            /* Responsive tablet */
+        @media (max-width: 1024px) {
+            .detail-layout-grid {
+                grid-template-columns: 1.5fr 1fr;
+                gap: 20px;
             }
 
             .detail-hero-banner {
                 height: 320px;
-                margin-bottom: 40px;
-            }
-
-            .detail-layout-grid {
-                gap: 32px;
-            }
-
-            .detail-main-title {
-                font-size: 32px;
             }
 
             .detail-sidebar-card {
-                padding: 28px 24px;
+                padding: 24px;
             }
         }
 
-        @media (max-width: 900px) {
-            .navbar .navbar-container {
-                padding-left: 24px;
-                padding-right: 24px;
-            }
-
-            .detail-layout-grid {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
-            .detail-sidebar-card {
-                position: static;
-            }
-
-            .detail-hero-banner {
-                height: 260px;
-            }
-
-            .detail-main-title {
-                font-size: 28px;
-            }
-        }
-
+            /* Responsive HP */
         @media (max-width: 768px) {
-            .container {
-                padding-left: 24px;
-                padding-right: 24px;
-            }
-
-            body .carousel-wrapper .carousel-content-wrap {
-                padding: 72px 24px 48px;
-            }
-
             .detail-page-section {
                 padding: 32px 0 52px;
             }
 
-            .dt-hero__back svg {
-                width: 40px;
-                height: 40px;
-            }
-
-            .dt-hero__back {
-                margin-bottom: 20px;
+            .detail-layout-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
             }
 
             .detail-hero-banner {
-                margin-bottom: 32px;
+                height: 280px;
             }
 
-            .detail-main-title {
-                margin-bottom: 20px;
+            .detail-image-bottom {
+                height: 65px;
             }
 
             .detail-sidebar-card {
-                max-width: 520px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            /* Hero carousel ringkas: tinggi mengikuti isi (tidak dikunci 540px lagi) */
-            body .carousel-wrapper {
-                height: auto;
-                min-height: 300px;
-            }
-
-            body .carousel-wrapper .carousel-content-wrap {
-                height: auto;
-                min-height: 300px;
-                padding: 68px 16px 44px;
-            }
-
-            body .carousel-wrapper .carousel-text-box {
-                min-height: 0;
-            }
-
-            body .carousel-wrapper .carousel-title {
-                font-size: clamp(19px, 5.6vw, 22px);
-                min-height: 0;
-                margin-bottom: 8px;
-            }
-
-           body .carousel-wrapper .carousel-desc {
-                font-size: 12.5px;
-                line-height: 1.5;
-                min-height: 0;
-                display: -webkit-box;
-
-                -webkit-line-clamp: 3;
-                line-clamp: 3;
-
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-            }
-
-            body .carousel-wrapper .carousel-buttons {
-                flex-direction: row;
-                flex-wrap: wrap;
-                width: auto;
-                gap: 8px;
-                margin-top: 14px;
-            }
-
-            body .carousel-wrapper .carousel-hero-btn,
-            body .carousel-wrapper .carousel-buttons .blob-btn {
-                width: auto !important;
-                flex: 0 0 auto !important;
-                height: 38px !important;
-                min-height: 38px !important;
-                padding: 0 18px !important;
-                font-size: 12.5px !important;
-            }
-
-            .detail-paragraph {
-                text-align: left;
+                padding: 24px;
             }
         }
 
         @media (max-width: 480px) {
-            .container {
-                padding-left: 16px;
-                padding-right: 16px;
-            }
-
-            .navbar .navbar-container {
-                padding-left: 16px;
-                padding-right: 16px;
-            }
-
-            body .carousel-wrapper .carousel-content-wrap {
-                padding: 68px 16px 44px;
-            }
-
-            body .mobile-overlay {
-                padding: 84px 24px 32px;
-            }
-
-            .mobile-overlay .mobile-nav-link {
-                font-size: 18px;
-                padding: 12px 0;
-            }
-
-            .mobile-overlay .mobile-dropdown-link {
-                font-size: 16px;
-            }
-
-            .detail-page-section {
-                padding: 28px 0 44px;
-            }
-
-            .dt-hero__back svg {
-                width: 36px;
-                height: 36px;
-            }
-
             .detail-hero-banner {
-                height: 200px;
-                margin-bottom: 28px;
-            }
-
-            .detail-main-title {
-                font-size: 24px;
-            }
-
-            .detail-paragraph {
-                font-size: 14px;
-                line-height: 1.7;
-                margin-bottom: 20px;
+                height: 210px;
             }
 
             .detail-sidebar-card {
-                padding: 24px 20px;
-                max-width: none;
+                padding: 20px;
             }
 
-            .sidebar-card-title {
-                font-size: 18px;
+            .sidebar-card-title,
+            .project-info-heading,
+            .project-developer h3 {
+                font-size: 20px;
+            }
+
+            .project-info-item,
+            .project-info-content {
+                font-size: 14px;
             }
         }
 
-        @media (max-width: 380px) {
-            .detail-hero-banner {
-                height: 180px;
-            }
+            .dt-hero__back {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--text-primary);
+                border-radius: 50%;
+                margin-bottom: 24px;
+                transition: 0.3s ease;
+        }
+
+            .dt-hero__back svg {
+                width: 44px;
+                height: 44px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.5;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+        }   
+
+            .dt-hero__back:hover {
+                color: var(--brand-teal);
+                transform: translateX(-4px);
+        }
+
+            .dt-hero__back:focus-visible {
+                outline: 2px solid var(--brand-teal);
+                outline-offset: 3px;
         }
     </style>
 </head>
 
-<body>
+    <body>
 
-    <div id="navbar-container"></div>
+        <div id="navbar-container"></div>
 
-    <div id="carousel-container"></div>
+        <div id="carousel-container"></div>
 
+    
     <section class="detail-page-section">
         <div class="container">
-            <a class="dt-hero__back" id="detail-back-link" href="../index.html" aria-label="Kembali ke Portofolio">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M16 12H8M12 8l-4 4 4 4" />
-                </svg>
-            </a>
+            <a class="dt-hero__back"
+                id="detail-back-link"
+                href="../index.html"
+                aria-label="Kembali ke Portofolio">
 
-            <div class="detail-hero-banner">
-                <img id="detail-banner-img" src="" alt="">
-            </div>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M16 12H8M12 8l-4 4 4 4"/>
+        </svg>
 
-            <div class="detail-layout-grid">
-                <main class="detail-main-content">
-                    <h1 class="detail-main-title" id="detail-main-title"></h1>
-                    <p class="detail-paragraph" id="detail-p1"></p>
-                    <p class="detail-paragraph" id="detail-p2"></p>
-                </main>
+    </a>
+        <div class="detail-layout-grid">
 
-                <aside class="detail-sidebar-card">
-                    <h3 class="sidebar-card-title">Hubungi Kami</h3>
-                    <p class="sidebar-card-desc">Tertarik dengan proyek ini? Hubungi tim JTI NOVA.</p>
+            <!-- BAGIAN KIRI: GAMBAR -->
+            <main class="detail-main-content">
 
-                    <div class="sidebar-contact-info">
-                        <div class="sidebar-contact-item">
-                            <span class="sidebar-contact-label">WhatsApp:</span>
-                            <span class="sidebar-contact-value">+62 812-0000-0000</span>
-                        </div>
-                        <div class="sidebar-contact-item">
-                            <span class="sidebar-contact-label">Email:</span>
-                            <span class="sidebar-contact-value">info@jtinova.com</span>
-                        </div>
+                <div class="detail-hero-banner">
+                    <img
+                        id="detail-banner-img"
+                        src=""
+                        alt="Gambar Project"
+                    >
+                </div>
+
+                <div class="detail-image-bottom"></div>
+
+            </main>
+
+            <!-- BAGIAN KANAN: INFORMASI PROJECT -->
+            <aside class="detail-sidebar-card">
+
+                <h2 class="sidebar-card-title">
+                    Informasi Project
+                </h2>
+
+                <div class="project-info-list">
+
+                    <div class="project-info-item">
+                        <strong>Kategori:</strong>
+                        <span id="project-category">Mobile App</span>
                     </div>
 
-                    <p class="sidebar-card-hours">Jam layanan: Senin–Jumat, 08.00–16.00 WIB</p>
+                    <div class="project-info-item">
+                        <strong>Klien:</strong>
+                        <span id="project-client">Mahasiswa Polije</span>
+                    </div>
 
-                    <div class="sidebar-btn-group" id="sidebar-btn-group"></div>
-                </aside>
-            </div>
+                    <div class="project-info-item">
+                        <strong>Tanggal Mulai:</strong>
+                        <span id="project-start">22 June 2024</span>
+                    </div>
+
+                    <div class="project-info-item">
+                        <strong>Tanggal Selesai:</strong>
+                        <span id="project-end">23 June 2024</span>
+                    </div>
+
+                </div>
+
+                <h2 class="project-info-heading" id="project-name">
+                    E Presensi Polije
+                </h2>
+
+                <div class="project-info-content" id="project-overview">
+                    Aplikasi Absensi Mahasiswa berbasis digital
+                </div>
+
+            </aside>
+
         </div>
-    </section>
+    </div>
+</section>
+
 
     <div id="cta-container"></div>
 
@@ -497,55 +330,66 @@
                     id: 1,
                     title: "Sistem Informasi Akademik",
                     category: "Website",
+                    client: "Jurusan Bisnis Polije",
+                    start: "22 June 2024",
+                    end: "23 June 2024",
                     image: "sia.jpg",
-                    overview: "Sistem Informasi Akademik terpadu yang dirancang untuk memfasilitasi manajemen data perkuliahan, registrasi mahasiswa, penginputan kartu rencana studi (KRS), hingga penilaian berkala secara efisien dan transparan.",
-                    p1: "Lorem ipsum dolor sit amet. Qui excepturi dolor ut consequatur cupiditate et ratione rerum aut dolorem sapiente sit mollitia asperiores id quis rerum. Sed odio asperiores non galisum sunt est doloribus adipisci id fuga omnis ea mollitia ullam ea animi officia ut tempore possimus. Ut error nihil eos reprehenderit voluptas aut laudantium perspiciatis vel iure consectetur et enim atque 33 sint rerum! Aut similique iste aut neque dolor non omnis libero sit nihil similique et doloremque molestias sit rerum autem ut voluptatem deleniti. Ab expedita magnam ut repellat deserunt qui sunt voluptatum sed voluptas omnis ea eaque nostrum. Ut voluptate nihil est aliquam sint rem tempora mollitia non dolore tempora hic dicta eligendi sed dolorem alias eos nostrum corporis. Sed fuga expedita ut ullam nulla sed beatae numquam ea nihil nesciunt et illo reiciendis vel fuga rerum aut internos fuga? Est quam illo et harum repudiandae eum nobis odio eum reiciendis galisum.",
-                    p2: "Ut aliquid commodi et illo omnis ea perspiciatis praesentium eum fugiat dolor nam laboriosam maiores sit voluptatem voluptates! Qui deleniti nulla et eaque veniam qui pariatur eaque hic nobis quaerat aut accusantium deleniti in sunt nihil sit asperiores laboriosam. In saepe porro et soluta quam eum totam inventore ut esse quisquam. Aut quisquam dolores eum assumenda voluptas non Quis architecto eum voluptatem eligendi aut voluptatem dolor sed eveniet consequatur? Sit dolorem consequatur id alias accusamus non tempora molestiae? Aut dolores odio non quas debitis ut dolore esse sit aliquam dolores et nisi saepe et sapiente odit. Ea galisum temporibus non nisi natus qui vitae quod in aliquid nisi. Et molestiae suscipit est optio facilis in aperiam reiciendis et quos officia id libero adipisci et incidunt ipsam. Qui perspiciatis accusantium sit fuga voluptatem qui incidunt voluptatibus ad corporis quia qui temporibus fugiat aut quam quia. Aut animi temporibus quo veniam nulla sit molestiae voluptas. Non tempora dolores ea accusamus exercitationem eum dolorem aperiam id omnis illum ut earum magni sit quis galisum hic officia reiciendis. Qui dolor possimus est laborum ipsa ex error quia cum ipsum dolorem et quam sint et eius consequatur. Eum adipisci sunt qui veniam dolor quo galisum labore ea nemo minus ab odio vero! Id voluptatum itaque ea saepe laboriosam est exercitationem iusto."
+                    overview: "Sistem Informasi Akademik terpadu yang dirancang untuk memfasilitasi manajemen data perkuliahan."
                 },
+
                 2: {
                     id: 2,
-                    title: "Aplikasi Absensi Mahasiswa",
+                    title: "E Presensi Polije",
                     category: "Mobile App",
+                    client: "Mahasiswa Polije",
+                    start: "22 June 2024",
+                    end: "23 June 2024",
                     image: "aplikasi.png",
-                    overview: "Aplikasi presensi digital berbasis mobile dengan verifikasi lokasi geofencing dan pemindaian QR dinamis guna menjamin akurasi dan integritas kehadiran mahasiswa.",
-                    p1: "Lorem ipsum dolor sit amet. Qui excepturi dolor ut consequatur cupiditate et ratione rerum aut dolorem sapiente sit mollitia asperiores id quis rerum. Sed odio asperiores non galisum sunt est doloribus adipisci id fuga omnis ea mollitia ullam ea animi officia ut tempore possimus. Ut error nihil eos reprehenderit voluptas aut laudantium perspiciatis vel iure consectetur et enim atque 33 sint rerum! Aut similique iste aut neque dolor non omnis libero sit nihil similique et doloremque molestias sit rerum autem ut voluptatem deleniti.",
-                    p2: "Ut aliquid commodi et illo omnis ea perspiciatis praesentium eum fugiat dolor nam laboriosam maiores sit voluptatem voluptates! Qui deleniti nulla et eaque veniam qui pariatur eaque hic nobis quaerat aut accusantium deleniti in sunt nihil sit asperiores laboriosam. In saepe porro et soluta quam eum totam inventore ut esse quisquam. Aut quisquam dolores eum assumenda voluptas non Quis architecto eum voluptatem eligendi aut voluptatem dolor sed eveniet consequatur?"
+                    overview: "Aplikasi Absensi Mahasiswa berbasis digital yang memudahkan proses pencatatan kehadiran."
                 },
+
                 3: {
                     id: 3,
                     title: "Smart Monitoring Pertanian",
                     category: "IoT",
+                    client: "Mitra Pertanian",
+                    start: "Sesuaikan tanggal",
+                    end: "Sesuaikan tanggal",
                     image: "pertanian.jpg",
-                    overview: "Sistem pemantauan lingkungan pertanian cerdas berbasis Internet of Things (IoT) yang mengukur kelembapan tanah, suhu udara, serta mengotomatisasi irigasi secara presisi.",
-                    p1: "Lorem ipsum dolor sit amet. Qui excepturi dolor ut consequatur cupiditate et ratione rerum aut dolorem sapiente sit mollitia asperiores id quis rerum. Sed odio asperiores non galisum sunt est doloribus adipisci id fuga omnis ea mollitia ullam ea animi officia ut tempore possimus. Ut error nihil eos reprehenderit voluptas aut laudantium perspiciatis vel iure consectetur et enim atque 33 sint rerum!",
-                    p2: "Ut aliquid commodi et illo omnis ea perspiciatis praesentium eum fugiat dolor nam laboriosam maiores sit voluptatem voluptates! Qui deleniti nulla et eaque veniam qui pariatur eaque hic nobis quaerat aut accusantium deleniti in sunt nihil sit asperiores laboriosam."
+                    overview: "Sistem pemantauan lingkungan pertanian cerdas berbasis Internet of Things."
                 },
+
                 4: {
                     id: 4,
-                    title: "Aplikasi Layanan Desa",
+                    title: "Aplikasi Kasir Tefa Backery Polije",
                     category: "Web & Mobile App",
+                    client: "TEFA Polije",
+                    start: "Sesuaikan tanggal",
+                    end: "Sesuaikan tanggal",
                     image: "layanan-desa.png",
-                    overview: "Platform digitalisasi administrasi kependudukan desa terpadu untuk pengajuan surat pengantar, pendataan warga, serta transparansi pelayanan publik.",
-                    p1: "Lorem ipsum dolor sit amet. Qui excepturi dolor ut consequatur cupiditate et ratione rerum aut dolorem sapiente sit mollitia asperiores id quis rerum. Sed odio asperiores non galisum sunt est doloribus adipisci id fuga omnis ea mollitia ullam ea animi officia ut tempore possimus. Ut error nihil eos reprehenderit voluptas aut laudantium perspiciatis vel iure consectetur et enim atque 33 sint rerum! Aut similique iste aut neque dolor non omnis libero sit nihil similique et doloremque molestias sit rerum autem ut voluptatem deleniti. Ab expedita magnam ut repellat deserunt qui sunt voluptatum sed voluptas omnis ea eaque nostrum.",
-                    p2: "Ut aliquid commodi et illo omnis ea perspiciatis praesentium eum fugiat dolor nam laboriosam maiores sit voluptatem voluptates! Qui deleniti nulla et eaque veniam qui pariatur eaque hic nobis quaerat aut accusantium deleniti in sunt nihil sit asperiores laboriosam. In saepe porro et soluta quam eum totam inventore ut esse quisquam. Aut quisquam dolores eum assumenda voluptas non Quis architecto eum voluptatem eligendi aut voluptatem dolor sed eveniet consequatur?"
+                    overview: "Aplikasi kasir digital untuk membantu proses transaksi dan pengelolaan penjualan."
                 },
+
                 5: {
                     id: 5,
                     title: "Video Profil Instansi",
                     category: "Multimedia",
+                    client: "Instansi Mitra",
+                    start: "Sesuaikan tanggal",
+                    end: "Sesuaikan tanggal",
                     image: "pp.jpg",
-                    overview: "Produksi video profil korporat sinematik dengan visualisasi komprehensif mengenai visi, pencapaian, serta layanan unggulan instansi mitra.",
-                    p1: "Lorem ipsum dolor sit amet. Qui excepturi dolor ut consequatur cupiditate et ratione rerum aut dolorem sapiente sit mollitia asperiores id quis rerum. Sed odio asperiores non galisum sunt est doloribus adipisci id fuga omnis ea mollitia ullam ea animi officia ut tempore possimus. Ut error nihil eos reprehenderit voluptas aut laudantium perspiciatis vel iure consectetur et enim atque 33 sint rerum!",
-                    p2: "Ut aliquid commodi et illo omnis ea perspiciatis praesentium eum fugiat dolor nam laboriosam maiores sit voluptatem voluptates! Qui deleniti nulla et eaque veniam qui pariatur eaque hic nobis quaerat aut accusantium deleniti in sunt nihil sit asperiores laboriosam."
+                    overview: "Produksi video profil instansi yang menampilkan visi, pencapaian, dan layanan."
                 },
+
                 6: {
                     id: 6,
                     title: "Webinar Transformasi Digital",
                     category: "Webinar",
+                    client: "Peserta Webinar",
+                    start: "Sesuaikan tanggal",
+                    end: "Sesuaikan tanggal",
                     image: "webinar.jpg",
-                    overview: "Pelaksanaan seminar daring berskala nasional mengenai adopsi teknologi terapan dan kesiapan talenta digital menghadapi revolusi industri terkini.",
-                    p1: "Lorem ipsum dolor sit amet. Qui excepturi dolor ut consequatur cupiditate et ratione rerum aut dolorem sapiente sit mollitia asperiores id quis rerum. Sed odio asperiores non galisum sunt est doloribus adipisci id fuga omnis ea mollitia ullam ea animi officia ut tempore possimus. Ut error nihil eos reprehenderit voluptas aut laudantium perspiciatis vel iure consectetur et enim atque 33 sint rerum!",
-                    p2: "Ut aliquid commodi et illo omnis ea perspiciatis praesentium eum fugiat dolor nam laboriosam maiores sit voluptatem voluptates! Qui deleniti nulla et eaque veniam qui pariatur eaque hic nobis quaerat aut accusantium deleniti in sunt nihil sit asperiores laboriosam."
+                    overview: "Pelaksanaan seminar daring mengenai transformasi dan perkembangan teknologi digital."
                 }
             };
 
@@ -554,6 +398,27 @@
             var parsedId = rawId !== null ? parseInt(rawId, 10) : 1;
             var proyek = proyekKatalog[parsedId] || proyekKatalog[1];
             var proyekImageUrl = imagesUrl + (proyek.image || "dummy.jpg");
+
+            // Menampilkan informasi project berdasarkan ID
+            document.getElementById("project-category").textContent =
+                proyek.category || "-";
+
+            document.getElementById("project-client").textContent =
+                proyek.client || "-";
+
+            document.getElementById("project-start").textContent =
+                proyek.start || "-";
+
+            document.getElementById("project-end").textContent =
+                proyek.end || "-";
+
+            // Menampilkan nama project
+            document.getElementById("project-name").textContent =
+                proyek.title;
+
+            // Menampilkan deskripsi project
+            document.getElementById("project-overview").textContent =
+                proyek.overview;
 
             document.title = proyek.title + " - Detail Portofolio JTI NOVA";
 
@@ -570,7 +435,7 @@
             var carouselSlides = [
                 {
                     id: proyek.id,
-                    image: proyekImageUrl,
+                    image: proyekImageUrl + "dummy.jpg",
                     title: proyek.title,
                     description: proyek.overview,
                     buttons: [

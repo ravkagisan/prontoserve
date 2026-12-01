@@ -31,6 +31,41 @@
         opacity: 0;
       }
 
+      .at-profile__bar {
+        display: flex;
+        align-items: center;
+        margin-bottom: var(--space-24);
+      }
+
+      .at-profile__back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-primary);
+        border-radius: 50%;
+        text-decoration: none;
+        transition: transform 0.2s ease;
+      }
+
+      .at-profile__back:hover {
+        transform: translateX(-3px);
+      }
+
+      .at-profile__back svg {
+        width: 44px;
+        height: 44px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .at-profile__back:focus-visible {
+        outline: 2px solid var(--brand-teal, var(--brand-primary));
+        outline-offset: 3px;
+      }
+
       .at-switcher {
         display: flex;
         gap: 8px;
@@ -39,6 +74,16 @@
         overflow-x: auto;
         scroll-snap-type: x proximity;
       }
+
+      .at-switcher {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .at-switcher::-webkit-scrollbar {
+        display: none;
+      }
+      
       .at-switcher button {
         flex: none;
         scroll-snap-align: start;
@@ -60,6 +105,65 @@
       .at-switcher button[aria-current="true"] {
         background-color: var(--brand-primary);
         color: var(--bg-white);
+      }
+
+      .at-switcher-wrap {
+        position: relative;
+      }
+
+      .at-switcher__arrow {
+        display: none;
+      }
+
+      @media (max-width: 768px) {
+        .at-switcher-wrap {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          margin-bottom: var(--space-24);
+        }
+
+        .at-switcher-wrap .at-switcher {
+          flex: 1;
+          min-width: 0;
+          margin-bottom: 0;
+        }
+
+        .at-switcher__arrow {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          width: 32px;
+          height: 32px;
+          padding: 0;
+          border: 1px solid var(--border-default, #cbd5e1);
+          border-radius: 50%;
+          background-color: var(--bg-white, #ffffff);
+          color: var(--brand-primary);
+          font-size: 18px;
+          line-height: 1;
+          cursor: pointer;
+          box-shadow: 0 2px 6px rgba(15, 41, 74, 0.08);
+          transition:
+            opacity 0.2s ease,
+            background-color 0.2s ease,
+            border-color 0.2s ease;
+        }
+
+        .at-switcher__arrow:hover {
+          background-color: var(--bg-soft);
+          border-color: var(--brand-primary);
+        }
+
+        .at-switcher__arrow:focus-visible {
+          outline: 2px solid var(--brand-teal, var(--brand-primary));
+          outline-offset: 2px;
+        }
+
+        .at-switcher__arrow[hidden] {
+          display: none;
+        }
       }
 
       .at-notice {
@@ -174,7 +278,9 @@
 
       @media (prefers-reduced-motion: reduce) {
         .at-profile__body,
-        .at-profile__photo img {
+        .at-profile__photo img,
+        .at-profile__back,
+        .at-switcher__arrow {
           transition: none;
         }
         .at-profile__photo.is-loading::after {
@@ -190,11 +296,47 @@
 
     <section class="at-profile" aria-label="Profil instruktur">
       <div class="container">
-        <nav
-          class="at-switcher"
-          id="instruktur-switcher"
-          aria-label="Pilih instruktur"
-        ></nav>
+        <div class="at-profile__bar">
+          <a
+            class="at-profile__back"
+            id="instruktur-back-link"
+            href="../../index.html#instruktur"
+            aria-label="Kembali ke daftar instruktur"
+          >
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M16 12H8M12 8l-4 4 4 4" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="at-switcher-wrap">
+          <button
+            type="button"
+            class="at-switcher__arrow at-switcher__arrow--prev"
+            id="switcher-prev"
+            aria-label="Geser daftar instruktur ke kiri"
+            hidden
+          >
+            &lsaquo;
+          </button>
+
+          <nav
+            class="at-switcher"
+            id="instruktur-switcher"
+            aria-label="Pilih instruktur"
+          ></nav>
+
+          <button
+            type="button"
+            class="at-switcher__arrow at-switcher__arrow--next"
+            id="switcher-next"
+            aria-label="Geser daftar instruktur ke kanan"
+            hidden
+          >
+            &rsaquo;
+          </button>
+        </div>
 
         <p class="at-notice" id="instruktur-notice" role="status" hidden></p>
 
@@ -437,6 +579,48 @@
           });
         }
 
+        var prevBtn = $("switcher-prev");
+        var nextBtn = $("switcher-next");
+
+        function perbaruiPanahSwitcher() {
+          if (!switcherEl || !prevBtn || !nextBtn) return;
+          var maxScroll = switcherEl.scrollWidth - switcherEl.clientWidth;
+          var pos = switcherEl.scrollLeft;
+
+          if (maxScroll <= 2) {
+            prevBtn.hidden = true;
+            nextBtn.hidden = true;
+            return;
+          }
+
+          prevBtn.hidden = pos <= 2;
+          nextBtn.hidden = pos >= maxScroll - 2;
+        }
+
+        function geserSwitcher(arah) {
+          if (!switcherEl) return;
+          var jarak = Math.max(160, Math.round(switcherEl.clientWidth * 0.65));
+          switcherEl.scrollBy({
+            left: arah * jarak,
+            behavior: kurangiGerak ? "auto" : "smooth",
+          });
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener("click", function () {
+            geserSwitcher(-1);
+          });
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
+            geserSwitcher(1);
+          });
+        }
+
+        switcherEl.addEventListener("scroll", perbaruiPanahSwitcher, { passive: true });
+        window.addEventListener("resize", perbaruiPanahSwitcher, { passive: true });
+
         function tampilkan(id) {
           var orang = instrukturKatalog[id];
           idAktif = id;
@@ -478,6 +662,11 @@
         window.addEventListener("popstate", function () {
           pilih(bacaIdDariUrl().id, false);
         });
+
+        var backLink = $("instruktur-back-link");
+        if (backLink) {
+          backLink.href = pelatihanUrl + "#instruktur";
+        }
 
         mount("navbar-container", "mountNavbar", {
           current_page: "pelatihan",

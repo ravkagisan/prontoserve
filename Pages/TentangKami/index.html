@@ -146,38 +146,7 @@
         line-height: 1.5;
         color: var(--text-secondary);
       }
-      .adv-card__text.is-clamped {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 4;
-        line-clamp: 4;
-        overflow: hidden;
-      }
-      .adv-card__more {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: var(--space-12, 12px);
-        padding: 4px 0;
-        border: 0;
-        background: none;
-        font: inherit;
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--brand-primary);
-        cursor: pointer;
-      }
-      .adv-card__more[hidden] { display: none; }
-      .adv-card__more svg {
-        width: 14px;
-        height: 14px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-        transition: transform 0.25s ease;
-      }
-      .adv-card__more[aria-expanded="true"] svg { transform: rotate(180deg); }
-
+    
       .stat-card {
         padding: var(--space-24);
         text-align: center;
@@ -254,9 +223,8 @@
           border-color: var(--brand-slate);
           box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
         }
-        .adv-card__more:hover { text-decoration: underline; }
       }
-      .adv-card__more:focus-visible,
+
       .to-top:focus-visible {
         outline: 2px solid var(--brand-slate);
         outline-offset: 3px;
@@ -601,54 +569,6 @@
           counters.forEach(function (el) { io.observe(el); });
         }
 
-        function setupExpandableCards() {
-          var chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-          var texts = document.querySelectorAll(".adv-card__text");
-
-          var items = Array.prototype.map.call(texts, function (text, i) {
-            text.id = text.id || "adv-text-" + i;
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "adv-card__more";
-            btn.setAttribute("aria-expanded", "false");
-            btn.setAttribute("aria-controls", text.id);
-            btn.innerHTML = "<span>Selengkapnya</span>" + chevron;
-            text.after(btn);
-
-            btn.addEventListener("click", function () {
-              var open = btn.getAttribute("aria-expanded") !== "true";
-              btn.setAttribute("aria-expanded", String(open));
-              btn.firstChild.textContent = open ? "Lebih sedikit" : "Selengkapnya";
-              text.classList.toggle("is-clamped", !open);
-            });
-
-            return { text: text, btn: btn };
-          });
-
-          function measure() {
-            items.forEach(function (it) {
-              if (it.btn.getAttribute("aria-expanded") === "true") return;
-              it.text.classList.add("is-clamped");
-              var overflowing = it.text.scrollHeight > it.text.clientHeight + 1;
-              it.btn.hidden = !overflowing;
-              if (!overflowing) it.text.classList.remove("is-clamped");
-            });
-          }
-
-          var queued = false;
-          window.addEventListener("resize", function () {
-            if (queued) return;
-            queued = true;
-            requestAnimationFrame(function () {
-              queued = false;
-              measure();
-            });
-          });
-
-          measure();
-          if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-        }
-
         function setupBackToTop() {
           var btn = document.getElementById("toTop");
           if (!btn) return;
@@ -671,7 +591,6 @@
         setupImages();
         setupReveal();
         setupCounters();
-        setupExpandableCards();
         setupBackToTop();
       })();
     </script>
