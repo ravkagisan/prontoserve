@@ -9,10 +9,12 @@
       (function () {
         var path = (window.location.pathname || "").replace(/\\/g, "/");
         var matches = path.match(/^(.*?)\/(Pages|api|Components)/);
-        var base;
+        var base = "";
 
-        if (matches) {
+        if (matches && matches[1]) {
           base = matches[1];
+        } else if (/\/Pages\/[^/]+\//.test(path)) {
+          base = "../..";
         } else {
           var idx = path.lastIndexOf("/");
           base = idx > 0 ? path.substring(0, idx) : "";
@@ -22,7 +24,8 @@
 
         window.base_url = base;
         window.current_page = "tentang-kami";
-        document.write('<link rel="stylesheet" href="' + base + '/Style/style.css">');
+        var cssHref = (base ? base : "../..") + "/Style/style.css";
+        document.write('<link rel="stylesheet" href="' + cssHref + '">');
       })();
     </script>
     <script src="../../Components/button.js"></script>
@@ -499,13 +502,13 @@
       window.cta_title = "Ingin berkolaborasi dengan JTI NOVA?";
       window.cta_subtitle = "Sampaikan kebutuhan Anda dan tim kami akan segera menghubungi.";
       window.cta_btn_text = "Hubungi Kami";
-      window.cta_btn_href = window.base_url + "/Pages/HubungiKami/index.html";
+      window.cta_btn_href = (window.base_url || "../..") + "/Pages/HubungiKami/index.html";
       window.cta_variant = "dark";
     </script>
     <script src="../../Components/mitra.js"></script>
     <script src="../../Components/ctacontainer.js"></script>
     <script src="../../Components/footer.js"></script>
-
+    
     <script>
       (function () {
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
