@@ -174,8 +174,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-weight: 600;
+    letter-spacing: 0.01em;
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
@@ -324,7 +325,7 @@
 }
 .blob-btn-primary:hover:not(.btn-disabled):not(:disabled) {
     color: var(--bg-white);
-    box-shadow: 0 6px 18px rgba(30, 58, 95, 0.22);
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.22);
 }
 
 .blob-btn-primary-solid {
@@ -337,28 +338,28 @@
     background-color: var(--brand-primary);
 }
 .blob-btn-primary-solid .blob-btn__blob {
-    background-color: #162c48;
+    background-color: var(--brand-hover);
 }
 .blob-btn-primary-solid:hover:not(.btn-disabled):not(:disabled) {
     color: var(--bg-white);
-    box-shadow: 0 8px 22px rgba(22, 44, 72, 0.32);
+    box-shadow: 0 8px 22px rgba(185, 28, 28, 0.32);
 }
 
 .blob-btn-outline {
-    color: var(--brand-primary);
+    color: var(--text-primary-alt);
 }
 .blob-btn-outline:before {
-    border-color: var(--brand-primary);
+    border-color: var(--text-primary-alt);
 }
 .blob-btn-outline .blob-btn__inner {
     background-color: var(--bg-white);
 }
 .blob-btn-outline .blob-btn__blob {
-    background-color: var(--brand-primary);
+    background-color: var(--text-primary-alt);
 }
 .blob-btn-outline:hover:not(.btn-disabled):not(:disabled) {
     color: var(--bg-white);
-    box-shadow: 0 6px 16px rgba(30, 58, 95, 0.2);
+    box-shadow: 0 6px 16px rgba(30, 30, 30, 0.2);
 }
 
 .blob-btn-outline-white,
@@ -379,12 +380,12 @@
 }
 .blob-btn-outline-white:hover:not(.btn-disabled):not(:disabled),
 .blob-btn-secondary:hover:not(.btn-disabled):not(:disabled) {
-    color: var(--brand-primary);
+    color: var(--text-primary-alt);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
 .blob-btn-white {
-    color: var(--brand-primary);
+    color: var(--text-primary-alt);
 }
 .blob-btn-white:before {
     border-color: var(--bg-white);
@@ -393,7 +394,7 @@
     background-color: var(--bg-white);
 }
 .blob-btn-white .blob-btn__blob {
-    background-color: #162c48;
+    background-color: var(--brand-primary);
 }
 .blob-btn-white:hover:not(.btn-disabled):not(:disabled) {
     color: var(--bg-white);
@@ -401,24 +402,24 @@
 }
 
 .blob-btn-teal {
-    color: var(--brand-primary);
+    color: var(--bg-white);
 }
 .blob-btn-teal:before {
-    border-color: var(--brand-teal);
+    border-color: var(--brand-primary);
 }
 .blob-btn-teal .blob-btn__inner {
-    background-color: var(--brand-teal);
+    background-color: var(--brand-primary);
 }
 .blob-btn-teal .blob-btn__blob {
-    background-color: var(--brand-primary);
+    background-color: var(--brand-hover);
 }
 .blob-btn-teal:hover:not(.btn-disabled):not(:disabled) {
     color: var(--bg-white);
-    box-shadow: 0 6px 16px rgba(141, 188, 194, 0.4);
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
 }
 
 .blob-btn-ghost {
-    color: var(--brand-primary);
+    color: var(--text-primary-alt);
 }
 .blob-btn-ghost:before {
     border-color: transparent;
@@ -434,16 +435,16 @@
 }
 
 .blob-btn-danger {
-    color: var(--brand-red);
+    color: var(--brand-primary);
 }
 .blob-btn-danger:before {
-    border-color: var(--brand-red);
+    border-color: var(--brand-primary);
 }
 .blob-btn-danger .blob-btn__inner {
     background-color: var(--bg-white);
 }
 .blob-btn-danger .blob-btn__blob {
-    background-color: var(--brand-red);
+    background-color: var(--brand-primary);
 }
 .blob-btn-danger:hover:not(.btn-disabled):not(:disabled) {
     color: var(--bg-white);
@@ -459,7 +460,7 @@
 .btn-badge {
     display: inline-flex;
     align-items: center;
-    background-color: var(--brand-slate);
+    background-color: var(--bg-dark);
     color: var(--bg-white);
     border: none;
     border-radius: var(--radius-badge);
@@ -491,7 +492,7 @@
 
 .search-input-group:focus-within {
     border-color: var(--brand-primary);
-    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
 }
 
 .search-input-icon {
@@ -513,7 +514,7 @@
     border: none;
     outline: none;
     background: transparent;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-size: 13px;
     color: var(--text-primary);
     width: 100%;

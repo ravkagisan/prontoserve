@@ -73,7 +73,7 @@
             ".logo-marquee-section .logo-marquee__title {" +
                 "font-size: var(--marquee-title-size, 28px);" +
                 "font-weight: 700;" +
-                "color: var(--brand-primary, #16324f);" +
+                "color: var(--text-primary, #111827);" +
                 "margin: 0 0 var(--marquee-title-mb, 32px);" +
                 "padding: 0 16px;" +
                 "line-height: 1.25;" +

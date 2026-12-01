@@ -1,23 +1,33 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --brand-primary: #1E3A5F;
-  --brand-slate: #5F7A94;
-  --brand-teal: #8DBCC2;
-  --brand-red: #E5252A;
-  
-  --bg-soft: #EBF1F5;
   --bg-white: #FFFFFF;
-  --bg-dark: #111827;
-  --bg-gray: #E5E7EB;
-  
-  --text-primary: #1F2937;
-  --text-secondary: #6B7280;
-  
-  --border-default: #D1D5E0;
-  
+  --bg-surface: #F7F7F7;
+  --bg-soft: #F3F4F6;
+  --bg-dark: #1E1E1E;
+  --bg-dark-alt: #222222;
+  --bg-dark-card: #2A2A2A;
+  --bg-dark-card-alt: #2E2E2E;
+
+  --brand-primary: #DC2626;
+  --brand-accent: #E02424;
+  --brand-hover: #B91C1C;
+  --brand-red: #DC2626;
+
+  --text-primary: #111827;
+  --text-primary-alt: #1E1E1E;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-muted: #D1D5DB;
+  --text-on-dark-subtle: #9CA3AF;
+
+  --border-default: #E5E7EB;
+  --border-dark: #374151;
+  --bg-gray: #D1D5DB;
+
   --status-success: #15803D;
-  --status-error: #991C1C;
+  --status-error: #B91C1C;
 
   --space-8: 8px;
   --space-16: 16px;
@@ -33,61 +43,97 @@
   --radius-input: 8px;
   --radius-badge: 6px;
 
-  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.06);
 
-  --icon-stroke: 2px;
+  --icon-stroke: 1.75px;
   --icon-size-min: 18px;
   --icon-size-max: 24px;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Poppins', sans-serif;
   color: var(--text-primary);
   background-color: var(--bg-white);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
   margin: 0;
   padding: 0;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, .heading-1 {
-  font-family: 'Inter', sans-serif;
-  font-size: 48px;
-  font-weight: 700;
-  line-height: normal;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
 }
 
 h2, .heading-2 {
-  font-family: 'Inter', sans-serif;
-  font-size: 32px;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
-  line-height: normal;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 h3, .heading-3 {
-  font-family: 'Inter', sans-serif;
-  font-size: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
   font-weight: 600;
-  line-height: normal;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
 p, .body-text {
-  font-family: 'Inter', sans-serif;
-  font-size: 16px;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(0.95rem, 1vw, 1rem);
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.65;
 }
 
 .label, .button-text {
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
   font-weight: 600;
-  line-height: normal;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+}
+
+.section-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--brand-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .caption {
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.4;
 }
 
 .container {
@@ -121,4 +167,26 @@ p, .body-text {
   stroke-width: var(--icon-stroke);
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+a[href], button, summary, select, label[for] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

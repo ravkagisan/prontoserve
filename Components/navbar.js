@@ -147,10 +147,10 @@
 }
 
 .navbar.scrolled {
-    background-color: rgba(30, 58, 95, 0.55);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+    background-color: rgba(30, 30, 30, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.24);
 }
 
 .navbar-container {
@@ -266,25 +266,28 @@
 
 .nav-link {
     text-decoration: none;
-    font-size: 15px;
+    font-size: 0.875rem;
     font-weight: 500;
-    color: #fff;
+    letter-spacing: 0.01em;
+    color: #FFFFFF;
     padding: 8px 0;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, border-color 0.2s ease;
     cursor: pointer;
     background: none;
     border: none;
-    font-family: 'Inter', sans-serif;
+    border-bottom: 2px solid transparent;
+    font-family: 'Poppins', sans-serif;
     white-space: nowrap;
 }
 
 .nav-link:hover,
 .nav-link.active {
-    color: var(--brand-teal);
+    color: #FFFFFF;
     font-weight: 600;
+    border-bottom-color: var(--brand-primary);
 }
 
 .nav-link .chevron {
@@ -350,7 +353,7 @@
     display: flex;
     position: fixed;
     inset: 0;
-    background-color: rgba(30, 58, 95, 0.97);
+    background-color: rgba(30, 30, 30, 0.98);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     z-index: 1050;
@@ -461,7 +464,7 @@
     text-decoration: none;
     background: none;
     border: none;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     cursor: pointer;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     transition: color 0.2s ease;
@@ -469,7 +472,7 @@
 
 .mobile-nav-link:hover,
 .mobile-nav-link.active {
-    color: var(--brand-teal);
+    color: var(--brand-primary);
 }
 
 .mobile-nav-link .chevron {

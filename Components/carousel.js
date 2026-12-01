@@ -300,7 +300,7 @@
 
   .carousel-dot.active {
     width: 32px;
-    background-color: var(--brand-teal, #8DBCC2);
+    background-color: var(--brand-primary, #DC2626);
   }
 
   .cards-carousel-section {
@@ -325,7 +325,7 @@
   .cards-carousel-h1 {
     font-size: clamp(24px, 3.5vw, 36px);
     font-weight: 700;
-    color: var(--brand-primary, #1E3A5F);
+    color: var(--text-primary, #111827);
     margin: 0 0 var(--space-8, 8px) 0;
   }
 
@@ -381,7 +381,7 @@
     width: 40%;
     position: relative;
     overflow: hidden;
-    background-color: var(--bg-soft, #EBF1F5);
+    background-color: var(--bg-soft, #F3F4F6);
   }
 
   .carousel-card-img {
