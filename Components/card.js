@@ -162,26 +162,21 @@
         var subtitleText = truthy(subtitle) ? subtitle : description;
         var imgTag = '<img src="' + escapeHtml(image) + '" alt="' + escapeHtml(title) + '" class="card-img">';
 
-        if (variant === 'team' && href) {
-            var spanDots;
-            if (hasSocial) {
-                spanDots = socialLinks.map(function (item) {
-                    return '<span class="social-dot" aria-hidden="true">' + (truthy(item.icon) ? item.icon : '') + '</span>';
-                }).join('');
-            } else {
-                spanDots = '<span class="social-dot"></span><span class="social-dot"></span><span class="social-dot"></span>';
-            }
+        var arrowIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+        var portraitImg = '<img src="' + escapeHtml(image) + '" alt="' + escapeHtml(title) + '" class="card-img card-img-portrait">';
+        var teamOverlay = '' +
+            '<div class="card-team-scrim">' +
+            '<div class="card-team-overlay-inner">' +
+            '<span class="card-team-role">' + escapeHtml(subtitleText) + '</span>' +
+            '<h3 class="card-team-name">' + escapeHtml(title) + '</h3>' +
+            (href ? '<span class="card-team-cta">Lihat Profil ' + arrowIcon + '</span>' : '') +
+            '</div>' +
+            '</div>';
 
+        if (variant === 'team' && href) {
             return '' +
                 '<a href="' + escapeHtml(href) + '" class="' + cardClasses + '" ' + idAttr + ' ' + attributes + '>' +
-                '<div class="card-inner card-inner-team">' +
-                '<div class="card-img-portrait-wrap">' + imgTag + '</div>' +
-                '<div class="card-body card-body-center">' +
-                '<h3 class="card-title">' + escapeHtml(title) + '</h3>' +
-                '<p class="card-subtitle">' + escapeHtml(subtitleText) + '</p>' +
-                '<div class="card-social-dots">' + spanDots + '</div>' +
-                '</div>' +
-                '</div>' +
+                portraitImg + teamOverlay +
                 '</a>';
         }
 
@@ -233,24 +228,7 @@
                 '</div>' +
                 '</div>';
         } else if (variant === 'team') {
-            var linkDots;
-            if (hasSocial) {
-                linkDots = socialLinks.map(function (item) {
-                    return '<a href="' + escapeHtml(pick(item.url, '#')) + '" class="social-dot" aria-label="Social Link">' + (truthy(item.icon) ? item.icon : '') + '</a>';
-                }).join('');
-            } else {
-                linkDots = '<span class="social-dot"></span><span class="social-dot"></span><span class="social-dot"></span>';
-            }
-
-            inner = '' +
-                '<div class="card-inner card-inner-team">' +
-                '<div class="card-img-portrait-wrap">' + imgTag + '</div>' +
-                '<div class="card-body card-body-center">' +
-                '<h3 class="card-title">' + escapeHtml(title) + '</h3>' +
-                '<p class="card-subtitle">' + escapeHtml(subtitleText) + '</p>' +
-                '<div class="card-social-dots">' + linkDots + '</div>' +
-                '</div>' +
-                '</div>';
+            inner = portraitImg + teamOverlay;
         } else {
             var serviceBtn = buildButton(buttonConfig, {
                 variant: 'primary',
@@ -485,60 +463,102 @@
     padding-top: var(--space-16);
 }
 
-.card-inner-team {
-    padding: var(--space-16);
-    text-align: center;
-    align-items: center;
-}
-
-.card-img-portrait-wrap {
+.card-team {
+    position: relative;
+    display: block;
     width: 100%;
-    aspect-ratio: 1 / 1.12;
-    border-radius: var(--radius-input);
+    aspect-ratio: 3 / 4;
+    border-radius: 14px;
     overflow: hidden;
-    background-color: var(--bg-soft);
-    margin-bottom: var(--space-16);
-    flex-shrink: 0;
-}
-
-.card-body-center {
-    align-items: center;
-    text-align: center;
-    width: 100%;
-}
-
-.card-team .card-title {
-    margin-bottom: 4px;
-    font-size: 17px;
-}
-
-.card-team .card-subtitle {
-    margin-bottom: var(--space-16);
-}
-
-.card-social-dots {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-8);
-    margin-top: auto;
-}
-
-.social-dot {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
+    border: 1px solid var(--border-default);
     background-color: var(--bg-dark);
+    padding: 0;
+    transition: border-color 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-team:hover,
+.card-team:focus-visible,
+.card-team:focus-within {
+    border-color: var(--brand-primary);
+    box-shadow: 0 14px 32px rgba(17, 24, 39, 0.14);
+}
+
+.card-img-portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 450ms ease;
+}
+
+.card-team:hover .card-img-portrait,
+.card-team:focus-visible .card-img-portrait,
+.card-team:focus-within .card-img-portrait {
+    transform: scale(1.04);
+}
+
+.card-team-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(30, 30, 30, 0.95) 0%, rgba(30, 30, 30, 0.72) 55%, rgba(30, 30, 30, 0) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-team:hover .card-team-scrim,
+.card-team:focus-visible .card-team-scrim,
+.card-team:focus-within .card-team-scrim {
+    opacity: 1;
+}
+
+.card-team-overlay-inner {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    transform: translateY(10px);
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-team:hover .card-team-overlay-inner,
+.card-team:focus-visible .card-team-overlay-inner,
+.card-team:focus-within .card-team-overlay-inner {
+    transform: translateY(0);
+}
+
+.card-team-role {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-primary);
+    line-height: 1.3;
+}
+
+.card-team-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text-on-dark);
+    line-height: 1.3;
+    margin: 0;
+}
+
+.card-team-cta {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.social-dot:hover {
-    background-color: var(--brand-primary);
-    transform: scale(1.15);
+    gap: 6px;
+    margin-top: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: var(--text-on-dark);
 }
 `;
 
