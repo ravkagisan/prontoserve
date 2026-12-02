@@ -1,560 +1,457 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <title>jtinova - Tentang Kami</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Kami - JTI NOVA</title>
+  <script>
+    (function () {
+      var path = (window.location.pathname || "").replace(/\\/g, "/");
+      var matches = path.match(/^(.*?)\/(Pages|api|Components)/);
+      var base = (matches && matches[1]) ? matches[1] : "../..";
+      window.base_url = base;
+      window.current_page = "tentang-kami";
+      document.write('<link rel="stylesheet" href="' + base + '/Style/style.css">');
+    })();
+  </script>
+  <script src="../../Components/button.js"></script>
+  <style>
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow-x: clip; background-color: var(--bg-white); margin: 0; }
+    img { max-width: 100%; }
 
-    <script>
-      (function () {
-        var path = (window.location.pathname || "").replace(/\\/g, "/");
-        var matches = path.match(/^(.*?)\/(Pages|api|Components)/);
-        var base = "";
+    .tk-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-primary);
+      margin-bottom: 16px;
+    }
+    .tk-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background-color: var(--brand-primary);
+    }
 
-        if (matches && matches[1]) {
-          base = matches[1];
-        } else if (/\/Pages\/[^/]+\//.test(path)) {
-          base = "../..";
-        } else {
-          var idx = path.lastIndexOf("/");
-          base = idx > 0 ? path.substring(0, idx) : "";
-          base = base.replace(/[\/\\]+$/, "");
-          if (base === "/" || base === "\\") base = "";
-        }
+    .tk-section {
+      padding: 88px 0;
+      background-color: var(--bg-white);
+    }
+    .tk-section--bordered {
+      border-top: 1px solid var(--border-default);
+      border-bottom: 1px solid var(--border-default);
+    }
+    .tk-h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin: 0 0 16px;
+    }
+    .tk-lead {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 65ch;
+      margin: 0 0 16px;
+    }
 
-        window.base_url = base;
-        window.current_page = "tentang-kami";
-        var cssHref = (base ? base : "../..") + "/Style/style.css";
-        document.write('<link rel="stylesheet" href="' + cssHref + '">');
-      })();
-    </script>
-    <script src="../../Components/button.js"></script>
+    .tk-narrative {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .tk-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .tk-highlight {
+      border-left: 3px solid var(--brand-primary);
+      padding-left: 14px;
+    }
+    .tk-highlight__title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 4px;
+    }
+    .tk-highlight__text {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .tk-photo-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-white);
+    }
+    .tk-photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .tk-photo-card__caption {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border-default);
+      font-size: 0.825rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-white);
+    }
 
-    <style>
-      html { -webkit-text-size-adjust: 100%; }
-      body { overflow-x: clip; }
-      img { max-width: 100%; }
+    .tk-pillars {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .tk-pillars__sticky {
+      position: sticky;
+      top: 104px;
+    }
+    .tk-spec-list {
+      border-top: 1px solid var(--border-default);
+    }
+    .tk-spec-row {
+      display: grid;
+      grid-template-columns: 44px 48px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border-default);
+    }
+    .tk-spec-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-primary);
+      background-color: var(--bg-white);
+    }
+    .tk-spec-icon svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tk-spec-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      font-variant-numeric: tabular-nums;
+      padding-top: 8px;
+    }
+    .tk-spec-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 6px;
+    }
+    .tk-spec-desc {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin: 0;
+      max-width: 60ch;
+    }
 
-      @media (prefers-reduced-motion: no-preference) {
-        html { scroll-behavior: smooth; }
-      }
+    .tk-track-head {
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+    .tk-track-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .tk-track-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-default);
+      border-left: 3px solid var(--brand-primary);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .tk-track-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--brand-primary);
+    }
+    .tk-track-card__meta {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .tk-track-card__title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .tk-track-card__desc {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .tk-track-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tk-track-card__tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+      border-radius: 6px;
+      padding: 4px 10px;
+      background-color: var(--bg-white);
+    }
 
-      .section {
-        padding-top: var(--space-80);
-        padding-bottom: var(--space-80);
-      }
-      .section--soft { background-color: var(--bg-surface); }
-      #tentangkami { scroll-margin-top: 80px; }
+    #projectMarqueeContainer,
+    #mitraMarqueeContainer {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
 
-      .section__head {
-        text-align: center;
-        margin-bottom: var(--space-48);
+    @media (max-width: 1024px) {
+      .tk-narrative,
+      .tk-pillars {
+        grid-template-columns: 1fr;
+        gap: 36px;
       }
-      .section__title {
-        margin: 0;
-        color: var(--text-primary);
-        text-align: center;
-      }
-      .section__subtitle {
-        margin: var(--space-8) 0 0;
-        font-size: 14px;
-        color: var(--text-secondary);
-      }
+      .tk-pillars__sticky { position: static; }
+    }
+    @media (max-width: 768px) {
+      .tk-section { padding: 56px 0; }
+      .tk-highlights,
+      .tk-track-grid { grid-template-columns: 1fr; }
+      .tk-spec-row { grid-template-columns: 40px 1fr; }
+      .tk-spec-num { grid-column: 2; padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    window.navbar_autorender = false;
+    window.carousel_autorender = false;
+    window.footer_autorender = false;
+  </script>
+  <div id="navbar-container"></div>
+  <div id="carousel-container"></div>
 
-      .about {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-        gap: var(--space-48);
-      }
-      .about__eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: var(--space-8);
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--brand-primary);
-      }
-      .about__eyebrow::before {
-        content: "";
-        display: inline-block;
-        width: 20px;
-        height: 2px;
-        background-color: var(--brand-primary);
-      }
-      .about__title {
-        margin: 0 0 var(--space-16);
-        color: var(--text-primary);
-      }
-      .about__text {
-        margin: 0 0 var(--space-16);
-        font-size: 15px;
-        line-height: 1.65;
-        color: var(--text-secondary);
-        max-width: 65ch;
-      }
-      .about__tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: var(--space-16);
-      }
-      .about__tag {
-        padding: 6px 12px;
-        font-size: 12px;
-        font-weight: 600;
-        border-radius: 999px;
-        background-color: var(--bg-surface);
-        border: 1px solid var(--border-default);
-        color: var(--text-primary);
-      }
-      .about__image {
-        width: 100%;
-        height: 320px;
-        object-fit: cover;
-        display: block;
-        border-radius: var(--radius-card);
-        background-color: var(--bg-gray);
-        transition: opacity 0.5s ease, transform 0.35s ease, box-shadow 0.35s ease;
-      }
-
-      .adv-grid,
-      .stat-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: var(--space-24);
-      }
-      .adv-card {
-        padding: var(--space-24);
-        border: 1px solid var(--border-default);
-        box-shadow: none;
-        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      }
-      .adv-card__icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        margin-bottom: var(--space-16);
-        border-radius: 50%;
-        background-color: var(--bg-soft);
-        color: var(--brand-primary);
-      }
-      .adv-card__icon svg {
-        width: var(--icon-size-min);
-        height: var(--icon-size-min);
-        fill: none;
-        stroke: currentColor;
-      }
-      .adv-card__title {
-        margin: 0 0 var(--space-8);
-        color: var(--brand-primary);
-      }
-      .adv-card__text {
-        margin: 0;
-        font-size: 14px;
-        line-height: 1.5;
-        color: var(--text-secondary);
-      }
-    
-      .stat-card {
-        padding: var(--space-24);
-        text-align: center;
-      }
-      .stat-card__value {
-        margin: 0 0 var(--space-8);
-        font-size: 32px;
-        font-weight: 700;
-        color: var(--brand-primary);
-        font-variant-numeric: tabular-nums;
-      }
-      .stat-card__label {
-        margin: 0;
-        font-size: 14px;
-        color: var(--text-secondary);
-      }
-
-      img[data-src] { opacity: 0; }
-      img[data-src].is-loaded,
-      img[data-src].is-error { opacity: 1; }
-
-      .js-reveal { opacity: 0; }
-      .js-reveal.is-visible {
-        opacity: 1;
-        animation: reveal-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards;
-      }
-      @keyframes reveal-up {
-        from {
-          opacity: 0;
-          transform: translateY(16px);
-        }
-      }
-
-      .to-top {
-        position: fixed;
-        right: 20px;
-        bottom: 20px;
-        z-index: 50;
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        border: 0;
-        border-radius: 50%;
-        background-color: var(--brand-primary);
-        color: #fff;
-        cursor: pointer;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-        opacity: 0;
-        transform: translateY(12px);
-        pointer-events: none;
-        transition: opacity 0.25s ease, transform 0.25s ease;
-      }
-      .to-top.is-shown {
-        opacity: 1;
-        transform: none;
-        pointer-events: auto;
-      }
-      .to-top svg {
-        width: 20px;
-        height: 20px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-      }
-
-      @media (hover: hover) {
-        .about__image:hover {
-          transform: scale(1.02);
-          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-        }
-        .adv-card:hover {
-          transform: translateY(-4px);
-          border-color: var(--brand-primary);
-          box-shadow: 0 10px 24px rgba(17, 24, 39, 0.06);
-        }
-      }
-
-      .to-top:focus-visible {
-        outline: 2px solid var(--brand-primary);
-        outline-offset: 3px;
-      }
-
-      .about > *,
-      .adv-card,
-      .stat-card { min-width: 0; }
-
-      .section__title,
-      .about__title,
-      .adv-card__title { overflow-wrap: anywhere; }
-
-      .adv-card__text,
-      .about__text { overflow-wrap: break-word; }
-
-      @media (max-width: 1024px) {
-        .section {
-          padding-top: 64px;
-          padding-bottom: 64px;
-        }
-        .section__head { margin-bottom: 36px; }
-        .about { gap: 32px; }
-        .about__image { height: 280px; }
-        .adv-grid,
-        .stat-grid { grid-template-columns: repeat(2, 1fr); }
-      }
-
-      @media (max-width: 768px) {
-        .section {
-          padding-top: var(--space-48);
-          padding-bottom: var(--space-48);
-        }
-        .section__head { margin-bottom: 28px; }
-        .section__title { font-size: 26px; }
-        .about {
-          grid-template-columns: 1fr;
-          gap: 24px;
-        }
-        .about__image { height: 240px; }
-        .adv-card,
-        .stat-card { padding: 20px; }
-        .to-top {
-          right: 16px;
-          bottom: 16px;
-        }
-      }
-
-      @media (max-width: 480px) {
-        .section {
-          padding-top: 40px;
-          padding-bottom: 40px;
-        }
-        .section__title { font-size: 24px; }
-        .about__image { height: 200px; }
-        .adv-grid { grid-template-columns: 1fr; }
-        .stat-grid {
-          grid-template-columns: repeat(2, 1fr);
-          gap: var(--space-16);
-        }
-        .stat-card { padding: 16px 12px; }
-        .stat-card__value { font-size: 28px; }
-      }
-
-      @media (max-width: 360px) {
-        .stat-grid { grid-template-columns: 1fr; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .adv-card,
-        .about__image,
-        .to-top { transition: none; }
-      }
-    </style>
-  </head>
-
-  <body>
-    <script src="../../Components/navbar.js"></script>
-
-    <script>
-      (function () {
-        var contactUrl = window.base_url + "/Pages/HubungiKami/index.html";
-
-        window.carousel_slides = [
-          {
-            id: 1,
-            kicker: "PROFIL TEACHING FACTORY JTI POLIJE",
-            title: "Tentang JTI NOVA\nProfil & Visi Kami",
-            description: "Mengenal lebih dekat unit Teaching Factory Jurusan Teknologi Informasi Politeknik Negeri Jember yang menjembatani pendidikan vokasi dengan kebutuhan industri.",
-            buttons: [
-              { text: "Lihat Tentang Kami", link: "#tentangkami", variant: "primary" },
-              { text: "Hubungi Kami", link: contactUrl, variant: "outline-white" },
-            ],
-          },
-        ];
-      })();
-    </script>
-    <script src="../../Components/carousel.js"></script>
-
-    <section class="section" id="tentangkami">
-      <div class="container about">
-        <img class="about__image" data-src="/Assets/images/foto-tentang-kami.webp" alt="Siapa Kami" decoding="async" />
+  <section class="tk-section" id="siapa-kami" aria-labelledby="siapa-ttl">
+    <div class="site-container">
+      <div class="tk-narrative">
         <div>
-          <span class="about__eyebrow">TEACHING FACTORY</span>
-          <h2 class="heading-3 about__title">Siapa Kami</h2>
-          <p class="about__text">
-            Teaching Factory (TEFA) merupakan sarana unggulan yang di miliki
-            Politeknik untuk mewujudkan sistem pembelajaran vokasi berbasis
-            kompetensi, disiplin, terampil, dan mandiri. Tefa memiliki konsep
-            pembelajaran vokasi berbasis produksi atau jasa yang mengacu kepada
-            standar dan prosedur yang berlaku di industri.
+          <span class="tk-kicker">Profil Teaching Factory</span>
+          <h2 class="tk-h2" id="siapa-ttl">Menjembatani Pembelajaran Vokasi dan Standar Produksi Industri</h2>
+          <p class="tk-lead">
+            Teaching Factory (TEFA) merupakan sarana unggulan Politeknik Negeri Jember untuk mewujudkan sistem pembelajaran berbasis kompetensi, disiplin, terampil, dan mandiri.
           </p>
-          <div class="about__tags">
-            <span class="about__tag">Berbasis Industri</span>
-            <span class="about__tag">Pembelajaran Praktik</span>
-            <span class="about__tag">Siap Kerja</span>
+          <p class="tk-lead">
+            TEFA JTI Innovation menerapkan model produksi dan layanan jasa teknologi informasi yang mengacu pada standar serta prosedur kerja industri, dengan keterlibatan langsung dosen, praktisi, dan mahasiswa.
+          </p>
+          <div class="tk-highlights">
+            <div class="tk-highlight">
+              <h3 class="tk-highlight__title">Berbasis Industri</h3>
+              <p class="tk-highlight__text">Prosedur pengembangan mengikuti standar kebutuhan mitra.</p>
+            </div>
+            <div class="tk-highlight">
+              <h3 class="tk-highlight__title">Pembelajaran Praktik</h3>
+              <p class="tk-highlight__text">Mahasiswa terlibat langsung dalam proyek produksi nyata.</p>
+            </div>
+            <div class="tk-highlight">
+              <h3 class="tk-highlight__title">Siap Kerja</h3>
+              <p class="tk-highlight__text">Membentuk talenta vokasi yang teruji di lingkungan kerja.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tk-photo-card">
+          <img src="../../Assets/images/foto-tentang-kami.webp" alt="Tim TEFA JTI NOVA Politeknik Negeri Jember" width="800" height="600" loading="lazy" />
+          <div class="tk-photo-card__caption">Unit Produksi &amp; Riset Terapan | Politeknik Negeri Jember</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="projectMarqueeContainer"></div>
+  <section class="tk-section tk-section--bordered" aria-labelledby="pilar-ttl">
+    <div class="site-container">
+      <div class="tk-pillars">
+        <div class="tk-pillars__sticky">
+          <span class="tk-kicker">Pilar Operasional</span>
+          <h2 class="tk-h2" id="pilar-ttl">Keunggulan &amp; Pilar Operasional</h2>
+          <p class="tk-lead">
+            Empat pilar utama yang menjadi fondasi pelaksanaan layanan jasa, kemitraan, pengembangan produk, serta riset terapan di TEFA JTI NOVA.
+          </p>
+        </div>
+        <div class="tk-spec-list">
+          <div class="tk-spec-row">
+            <span class="tk-spec-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            <span class="tk-spec-num">01</span>
+            <div>
+              <h3 class="tk-spec-title">Layanan</h3>
+              <p class="tk-spec-desc">Menyediakan konsultasi teknologi informasi, pengembangan sistem informasi, aplikasi mobile, serta pelatihan vokasi bagi instansi dan industri.</p>
+            </div>
+          </div>
+          <div class="tk-spec-row">
+            <span class="tk-spec-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="tk-spec-num">02</span>
+            <div>
+              <h3 class="tk-spec-title">Mitra</h3>
+              <p class="tk-spec-desc">Membangun kolaborasi aktif bersama Dinas Pendidikan Kab. Jember, DWP, SD Al-Furqan, Yayasan Nurul Chotib, dan Esolusindo.</p>
+            </div>
+          </div>
+          <div class="tk-spec-row">
+            <span class="tk-spec-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </span>
+            <span class="tk-spec-num">03</span>
+            <div>
+              <h3 class="tk-spec-title">Produk</h3>
+              <p class="tk-spec-desc">Menghasilkan produk digital yang diimplementasikan secara nyata seperti Snavdav, Dikantin Polije, CDC Polije, dan sistem kasir TEFA.</p>
+            </div>
+          </div>
+          <div class="tk-spec-row">
+            <span class="tk-spec-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+            <span class="tk-spec-num">04</span>
+            <div>
+              <h3 class="tk-spec-title">Penelitian dan Pengembangan</h3>
+              <p class="tk-spec-desc">Mendukung proyek riset terapan IoT, sistem cerdas, dan inovasi perangkat lunak yang dapat langsung diterapkan di lingkungan kerja.</p>
+            </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section__head">
-          <h2 class="heading-2 section__title">Keunggulan Kami</h2>
-          <p class="section__subtitle">Alasan mitra dan peserta memilih JTI NOVA</p>
-        </div>
-        <div class="adv-grid">
-          <article class="card adv-card">
-            <span class="adv-card__icon">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="7" width="18" height="13" rx="2" />
-                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                <path d="M3 12h18" />
-              </svg>
-            </span>
-            <h3 class="label adv-card__title">Layanan</h3>
-            <p class="adv-card__text">
-              Teaching Factory JTI Innovation menyediakan berbagai layanan
-              pelatihan dan konsultasi berbasis produksi atau jasa. Kami
-              menawarkan pelatihan praktis yang sesuai dengan standar industri
-              untuk meningkatkan kompetensi dan keterampilan peserta dalam
-              berbagai bidang teknologi dan inovasi.
-            </p>
-          </article>
-          <article class="card adv-card">
-            <span class="adv-card__icon">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="9" cy="8" r="3.5" />
-                <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
-                <path d="M16 11a3 3 0 0 0 0 6" />
-                <path d="M18.5 19a4.5 4.5 0 0 0-2.5-4" />
-              </svg>
-            </span>
-            <h3 class="label adv-card__title">Mitra</h3>
-            <p class="adv-card__text">
-              Kami bermitra dengan berbagai perusahaan terkemuka di industri
-              untuk memastikan bahwa program pembelajaran dan pelatihan kami
-              relevan dengan kebutuhan pasar. Kolaborasi dengan mitra industri
-              ini juga memberikan kesempatan bagi peserta untuk mendapatkan
-              pengalaman nyata dan jaringan profesional yang kuat.
-            </p>
-          </article>
-          <article class="card adv-card">
-            <span class="adv-card__icon">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
-                <path d="M12 12l8-4.5" />
-                <path d="M12 12v9" />
-                <path d="M12 12L4 7.5" />
-              </svg>
-            </span>
-            <h3 class="label adv-card__title">Produk</h3>
-            <p class="adv-card__text">
-              Teaching Factory JTI Innovation memproduksi berbagai produk
-              teknologi dan inovasi yang dikembangkan oleh para mahasiswa dan
-              dosen. Produk-produk ini dibuat dengan standar industri tinggi dan
-              dapat digunakan oleh perusahaan atau individu yang membutuhkan
-              solusi teknologi terkini.
-            </p>
-          </article>
-          <article class="card adv-card">
-            <span class="adv-card__icon">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 18h6" />
-                <path d="M10 21h4" />
-                <path d="M12 3a6 6 0 0 0-3.6 10.8c.9.7 1.6 1.7 1.8 2.7h3.6c.2-1 .9-2 1.8-2.7A6 6 0 0 0 12 3z" />
-              </svg>
-            </span>
-            <h3 class="label adv-card__title">Penelitian dan Pengembangan</h3>
-            <p class="adv-card__text">
-              Kami berfokus pada penelitian dan pengembangan di bidang teknologi
-              dan inovasi. Teaching Factory JTI Innovation mendukung
-              proyek-proyek penelitian yang bertujuan untuk menghasilkan solusi
-              inovatif yang dapat diterapkan di industri, serta menyediakan
-              fasilitas dan sumber daya untuk mendorong kreativitas dan penemuan
-              baru.
-            </p>
-          </article>
-        </div>
+  <section class="tk-section" aria-labelledby="rekam-ttl">
+    <div class="site-container">
+      <div class="tk-track-head">
+        <span class="tk-kicker">Rekam Jejak &amp; Mitra</span>
+        <h2 class="tk-h2" id="rekam-ttl">Deliverables &amp; Kolaborasi Institusi</h2>
+        <p class="tk-lead">Implementasi nyata bersama unit Politeknik Negeri Jember dan mitra eksternal.</p>
       </div>
-    </section>
-
-    <section class="section section--soft">
-      <div class="container">
-        <div class="section__head">
-          <h2 class="heading-2 section__title">Rekam Jejak &amp; Deliverables</h2>
-          <p class="section__subtitle">Implementasi nyata bersama unit Politeknik Negeri Jember dan mitra eksternal.</p>
-        </div>
-        <div class="stat-grid">
-          <div class="card stat-card" style="text-align:left; border-top:3px solid var(--brand-primary);">
-            <p class="caption tabular-nums" style="color:var(--brand-primary); font-weight:600; margin:0 0 6px;">2024 | Kampus Polije</p>
-            <h3 class="heading-3" style="margin:0 0 8px; color:var(--text-primary);">Snavdav &amp; Dikantin</h3>
-            <p class="stat-card__label" style="margin:0;">Pengembangan sistem layanan dan operasional digital di lingkungan Politeknik Negeri Jember.</p>
+      <div class="tk-track-grid">
+        <article class="tk-track-card">
+          <span class="tk-track-card__meta">2024 | Kampus Polije</span>
+          <h3 class="tk-track-card__title">Snavdav &amp; Dikantin</h3>
+          <p class="tk-track-card__desc">Pengembangan sistem layanan dan operasional digital di lingkungan Politeknik Negeri Jember.</p>
+          <div class="tk-track-card__tags">
+            <span class="tk-track-card__tag">Web App</span>
+            <span class="tk-track-card__tag">Operasional Kampus</span>
           </div>
-          <div class="card stat-card" style="text-align:left; border-top:3px solid var(--brand-primary);">
-            <p class="caption tabular-nums" style="color:var(--brand-primary); font-weight:600; margin:0 0 6px;">Unit Bisnis &amp; Karier</p>
-            <h3 class="heading-3" style="margin:0 0 8px; color:var(--text-primary);">CDC &amp; Kopi Polije</h3>
-            <p class="stat-card__label" style="margin:0;">Platform pusat informasi karier mahasiswa serta sistem pendukung unit usaha TEFA.</p>
+        </article>
+        <article class="tk-track-card">
+          <span class="tk-track-card__meta">Unit Bisnis &amp; Karier</span>
+          <h3 class="tk-track-card__title">CDC &amp; Kopi Polije</h3>
+          <p class="tk-track-card__desc">Platform pusat informasi karier mahasiswa serta sistem pendukung unit usaha TEFA.</p>
+          <div class="tk-track-card__tags">
+            <span class="tk-track-card__tag">Portal Karier</span>
+            <span class="tk-track-card__tag">Unit Usaha TEFA</span>
           </div>
-          <div class="card stat-card" style="text-align:left; border-top:3px solid var(--brand-primary);">
-            <p class="caption tabular-nums" style="color:var(--brand-primary); font-weight:600; margin:0 0 6px;">5 Mitra Aktif</p>
-            <h3 class="heading-3" style="margin:0 0 8px; color:var(--text-primary);">Instansi &amp; Industri</h3>
-            <p class="stat-card__label" style="margin:0;">Dinas Pendidikan Kab. Jember, DWP, SD Al-Furqan, Yayasan Nurul Chotib, dan Esolusindo.</p>
+        </article>
+        <article class="tk-track-card">
+          <span class="tk-track-card__meta">5 Mitra Aktif</span>
+          <h3 class="tk-track-card__title">Instansi &amp; Industri</h3>
+          <p class="tk-track-card__desc">Dinas Pendidikan Kab. Jember, DWP, SD Al-Furqan, Yayasan Nurul Chotib, dan Esolusindo.</p>
+          <div class="tk-track-card__tags">
+            <span class="tk-track-card__tag">Pemerintahan</span>
+            <span class="tk-track-card__tag">Pendidikan</span>
+            <span class="tk-track-card__tag">Industri</span>
           </div>
-          <div class="card stat-card" style="text-align:left; border-top:3px solid var(--brand-primary);">
-            <p class="caption tabular-nums" style="color:var(--brand-primary); font-weight:600; margin:0 0 6px;">Batch Juni-Juli 2025</p>
-            <h3 class="heading-3" style="margin:0 0 8px; color:var(--text-primary);">Coding Camp JTI</h3>
-            <p class="stat-card__label" style="margin:0;">Program pelatihan Scratch dan Arduino di Lab Komputer JTI dengan sertifikat kompetensi.</p>
+        </article>
+        <article class="tk-track-card">
+          <span class="tk-track-card__meta">Batch Juni-Juli 2025</span>
+          <h3 class="tk-track-card__title">Coding Camp JTI</h3>
+          <p class="tk-track-card__desc">Program pelatihan Scratch dan Arduino di Lab Komputer JTI dengan sertifikat kompetensi.</p>
+          <div class="tk-track-card__tags">
+            <span class="tk-track-card__tag">Scratch</span>
+            <span class="tk-track-card__tag">Arduino</span>
+            <span class="tk-track-card__tag">Lab JTI Polije</span>
           </div>
-        </div>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
+  <div id="mitraMarqueeContainer"></div>
+  <script src="../../Components/album.js"></script>
 
-    <div id="projectMarqueeContainer"></div>
-    <div id="mitraMarqueeContainer"></div>
-    <script src="../../Components/album.js"></script>
+  <script>
+    window.cta_title = "Ingin berkolaborasi dengan JTI NOVA?";
+    window.cta_subtitle = "Sampaikan kebutuhan Anda dan tim kami akan segera menghubungi.";
+    window.cta_btn_text = "Hubungi Kami";
+    window.cta_btn_href = (window.base_url || "../..") + "/Pages/HubungiKami/index.html";
+    window.cta_variant = "dark";
+  </script>
+  <script src="../../Components/navbar.js"></script>
+  <script src="../../Components/carousel.js"></script>
+  <script src="../../Components/mitra.js"></script>
+  <script src="../../Components/ctacontainer.js"></script>
+  <script src="../../Components/footer.js"></script>
 
-    <button type="button" class="to-top" id="toTop" aria-label="Kembali ke atas">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6 15l6-6 6 6" />
-      </svg>
-    </button>
-
-    <script>
-      window.cta_title = "Ingin berkolaborasi dengan JTI NOVA?";
-      window.cta_subtitle = "Sampaikan kebutuhan Anda dan tim kami akan segera menghubungi.";
-      window.cta_btn_text = "Hubungi Kami";
-      window.cta_btn_href = (window.base_url || "../..") + "/Pages/HubungiKami/index.html";
-      window.cta_variant = "dark";
-    </script>
-    <script src="../../Components/mitra.js"></script>
-    <script src="../../Components/ctacontainer.js"></script>
-    <script src="../../Components/footer.js"></script>
-    
-    <script>
-      (function () {
-        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var canObserve = "IntersectionObserver" in window;
-
-        function setupImages() {
-          document.querySelectorAll("img[data-src]").forEach(function (img) {
-            img.addEventListener("load", function () { img.classList.add("is-loaded"); });
-            img.addEventListener("error", function () { img.classList.add("is-error"); });
-            img.src = window.base_url + img.getAttribute("data-src");
-            if (img.complete && img.naturalWidth) img.classList.add("is-loaded");
-          });
-        }
-
-        function setupReveal() {
-          if (!canObserve || reduceMotion) return;
-          var targets = document.querySelectorAll(".about > *, .section__head, .adv-card, .stat-card");
-
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (!e.isIntersecting) return;
-              e.target.classList.add("is-visible");
-              io.unobserve(e.target);
-            });
-          }, { threshold: 0.15 });
-
-          targets.forEach(function (el) {
-            var order = Array.prototype.indexOf.call(el.parentElement.children, el);
-            el.style.setProperty("--d", Math.min(order, 4) * 80 + "ms");
-            el.classList.add("js-reveal");
-            io.observe(el);
-          });
-        }
-
-        function setupBackToTop() {
-          var btn = document.getElementById("toTop");
-          if (!btn) return;
-          var ticking = false;
-
-          window.addEventListener("scroll", function () {
-            if (ticking) return;
-            ticking = true;
-            requestAnimationFrame(function () {
-              btn.classList.toggle("is-shown", window.scrollY > 600);
-              ticking = false;
-            });
-          }, { passive: true });
-
-          btn.addEventListener("click", function () {
-            window.scrollTo({ top: 0 });
-          });
-        }
-
-        setupImages();
-        setupReveal();
-        setupBackToTop();
-      })();
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.1.9/p5.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js"></script>
-  </body>
+  <script>
+    (function () {
+      var baseUrl = window.base_url || "../..";
+      var navEl = document.getElementById("navbar-container");
+      if (navEl && typeof window.mountNavbar === "function") {
+        window.mountNavbar(navEl, { current_page: "tentang-kami", base_url: baseUrl });
+      }
+      var carouselEl = document.getElementById("carousel-container");
+      if (carouselEl && typeof window.mountCarousel === "function") {
+        window.mountCarousel(carouselEl, {
+          carousel_type: "hero",
+          carousel_slides: [
+            {
+              id: 1,
+              kicker: "PROFIL & VISI KAMI",
+              title: "Tentang JTI NOVA",
+              description: "Teaching Factory Jurusan Teknologi Informasi Politeknik Negeri Jember yang mengintegrasikan pembelajaran vokasi dengan kebutuhan produksi sistem digital dan layanan teknologi industri.",
+              buttons: [
+                { text: "Lihat Profil Lengkap", link: "#siapa-kami", variant: "primary" },
+                { text: "Hubungi Kami", link: baseUrl + "/Pages/HubungiKami/index.html", variant: "outline-white" }
+              ]
+            }
+          ]
+        });
+      }
+      if (typeof window.mountFooter === "function") {
+        window.mountFooter(document.body, { current_page: "tentang-kami", base_url: baseUrl });
+      }
+    })();
+  </script>
+</body>
 </html>

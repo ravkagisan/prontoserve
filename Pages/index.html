@@ -45,7 +45,7 @@ img { max-width: 100%; }
 .rv4 { transition-delay: 0.24s; }
 
 .hs { padding: 80px 0; }
-.hs--surface { background-color: var(--bg-surface); border-top: 1px solid var(--border-default); border-bottom: 1px solid var(--border-default); }
+.hs--surface { background-color: var(--bg-white); border-top: 1px solid var(--border-default); border-bottom: 1px solid var(--border-default); }
 .hs__head {
     display: flex;
     align-items: flex-end;
@@ -322,7 +322,7 @@ img { max-width: 100%; }
 }
 
 .proyek-section {
-    background: var(--bg-surface);
+    background: var(--bg-white);
     padding: 80px 0;
     border-top: 1px solid var(--border-default);
     border-bottom: 1px solid var(--border-default);
@@ -430,7 +430,7 @@ img { max-width: 100%; }
     transition: background 0.2s;
 }
 .pel-row:last-child { border-bottom: none; }
-.pel-row:hover { background: var(--bg-surface); }
+.pel-row:hover { background: var(--bg-white); }
 .pel-row:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: -2px; }
 .pel-row__left { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; }
 .pel-row__judul {
@@ -696,11 +696,19 @@ img { max-width: 100%; }
     display: block;
 }
 
+.promo-section {
+    background-color: var(--bg-white);
+    margin-top: 6rem;
+    margin-bottom: 6rem;
+}
 .promo-strip {
     display: grid;
     grid-template-columns: 5fr 7fr;
-    min-height: 320px;
+    min-height: 340px;
     overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-white);
 }
 .promo-strip__img { overflow: hidden; min-height: 100%; }
 .promo-strip__img img {
@@ -712,14 +720,12 @@ img { max-width: 100%; }
 }
 .promo-strip:hover .promo-strip__img img { transform: scale(1.04); }
 .promo-strip__content {
-    background: var(--bg-surface);
-    padding: 56px 64px;
+    background: var(--bg-white);
+    padding: 56px 56px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 20px;
-    border-top: 1px solid var(--border-default);
-    border-bottom: 1px solid var(--border-default);
 }
 .promo-strip__big {
     font-size: clamp(1.75rem, 3.5vw, 3rem);
@@ -1227,20 +1233,24 @@ document.write('<script src="' + (window.base_url || '') + '/Components/mitra.js
     </div>
 </section>
 
-<div class="promo-strip" aria-label="Mulai proyek bersama JTI NOVA">
-    <div class="promo-strip__img">
-        <img src="../Assets/images/Foto-Carousel/foto4.webp" alt="Tim sedang mengerjakan proyek digital" width="900" height="600" loading="lazy">
-    </div>
-    <div class="promo-strip__content">
-        <h2 class="promo-strip__big reveal">Wujudkan<br><span>Proyek</span><br>Digital Anda</h2>
-        <p class="promo-strip__sub reveal rv1">
-            Tim JTI NOVA siap mendampingi dari tahap konsultasi hingga produk siap digunakan. Berbasis proyek nyata, bersama mahasiswa terlatih.
-        </p>
-        <div class="promo-strip__actions reveal rv2">
-            <script>placeButton({ text: 'Mulai Konsultasi', href: '/Pages/HubungiKami/index.html', variant: 'primary', size: 'md' });</script>
+<section class="promo-section" aria-label="Mulai proyek bersama JTI NOVA">
+    <div class="site-container">
+        <div class="promo-strip">
+            <div class="promo-strip__img">
+                <img src="../Assets/images/Foto-Carousel/foto4.webp" alt="Tim sedang mengerjakan proyek digital" width="900" height="600" loading="lazy">
+            </div>
+            <div class="promo-strip__content">
+                <h2 class="promo-strip__big reveal">Wujudkan<br><span>Proyek</span><br>Digital Anda</h2>
+                <p class="promo-strip__sub reveal rv1">
+                    Tim JTI NOVA siap mendampingi dari tahap konsultasi hingga produk siap digunakan. Berbasis proyek nyata, bersama mahasiswa terlatih.
+                </p>
+                <div class="promo-strip__actions reveal rv2">
+                    <script>placeButton({ text: 'Mulai Konsultasi', href: '/Pages/HubungiKami/index.html', variant: 'primary', size: 'md' });</script>
+                </div>
+            </div>
         </div>
     </div>
-</div>
+</section>
 
 <div id="mitraMarqueeContainer"></div>
 
