@@ -14,6 +14,16 @@
             .replace(/'/g, '&#039;');
     }
 
+    function toWhatsAppHref(phone) {
+        var digits = String(phone || '').replace(/\D/g, '');
+        return digits ? 'https://wa.me/' + digits : '#';
+    }
+
+    function toGmailHref(email) {
+        var clean = String(email || '').trim();
+        return clean ? 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(clean) : '#';
+    }
+
     function computeBaseUrl() {
         if (window.base_url !== undefined && window.base_url !== null) {
             return window.base_url;
@@ -42,8 +52,8 @@
 
     var defaultAlamat = 'Politeknik Negeri Jember, Jl. Mastrip, Sumbersari, Jember, Jawa Timur';
     var defaultTelepon = '+62 851-8300-2639';
-    var defaultEmail = ' jtinova@polije.ac.id';
-    var defaultTentang = 'Teaching Factory (TEFA) merupakan sarana unggulan yang di miliki Politeknik untuk mewujudkan sistem pembelajaran vokasi berbasis kompetensi, disiplin, terampil, dan mandiri. Tefa memiliki konsep pembelajaran vokasi berbasis produksi atau jasa yang mengacu kepada standar dan prosedur yang berlaku di industri.'
+    var defaultEmail = 'jtinova@polije.ac.id';
+    var defaultTentang = 'Teaching Factory (TEFA) merupakan sarana unggulan yang di miliki Politeknik untuk mewujudkan sistem pembelajaran vokasi berbasis kompetensi, disiplin, terampil, dan mandiri. Tefa memiliki konsep pembelajaran vokasi berbasis produksi atau jasa yang mengacu kepada standar dan prosedur yang berlaku di industri.';
 
     var defaultLinks = [
         { key: 'beranda', label: 'Beranda', href: '/Pages/index.html' },
@@ -86,6 +96,8 @@
         }).join('');
 
         var mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(alamat);
+        var waHref = toWhatsAppHref(telepon);
+        var gmailHref = toGmailHref(email);
 
         var socials = pick(options.socials, pick(window.footerSocials, defaultSocials));
         var socialIcons = { instagram: socialInstagram, tiktok: socialTiktok, youtube: socialYoutube };
@@ -101,7 +113,11 @@
             '<div class="footer-container">' +
             '<div class="site-footer__grid">' +
             '<div class="footer-col-brand">' +
+            '<div class="footer-brand-logos">' +
             '<img src="' + escapeHtml(base) + '/Assets/images/logo1.webp" alt="JTI NOVA" class="footer-logo-img">' +
+            '<img src="' + escapeHtml(base) + '/Assets/images/Logo-Footer/LOGOPOLIJE.webp" alt="Politeknik Negeri Jember" class="footer-logo-img">' +
+            '<img src="' + escapeHtml(base) + '/Assets/images/Logo-Footer/LOGOJTI.webp" alt="JTI NOVA" class="footer-logo-img">' +
+            '</div>' +
             '<p class="footer-address">' + escapeHtml(tentang) + '</p>' +
             '<div class="footer-socials">' + socialsHtml + '</div>' +
             '</div>' +
@@ -113,11 +129,11 @@
             '<p class="footer-section-title">Kontak</p>' +
             '<div class="footer-contact-item">' +
             '<span class="footer-contact-icon">' + iconPhone + '</span>' +
-            '<span class="footer-contact-text">' + escapeHtml(telepon) + '</span>' +
+            '<a href="' + escapeHtml(waHref) + '" class="footer-contact-text" target="_blank" rel="noopener noreferrer">' + escapeHtml(telepon) + '</a>' +
             '</div>' +
             '<div class="footer-contact-item">' +
             '<span class="footer-contact-icon">' + iconMail + '</span>' +
-            '<span class="footer-contact-text">' + escapeHtml(email) + '</span>' +
+            '<a href="' + escapeHtml(gmailHref) + '" class="footer-contact-text" target="_blank" rel="noopener noreferrer">' + escapeHtml(String(email).trim()) + '</a>' +
             '</div>' +
             '<div class="footer-contact-item">' +
             '<span class="footer-contact-icon">' + iconPin + '</span>' +
@@ -164,13 +180,18 @@
     align-items: start;
 }
 
+.footer-brand-logos {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
 .footer-logo-img {
     height: 60px;
     width: auto;
     object-fit: contain;
     display: block;
-    margin-bottom: 16px;
-    filter: brightness(0) invert(1);
 }
 
 .footer-address {
@@ -278,6 +299,7 @@
     color: var(--text-on-dark-muted);
     text-decoration: none;
     transition: color 0.2s ease;
+    word-break: break-word;
 }
 
 a.footer-contact-text:hover {
