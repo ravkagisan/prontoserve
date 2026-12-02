@@ -107,6 +107,7 @@
         });
 
         return '' +
+            '<div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>' +
             '<header class="navbar" id="mainNavbar" role="banner">' +
             '<div class="navbar-container">' +
             '<a href="' + escapeHtml(brandHref) + '" class="navbar-brand" aria-label="Nova JTI - Halaman Utama">' +
@@ -135,6 +136,18 @@
     var navbarCss = `
 @view-transition {
     navigation: auto;
+}
+
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background-color: var(--brand-primary);
+    z-index: 1300;
+    pointer-events: none;
+    transition: width 0.08s linear;
 }
 
 .navbar {
@@ -680,6 +693,25 @@
 
         window.addEventListener('scroll', setScrolled, { passive: true });
         setScrolled();
+
+        var progressBar = document.getElementById('scrollProgressBar');
+        if (progressBar) {
+            var progressTicking = false;
+            var updateProgress = function () {
+                var doc = document.documentElement;
+                var scrollTop = window.scrollY || doc.scrollTop || 0;
+                var maxScroll = (doc.scrollHeight || 0) - window.innerHeight;
+                var pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+                progressBar.style.width = pct + '%';
+                progressTicking = false;
+            };
+            window.addEventListener('scroll', function () {
+                if (progressTicking) return;
+                progressTicking = true;
+                requestAnimationFrame(updateProgress);
+            }, { passive: true });
+            updateProgress();
+        }
     }
 
     function mountNavbar(target, options, position) {
