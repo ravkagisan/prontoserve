@@ -1,700 +1,152 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Profil Instruktur - JTI NOVA</title>
-
-    <link rel="stylesheet" href="../../../../Style/style.css" />
-
-    <style>
-      html {
-        -webkit-text-size-adjust: 100%;
-      }
-      body {
-        margin: 0;
-        overflow-x: clip;
-      }
-
-      .at-profile {
-        padding-top: calc(var(--space-48) + var(--space-8));
-        padding-bottom: calc(var(--space-48) + var(--space-24));
-        background-color: var(--bg-white);
-        box-sizing: border-box;
-        width: 100%;
-      }
-
-      .at-profile__body {
-        transition: opacity 0.18s ease;
-      }
-      .at-profile__body.is-switching {
-        opacity: 0;
-      }
-
-      .at-profile__bar {
-        display: flex;
-        align-items: center;
-        margin-bottom: var(--space-24);
-      }
-
-      .at-profile__back {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--text-primary);
-        border-radius: 50%;
-        text-decoration: none;
-        transition: transform 0.2s ease;
-      }
-
-      .at-profile__back:hover {
-        transform: translateX(-3px);
-      }
-
-      .at-profile__back svg {
-        width: 44px;
-        height: 44px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      .at-profile__back:focus-visible {
-        outline: 2px solid var(--brand-primary);
-        outline-offset: 3px;
-      }
-
-      .at-switcher {
-        display: flex;
-        gap: 8px;
-        margin-bottom: var(--space-24);
-        padding-bottom: 4px;
-        overflow-x: auto;
-        scroll-snap-type: x proximity;
-      }
-
-      .at-switcher {
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-      }
-
-      .at-switcher::-webkit-scrollbar {
-        display: none;
-      }
-      
-      .at-switcher button {
-        flex: none;
-        scroll-snap-align: start;
-        padding: 8px 16px;
-        border: 1px solid var(--brand-primary);
-        border-radius: 999px;
-        background: transparent;
-        color: var(--brand-primary);
-        font: inherit;
-        font-size: 14px;
-        cursor: pointer;
-        transition:
-          background-color 0.2s,
-          color 0.2s;
-      }
-      .at-switcher button:hover {
-        background-color: var(--bg-soft);
-      }
-      .at-switcher button[aria-current="true"] {
-        background-color: var(--brand-primary);
-        color: var(--bg-white);
-      }
-
-      .at-switcher-wrap {
-        position: relative;
-      }
-
-      .at-switcher__arrow {
-        display: none;
-      }
-
-      @media (max-width: 768px) {
-        .at-switcher-wrap {
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          margin-bottom: var(--space-24);
-        }
-
-        .at-switcher-wrap .at-switcher {
-          flex: 1;
-          min-width: 0;
-          margin-bottom: 0;
-        }
-
-        .at-switcher__arrow {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-          width: 32px;
-          height: 32px;
-          padding: 0;
-          border: 1px solid var(--border-default, #cbd5e1);
-          border-radius: 50%;
-          background-color: var(--bg-white, #ffffff);
-          color: var(--brand-primary);
-          font-size: 18px;
-          line-height: 1;
-          cursor: pointer;
-          box-shadow: 0 2px 6px rgba(15, 41, 74, 0.08);
-          transition:
-            opacity 0.2s ease,
-            background-color 0.2s ease,
-            border-color 0.2s ease;
-        }
-
-        .at-switcher__arrow:hover {
-          background-color: var(--bg-soft);
-          border-color: var(--brand-primary);
-        }
-
-        .at-switcher__arrow:focus-visible {
-          outline: 2px solid var(--brand-primary);
-          outline-offset: 2px;
-        }
-
-        .at-switcher__arrow[hidden] {
-          display: none;
-        }
-      }
-
-      .at-notice {
-        margin: 0 0 var(--space-24);
-        padding: 12px 16px;
-        border-radius: var(--radius-card);
-        background-color: var(--bg-soft);
-        color: var(--text-secondary);
-        font-size: 14px;
-      }
-
-      .at-profile__grid {
-        display: grid;
-        grid-template-columns: 360px minmax(0, 1fr);
-        align-items: center;
-        gap: 60px;
-      }
-
-      .at-profile__photo {
-        position: relative;
-        width: 100%;
-        max-width: 360px;
-        aspect-ratio: 360 / 485;
-        overflow: hidden;
-        border-radius: var(--radius-card);
-        background-color: var(--bg-gray);
-        box-shadow: var(--shadow-card);
-      }
-      .at-profile__photo img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: opacity 0.3s ease;
-      }
-      .at-profile__photo.is-loading img {
-        opacity: 0;
-      }
-      .at-profile__photo.is-loading::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.55),
-          transparent
-        );
-        transform: translateX(-100%);
-        animation: at-shimmer 1.2s infinite;
-      }
-      @keyframes at-shimmer {
-        to {
-          transform: translateX(100%);
-        }
-      }
-
-      .at-detail {
-        margin: 0;
-        min-width: 0;
-        font-size: clamp(14px, 0.9rem + 0.4vw, 18px);
-        line-height: 1.6;
-        color: var(--text-primary);
-      }
-      .at-detail__row {
-        display: grid;
-        grid-template-columns: minmax(110px, 200px) minmax(0, 1fr);
-        gap: 4px 16px;
-        align-items: baseline;
-        padding: 10px 0;
-        border-bottom: 1px solid var(--bg-gray);
-      }
-      .at-detail dt {
-        font-weight: 700;
-        color: var(--brand-primary);
-      }
-      .at-detail dd {
-        margin: 0;
-        overflow-wrap: anywhere;
-      }
-      .at-detail a {
-        color: inherit;
-      }
-
-      .at-switcher button:focus-visible,
-      .at-detail a:focus-visible {
-        outline: 2px solid var(--brand-primary);
-        outline-offset: 2px;
-      }
-
-      @media (max-width: 1024px) {
-        .at-profile .container {
-          padding-inline: clamp(16px, 4vw, 40px);
-        }
-        .at-profile__grid {
-          grid-template-columns: 1fr;
-          gap: 40px;
-        }
-        .at-profile__photo {
-          margin: 0 auto;
-        }
-      }
-
-      @media (max-width: 480px) {
-        .at-detail__row {
-          grid-template-columns: 1fr;
-        }
-        .at-detail dt {
-          grid-column: 1 / -1;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .at-profile__body,
-        .at-profile__photo img,
-        .at-profile__back,
-        .at-switcher__arrow {
-          transition: none;
-        }
-        .at-profile__photo.is-loading::after {
-          animation: none;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <div id="navbar-container"></div>
-    <div id="carousel-container"></div>
-
-    <section class="at-profile" aria-label="Profil instruktur">
-      <div class="container">
-        <div class="at-profile__bar">
-          <a
-            class="at-profile__back"
-            id="instruktur-back-link"
-            href="../../index.html#instruktur"
-            aria-label="Kembali ke daftar instruktur"
-          >
-            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M16 12H8M12 8l-4 4 4 4" />
-            </svg>
-          </a>
-        </div>
-
-        <div class="at-switcher-wrap">
-          <button
-            type="button"
-            class="at-switcher__arrow at-switcher__arrow--prev"
-            id="switcher-prev"
-            aria-label="Geser daftar instruktur ke kiri"
-            hidden
-          >
-            &lsaquo;
-          </button>
-
-          <nav
-            class="at-switcher"
-            id="instruktur-switcher"
-            aria-label="Pilih instruktur"
-          ></nav>
-
-          <button
-            type="button"
-            class="at-switcher__arrow at-switcher__arrow--next"
-            id="switcher-next"
-            aria-label="Geser daftar instruktur ke kanan"
-            hidden
-          >
-            &rsaquo;
-          </button>
-        </div>
-
-        <p class="at-notice" id="instruktur-notice" role="status" hidden></p>
-
-        <div class="at-profile__body" id="instruktur-konten">
-          <div class="at-profile__grid">
-            <div class="at-profile__photo is-loading" id="instruktur-foto-wrap">
-              <img
-                id="instruktur-foto"
-                width="360"
-                height="485"
-                decoding="async"
-                alt=""
-              />
-            </div>
-            <dl class="at-detail" id="instruktur-detail"></dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div id="cta-container"></div>
-    <div id="footer-container"></div>
-
-    <script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Instruktur - JTI NOVA</title>
+  <script>
+    (function () {
+      var path = (window.location.pathname || "").replace(/\\/g, "/");
+      var matches = path.match(/^(.*?)\/(Pages|api|Components)/);
+      var base = (matches && matches[1]) ? matches[1] : "../../../..";
+      window.base_url = base;
       window.current_page = "pelatihan";
-      window.navbar_autorender = false;
-      window.carousel_autorender = false;
-      window.footer_autorender = false;
-    </script>
+      document.write('<link rel="stylesheet" href="' + base + '/Style/style.css">');
+      document.write('<link rel="stylesheet" href="' + base + '/Style/detail.css">');
+    })();
+  </script>
+  <script src="../../../../Components/button.js"></script>
+</head>
+<body>
+  <div id="navbar-container"></div>
 
-    <script src="../../../../Components/ctacontainer.js"></script>
-    <script src="../../../../Components/button.js"></script>
-    <script src="../../../../Components/carousel.js"></script>
-    <script src="../../../../Components/navbar.js"></script>
-    <script src="../../../../Components/footer.js"></script>
+  <section class="detail-hero" aria-labelledby="detail-title">
+    <div class="detail-hero__vanta" id="detailHeroVanta" aria-hidden="true"></div>
+    <div class="detail-hero__vignette" aria-hidden="true"></div>
+    <div class="site-container detail-hero__inner">
+      <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../index.html">Beranda</a>
+        <svg class="detail-breadcrumb__sep" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+        <a href="../../index.html">Pelatihan</a>
+        <svg class="detail-breadcrumb__sep" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+        <span class="detail-breadcrumb__current" id="breadcrumb-name">Detail Instruktur</span>
+      </nav>
+      <span class="detail-kicker">Profil Instruktur</span>
+      <h1 class="detail-hero__title" id="detail-title">Memuat Profil...</h1>
+      <div class="detail-hero__meta" id="detail-meta"></div>
+    </div>
+  </section>
 
-    <script>
-      (function () {
-        "use strict";
+  <main class="detail-body">
+    <div class="site-container">
+      <div class="detail-grid-2col">
+        <div class="detail-main">
+          <div class="detail-visual detail-visual--portrait">
+            <img id="instruktur-foto" src="" alt="" />
+          </div>
+          <h2 class="detail-section-title">Kompetensi &amp; Pendampingan</h2>
+          <p class="detail-prose" id="instruktur-bio">
+            Instruktur aktif di TEFA JTI Innovation Politeknik Negeri Jember yang membimbing peserta pelatihan berbasis praktik laboratorium dan studi kasus nyata.
+          </p>
+          <hr class="detail-divider" />
+          <h2 class="detail-section-title">Pendekatan Pelatihan</h2>
+          <ul class="detail-checklist">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Pembelajaran tatap muka interaktif di Lab Komputer JTI Polije</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Penyusunan proyek akhir yang dapat dipresentasikan peserta</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Evaluasi kompetensi dan penerbitan sertifikat resmi pelatihan</span>
+            </li>
+          </ul>
+        </div>
 
-        var baseUrl =
-          typeof window.baseUrl === "string" && window.baseUrl !== ""
-            ? window.baseUrl
-            : "../../../..";
-        var imagesUrl = baseUrl + "/Assets/images/";
-        var pelatihanUrl = baseUrl + "/Pages/Pelatihan/index.html";
-        var hubungiUrl = baseUrl + "/Pages/HubungiKami/index.html";
-        var carouselHeroSrc =
-          imagesUrl + "Foto-Instruktur/foto-carousel-instruktur.webp";
+        <aside class="detail-sidebar" aria-label="Spesifikasi instruktur">
+          <h2 class="detail-sidebar__title">Data Instruktur</h2>
+          <ul class="detail-spec-list" id="instruktur-spec-list"></ul>
+          <div class="detail-sidebar__actions" id="sidebar-actions"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
 
-        var instrukturKatalog = {
-          1: {
-            id: 1,
-            foto: "Foto-Instruktur/foto1.webp",
-            nama: "Reza Putra Pradana, S.Kom., M.T",
-            prodi: "Teknologi Rekayasa Perangkat Lunak PSDKU Sabu Raijua",
-            nidn: "7642775676130242",
-            nip: "199703102024061001",
-            jabatan: "Asisten Ahli",
-            status: "PNS",
-            golongan: "Penata Muda Tingkat I / IIIb",
-            ttl: "Banyuwangi, 10 Maret 1997",
-            email: "reza_pd@polije.ac.id",
-          },
-          2: {
-            id: 2,
-            foto: "Foto-Instruktur/foto2.webp",
-            nama: "Beni Widiawan, S.ST, MT",
-            prodi: "Dosen Teknologi Rekayasa Perangkat Lunak PSDKU Sabu Raijua",
-            nidn: "0016087806",
-            nip: "19780816 200501 1 002",
-            jabatan: "Lektor",
-            status: "PNS",
-            ttl: "16 Agustus 1978",
-            email: "beni@polije.ac.id",
-          },
-          3: {
-            id: 3,
-            foto: "Foto-Instruktur/foto3.webp",
-            nama: "Muhammad Beni Fajri, S. Tr.Kom",
-            nip: "200006062025061011",
-            status: "PNS",
-            lab: "Rekayasa Perangkat Lunak",
-          },
-          4: {
-            id: 4,
-            foto: "Foto-Instruktur/foto4.webp",
-            nama: "Ely Mulyadi, SE, M.Kom",
-            prodi: "Dosen Manajemen Informatika",
-            nidn: "0017067306",
-            nip: "19730617 202321 1 006",
-            jabatan: "Asisten Ahli",
-            status: "PPPK",
-            golongan: "Golongan X (S2/P3K)",
-            ttl: "Brebes, 01 Januari",
-            email: "elymulyadi@polije.ac.id",
-          },
-          5: {
-            id: 5,
-            foto: "Foto-Instruktur/foto5.webp",
-            nama: "Egy Raka Tiony, A.Md",
-            nip: "T19960710202105101",
-            status: "PPPK",
-            lab: "Multimedia Cerdas",
-          },
-        };
+  <div id="cta-container"></div>
+  <div id="footer-container"></div>
 
-        var $ = function (id) {
-          return document.getElementById(id);
-        };
-        var kontenEl = $("instruktur-konten");
-        var fotoWrapEl = $("instruktur-foto-wrap");
-        var fotoEl = $("instruktur-foto");
-        var detailEl = $("instruktur-detail");
-        var switcherEl = $("instruktur-switcher");
-        var noticeEl = $("instruktur-notice");
-        var idAktif = null;
-        var kurangiGerak = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
+  <script>
+    window.navbar_autorender = false;
+    window.footer_autorender = false;
+    window.cta_autorender = false;
+  </script>
+  <script src="../../../../Components/navbar.js"></script>
+  <script src="../../../../Components/ctacontainer.js"></script>
+  <script src="../../../../Components/footer.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.1/p5.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js" defer></script>
+  <script src="../../../../Components/detail-vanta.js" defer></script>
 
-        function mount(containerId, fnName, options) {
-          var el = $(containerId);
-          if (el && typeof window[fnName] === "function") {
-            el.textContent = "";
-            window[fnName](el, options);
-          }
-        }
+  <script>
+    (function () {
+      var baseUrl = window.base_url || "../../../..";
+      var imagesUrl = baseUrl + "/Assets/images/";
+      var pelatihanUrl = baseUrl + "/Pages/Pelatihan/index.html";
+      var hubungiUrl = baseUrl + "/Pages/HubungiKami/index.html";
 
-        function bacaIdDariUrl() {
-          var raw = new URLSearchParams(window.location.search).get("id");
-          if (raw === null) return { id: 1, valid: true };
-          var id = parseInt(raw, 10);
-          return instrukturKatalog[id]
-            ? { id: id, valid: true }
-            : { id: 1, valid: false };
-        }
+      var instrukturKatalog = {
+        1: { foto: "Foto-Instruktur/foto1.webp", nama: "Reza Putra Pradana, S.Kom., M.T", prodi: "Teknologi Rekayasa Perangkat Lunak PSDKU Sabu Raijua", nidn: "7642775676130242", nip: "199703102024061001", jabatan: "Asisten Ahli", status: "PNS", email: "reza_pd@polije.ac.id" },
+        2: { foto: "Foto-Instruktur/foto2.webp", nama: "Beni Widiawan, S.ST, MT", prodi: "Teknologi Rekayasa Perangkat Lunak PSDKU Sabu Raijua", nidn: "0016087806", nip: "19780816 200501 1 002", jabatan: "Lektor", status: "PNS", email: "beni@polije.ac.id" },
+        3: { foto: "Foto-Instruktur/foto3.webp", nama: "Muhammad Beni Fajri, S. Tr.Kom", nip: "200006062025061011", status: "PNS", lab: "Rekayasa Perangkat Lunak" },
+        4: { foto: "Foto-Instruktur/foto4.webp", nama: "Ely Mulyadi, SE, M.Kom", prodi: "Manajemen Informatika", nidn: "0017067306", nip: "19730617 202321 1 006", jabatan: "Asisten Ahli", status: "PPPK", email: "elymulyadi@polije.ac.id" },
+        5: { foto: "Foto-Instruktur/foto5.webp", nama: "Egy Raka Tiony, A.Md", nip: "T19960710202105101", status: "PPPK", lab: "Multimedia Cerdas" }
+      };
 
-        function namaSingkat(nama) {
-          return nama.split(",")[0];
-        }
+      var params = new URLSearchParams(window.location.search);
+      var id = parseInt(params.get("id") || "1", 10);
+      var item = instrukturKatalog[id] || instrukturKatalog[1];
 
-        function renderHero(orang) {
-          var keterangan = [
-            orang.jabatan,
-            orang.prodi,
-            orang.lab ? "Lab " + orang.lab : "",
-            !orang.jabatan && !orang.prodi && !orang.lab ? orang.status : "",
-          ]
-            .filter(Boolean)
-            .join(" · ");
+      document.title = item.nama + " - Instruktur JTI NOVA";
+      document.getElementById("breadcrumb-name").textContent = item.nama;
+      document.getElementById("detail-title").textContent = item.nama;
+      document.getElementById("detail-meta").innerHTML =
+        '<span>' + (item.jabatan || item.lab || "Instruktur JTI") + '</span><span>Status ' + item.status + '</span>';
 
-          mount("carousel-container", "mountCarousel", {
-            carousel_type: "hero",
-            carousel_slides: [
-              {
-                id: orang.id,
-                image: carouselHeroSrc,
-                title: orang.nama,
-                description: keterangan,
-                buttons: [
-                  {
-                    text: "Hubungi Kami",
-                    link: hubungiUrl,
-                    variant: "primary",
-                  },
-                  {
-                    text: "Kembali ke Pelatihan",
-                    link: pelatihanUrl + "#instruktur",
-                    variant: "outline-white",
-                  },
-                ],
-              },
-            ],
-          });
-        }
+      var foto = document.getElementById("instruktur-foto");
+      foto.src = imagesUrl + item.foto;
+      foto.alt = item.nama;
 
-        function renderFoto(orang) {
-          fotoWrapEl.classList.add("is-loading");
-          fotoEl.onload = function () {
-            fotoWrapEl.classList.remove("is-loading");
-          };
-          fotoEl.onerror = function () {
-            fotoWrapEl.classList.remove("is-loading");
-          };
-          fotoEl.alt = "Foto " + orang.nama;
-          fotoEl.src = orang.foto ? imagesUrl + orang.foto : "";
-        }
+      var specs = [
+        ["NIP", item.nip],
+        ["Status", item.status]
+      ];
+      if (item.nidn) specs.push(["NIDN", item.nidn]);
+      if (item.jabatan) specs.push(["Jabatan", item.jabatan]);
+      if (item.prodi) specs.push(["Program Studi", item.prodi]);
+      if (item.lab) specs.push(["Laboratorium", item.lab]);
+      if (item.email) specs.push(["Email", item.email]);
 
-        function renderDetail(orang) {
-          var items = [
-            ["Nama Lengkap", orang.nama],
-            ["Program Studi", orang.prodi],
-            ["NIDN", orang.nidn],
-            ["NIP", orang.nip],
-            ["Jabatan", orang.jabatan],
-            ["Status", orang.status],
-            ["Golongan", orang.golongan],
-            ["Tempat, Tanggal Lahir", orang.ttl],
-            ["Email", orang.email, "mailto:" + orang.email],
-            ["Lokasi Lab", orang.lab],
-          ].filter(function (item) {
-            return item[1];
-          });
+      document.getElementById("instruktur-spec-list").innerHTML = specs.map(function (row) {
+        return '<li class="detail-spec-item"><span class="detail-spec-label">' + row[0] + '</span><span class="detail-spec-value">' + row[1] + '</span></li>';
+      }).join("");
 
-          detailEl.textContent = "";
-          items.forEach(function (item) {
-            var row = document.createElement("div");
-            row.className = "at-detail__row";
+      document.getElementById("sidebar-actions").innerHTML =
+        renderButton({ text: "Daftar Pelatihan", href: pelatihanUrl, variant: "primary-solid", size: "md", class: "btn-block" }) +
+        renderButton({ text: "Kembali ke Daftar", href: pelatihanUrl + "#instruktur", variant: "outline", size: "md", class: "btn-block" });
 
-            var dt = document.createElement("dt");
-            dt.textContent = item[0];
-
-            var dd = document.createElement("dd");
-            if (item[2]) {
-              var a = document.createElement("a");
-              a.href = item[2];
-              a.textContent = item[1];
-              dd.appendChild(a);
-            } else {
-              dd.textContent = item[1];
-            }
-
-            row.appendChild(dt);
-            row.appendChild(dd);
-            detailEl.appendChild(row);
-          });
-        }
-
-        function renderSwitcher() {
-          switcherEl.textContent = "";
-          Object.keys(instrukturKatalog).forEach(function (key) {
-            var orang = instrukturKatalog[key];
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.dataset.id = orang.id;
-            btn.textContent = namaSingkat(orang.nama);
-            btn.setAttribute("aria-current", String(orang.id === idAktif));
-            switcherEl.appendChild(btn);
-          });
-        }
-
-        var prevBtn = $("switcher-prev");
-        var nextBtn = $("switcher-next");
-
-        function perbaruiPanahSwitcher() {
-          if (!switcherEl || !prevBtn || !nextBtn) return;
-          var maxScroll = switcherEl.scrollWidth - switcherEl.clientWidth;
-          var pos = switcherEl.scrollLeft;
-
-          if (maxScroll <= 2) {
-            prevBtn.hidden = true;
-            nextBtn.hidden = true;
-            return;
-          }
-
-          prevBtn.hidden = pos <= 2;
-          nextBtn.hidden = pos >= maxScroll - 2;
-        }
-
-        function geserSwitcher(arah) {
-          if (!switcherEl) return;
-          var jarak = Math.max(160, Math.round(switcherEl.clientWidth * 0.65));
-          switcherEl.scrollBy({
-            left: arah * jarak,
-            behavior: kurangiGerak ? "auto" : "smooth",
-          });
-        }
-
-        if (prevBtn) {
-          prevBtn.addEventListener("click", function () {
-            geserSwitcher(-1);
-          });
-        }
-
-        if (nextBtn) {
-          nextBtn.addEventListener("click", function () {
-            geserSwitcher(1);
-          });
-        }
-
-        switcherEl.addEventListener("scroll", perbaruiPanahSwitcher, { passive: true });
-        window.addEventListener("resize", perbaruiPanahSwitcher, { passive: true });
-
-        function tampilkan(id) {
-          var orang = instrukturKatalog[id];
-          idAktif = id;
-          document.title = "Profil Instruktur - " + orang.nama + " - JTI NOVA";
-          renderHero(orang);
-          renderFoto(orang);
-          renderDetail(orang);
-          renderSwitcher();
-        }
-
-        function pilih(id, perbaruiUrl) {
-          if (id === idAktif) return;
-          kontenEl.classList.add("is-switching");
-          setTimeout(
-            function () {
-              tampilkan(id);
-              if (perbaruiUrl) {
-                history.pushState({ id: id }, "", "?id=" + id);
-              }
-              kontenEl.classList.remove("is-switching");
-              var aktif = switcherEl.querySelector('[aria-current="true"]');
-              if (aktif) {
-                aktif.scrollIntoView({
-                  block: "nearest",
-                  inline: "center",
-                  behavior: kurangiGerak ? "auto" : "smooth",
-                });
-              }
-            },
-            kurangiGerak ? 0 : 180,
-          );
-        }
-
-        switcherEl.addEventListener("click", function (e) {
-          var btn = e.target.closest("button[data-id]");
-          if (btn) pilih(parseInt(btn.dataset.id, 10), true);
-        });
-
-        window.addEventListener("popstate", function () {
-          pilih(bacaIdDariUrl().id, false);
-        });
-
-        var backLink = $("instruktur-back-link");
-        if (backLink) {
-          backLink.href = pelatihanUrl + "#instruktur";
-        }
-
-        mount("navbar-container", "mountNavbar", {
-          current_page: "pelatihan",
-          base_url: baseUrl,
-        });
-
-        var awal = bacaIdDariUrl();
-        if (!awal.valid) {
-          noticeEl.textContent =
-            "Instruktur yang diminta tidak ditemukan. Menampilkan profil pertama.";
-          noticeEl.hidden = false;
-        }
-        tampilkan(awal.id);
-
-        mount("cta-container", "mountCta", {
-          title: "Tertarik mengikuti pelatihan ini?",
-          subtitle:
-            "Hubungi tim JTI NOVA untuk informasi pendaftaran, jadwal kelas, dan konsultasi program.",
-          btn_text: "Hubungi Kami",
-          btn_href: hubungiUrl,
-          variant: "dark",
-        });
-
-        mount("footer-container", "mountFooter", {
-          current_page: "pelatihan",
-          base_url: baseUrl,
-        });
-      })();
-    </script>
-  </body>
+      mountNavbar(document.getElementById("navbar-container"), { current_page: "pelatihan", base_url: baseUrl });
+      mountCta(document.getElementById("cta-container"), {
+        title: "Tertarik mengikuti pelatihan bersama tim kami?",
+        subtitle: "Pilih program pelatihan yang sesuai atau hubungi tim JTI NOVA.",
+        btn_text: "Hubungi Kami",
+        btn_href: hubungiUrl,
+        variant: "dark"
+      });
+      mountFooter(document.getElementById("footer-container"), { current_page: "pelatihan", base_url: baseUrl });
+    })();
+  </script>
+</body>
 </html>

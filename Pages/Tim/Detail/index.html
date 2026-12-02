@@ -1,454 +1,162 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>jtinova - Anggota Tim</title>
-
-    <link rel="stylesheet" href="../../../Style/style.css">
-
-    <style>
-    .at-hero {
-        background-color: var(--bg-soft);
-        padding-top: calc(var(--space-48) + var(--space-8));
-        padding-bottom: calc(var(--space-48) + var(--space-8));
-    }
-
-    .at-hero__back {
-        display: inline-flex;
-        color: var(--text-primary);
-        border-radius: 50%;
-    }
-
-    .at-hero__back svg {
-        width: 44px;
-        height: 44px;
-        fill: none;
-        stroke: currentColor;
-    }
-
-    .at-hero__back:focus-visible {
-        outline: 2px solid var(--brand-primary);
-        outline-offset: 3px;
-    }
-
-    .at-hero__crumb {
-        margin: calc(var(--space-24) + var(--space-16)) 0 calc(var(--space-24) + var(--space-8));
-        color: var(--text-secondary);
-    }
-
-    .at-hero__crumb a {
-        color: inherit;
-        text-decoration: none;
-    }
-
-    .at-hero__crumb a:hover {
-        text-decoration: underline;
-    }
-
-    .at-hero__title {
-        margin: 0 0 calc(var(--space-24) + var(--space-8));
-        color: var(--brand-primary);
-    }
-
-    .at-hero__desc {
-        margin: 0;
-        color: var(--text-secondary);
-    }
-
-    .at-profile {
-        padding-top: calc(var(--space-24) + var(--space-8));
-        padding-bottom: calc(var(--space-48) + var(--space-16));
-    }
-
-    .at-profile__grid {
-        display: grid;
-        grid-template-columns: 360px 1fr;
-        align-items: start;
-        gap: 60px;
-    }
-
-    .at-profile__photo {
-        width: 360px;
-        height: 485px;
-        object-fit: cover;
-        display: block;
-        border-radius: var(--radius-card);
-        background-color: var(--bg-gray);
-    }
-
-    .at-profile__list {
-        margin: 0;
-        padding: 60px 0 0 0;
-        list-style: none;
-        font-size: 20px;
-        font-weight: 400;
-        line-height: 37px;
-        color: var(--text-primary);
-    }
-
-    .at-profile__list strong {
-        font-weight: 700;
-        color: var(--text-primary);
-    }
-
-    .at-back {
-        padding-top: 28px;
-    }
-
-    .at-back .at-hero__back {
-        transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .at-back .at-hero__back:hover {
-        color: var(--brand-primary);
-        transform: translateX(-3px);
-    }
-
-    @media (max-width: 768px) {
-        .at-back {
-            padding-top: 20px;
-        }
-
-        .at-back .at-hero__back svg {
-            width: 40px;
-            height: 40px;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .at-back .at-hero__back svg {
-            width: 36px;
-            height: 36px;
-        }
-    }
-
-    @media (hover: none) {
-        .at-back .at-hero__back:hover {
-            transform: none;
-        }
-    }
-
-    html { -webkit-text-size-adjust: 100%; }
-    body { overflow-x: clip; }
-    img  { max-width: 100%; }
-
-    .at-profile__grid > * { min-width: 0; }
-    .at-profile__list li { overflow-wrap: break-word; }
-    .at-hero__title { overflow-wrap: anywhere; }
-
-    @media (min-width: 901px) and (max-width: 1100px) {
-        .navbar .navbar-menu-wrapper {
-            gap: 16px;
-        }
-
-        .navbar .navbar-menu {
-            gap: 16px;
-        }
-
-        .navbar .nav-link {
-            font-size: 14px;
-        }
-    }
-
-    @media (max-width: 1024px) {
-        .at-hero {
-            padding-top: 48px;
-            padding-bottom: 48px;
-        }
-
-        .at-profile {
-            padding-top: 28px;
-            padding-bottom: 56px;
-        }
-
-        .at-profile__grid {
-            grid-template-columns: minmax(240px, 300px) 1fr;
-            gap: 40px;
-        }
-
-        .at-profile__photo {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 360 / 485;
-        }
-
-        .at-profile__list {
-            font-size: 18px;
-            line-height: 1.8;
-        }
-    }
-
-    @media (max-width: 768px) {
-        .at-hero {
-            padding-top: 40px;
-            padding-bottom: 40px;
-        }
-
-        .at-hero__title {
-            font-size: 32px;
-        }
-
-        .at-profile {
-            padding-top: 24px;
-            padding-bottom: 44px;
-        }
-
-        .at-profile__grid {
-            grid-template-columns: minmax(180px, 220px) 1fr;
-            gap: 28px;
-        }
-
-        .at-profile__list {
-            font-size: 16px;
-            line-height: 1.75;
-        }
-    }
-
-    @media (max-width: 640px) {
-        body .carousel-wrapper {
-            height: 540px;
-        }
-
-        .at-profile__grid {
-            grid-template-columns: 1fr;
-            gap: 24px;
-            align-items: start;
-        }
-
-        .at-profile__photo {
-            max-width: 360px;
-        }
-
-        .at-profile__list {
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        .at-profile__list li + li {
-            margin-top: 6px;
-        }
-    }
-
-    @media (max-width: 480px) {
-        body .mobile-overlay {
-            padding: 84px 24px 32px;
-        }
-
-        .mobile-overlay .mobile-nav-link {
-            font-size: 18px;
-            padding: 12px 0;
-        }
-
-        .mobile-overlay .mobile-dropdown-link {
-            font-size: 16px;
-        }
-
-        .at-hero__title {
-            font-size: 28px;
-        }
-
-        .at-profile__photo {
-            max-width: 100%;
-        }
-    }
-
-    @media (max-width: 380px) {
-        body .carousel-wrapper {
-            height: 580px;
-        }
-
-        .at-profile__list {
-            font-size: 14.5px;
-        }
-    }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Anggota Tim - JTI NOVA</title>
+  <script>
+    (function () {
+      var path = (window.location.pathname || "").replace(/\\/g, "/");
+      var matches = path.match(/^(.*?)\/(Pages|api|Components)/);
+      var base = (matches && matches[1]) ? matches[1] : "../../..";
+      window.base_url = base;
+      window.current_page = "tim";
+      document.write('<link rel="stylesheet" href="' + base + '/Style/style.css">');
+      document.write('<link rel="stylesheet" href="' + base + '/Style/detail.css">');
+    })();
+  </script>
+  <script src="../../../Components/button.js"></script>
 </head>
-
 <body>
+  <div id="navbar-container"></div>
 
-    <div id="navbar-container"></div>
+  <section class="detail-hero" aria-labelledby="detail-title">
+    <div class="detail-hero__vanta" id="detailHeroVanta" aria-hidden="true"></div>
+    <div class="detail-hero__vignette" aria-hidden="true"></div>
+    <div class="site-container detail-hero__inner">
+      <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Beranda</a>
+        <svg class="detail-breadcrumb__sep" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+        <a href="../index.html">Tim</a>
+        <svg class="detail-breadcrumb__sep" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+        <span class="detail-breadcrumb__current" id="breadcrumb-name">Profil Anggota</span>
+      </nav>
+      <span class="detail-kicker">Tim &amp; Tenaga Profesional</span>
+      <h1 class="detail-hero__title" id="detail-title">Memuat Profil...</h1>
+      <div class="detail-hero__meta" id="detail-meta"></div>
+    </div>
+  </section>
 
-    <div id="carousel-container"></div>
-
-    <section class="at-back">
-        <div class="container">
-            <a href="../index.html#anggota" id="back-to-tim" class="at-hero__back" aria-label="Kembali ke halaman Tim">
-                <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="M12.5 8l-4 4 4 4M8.5 12h7.5"/>
-                </svg>
-            </a>
+  <main class="detail-body">
+    <div class="site-container">
+      <div class="detail-grid-2col">
+        <div class="detail-main">
+          <div class="detail-visual detail-visual--portrait">
+            <img id="profile-photo" src="../../../Assets/images/dummy.webp" alt="" />
+          </div>
+          <h2 class="detail-section-title">Peran di TEFA JTI NOVA</h2>
+          <p class="detail-prose" id="profile-summary">
+            Berperan aktif dalam pengelolaan, pendampingan teknis, serta pengembangan solusi teknologi informasi di Teaching Factory Jurusan Teknologi Informasi Politeknik Negeri Jember.
+          </p>
+          <hr class="detail-divider" />
+          <h2 class="detail-section-title">Fokus Kontribusi</h2>
+          <ul class="detail-checklist">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Pendampingan produksi sistem digital bersama mahasiswa Jurusan Teknologi Informasi</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Penjaminan mutu dan kesesuaian standar industri pada proyek mitra</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Pengembangan kompetensi vokasi di lingkungan Politeknik Negeri Jember</span>
+            </li>
+          </ul>
         </div>
-    </section>
 
-    <section class="at-profile">
-        <div class="container at-profile__grid">
-            <img class="at-profile__photo"
-                 id="profile-photo"
-                 src="../../../Assets/images/dummy.webp"
-                 alt="">
-            <ul class="at-profile__list" id="profile-list"></ul>
-        </div>
-    </section>
+        <aside class="detail-sidebar" aria-label="Informasi kepegawaian">
+          <h2 class="detail-sidebar__title">Informasi Profil</h2>
+          <ul class="detail-spec-list" id="profile-spec-list"></ul>
+          <div class="detail-sidebar__actions" id="sidebar-actions"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
 
-    <div id="footer-container"></div>
+  <div id="cta-container"></div>
+  <div id="footer-container"></div>
 
-    <script>
-        window.current_page = 'tim';
-        window.navbar_autorender = false;
-        window.carousel_autorender = false;
-        window.footer_autorender = false;
-    </script>
+  <script>
+    window.navbar_autorender = false;
+    window.footer_autorender = false;
+    window.cta_autorender = false;
+  </script>
+  <script src="../../../Components/navbar.js"></script>
+  <script src="../../../Components/ctacontainer.js"></script>
+  <script src="../../../Components/footer.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.1/p5.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js" defer></script>
+  <script src="../../../Components/detail-vanta.js" defer></script>
 
-    <script src="../../../Components/button.js"></script>
-    <script src="../../../Components/card.js"></script>
-    <script src="../../../Components/carousel.js"></script>
-    <script src="../../../Components/navbar.js"></script>
-    <script src="../../../Components/footer.js"></script>
+  <script>
+    (function () {
+      var baseUrl = window.base_url || "../../..";
+      var imagesUrl = baseUrl + "/Assets/images/Foto-Tim/";
+      var timUrl = baseUrl + "/Pages/Tim/index.html";
+      var hubungiUrl = baseUrl + "/Pages/HubungiKami/index.html";
 
-    <script>
-        (function () {
-            "use strict";
+      var fotoAnggota = {
+        1: "tim-4.webp",
+        2: "tim-7.webp",
+        3: "tim-6.webp",
+        4: "tim-8.webp",
+        5: "tim-5.webp",
+        6: "tim-3.webp",
+        7: "tim-2.webp",
+        8: "tim-1.webp"
+      };
 
-            var baseUrl = (typeof window.baseUrl === "string" && window.baseUrl !== "") ? window.baseUrl : "../../..";
-            var imagesUrl = baseUrl + "/Assets/images/Foto-Tim/";
-            var fallbackImg = imagesUrl + "dummy.webp";
+      var anggotaKatalog = {
+        1: { nama: "Ely Mulyadi, S.E., M.Kom.", nip: "197306172005011001", jabatan: "Asisten Ahli", email: "elymulyadi@polije.ac.id" },
+        2: { nama: "Arvita Agus Kurniasari, S.ST., M.Tr.Kom.", nip: "198501122010122001", jabatan: "Asisten Ahli", email: "arvita@polije.ac.id" },
+        3: { nama: "Dwi Putro Sarwo Setyohadi, S.Kom., M.Kom.", nip: "198005172008121002", jabatan: "Lektor", email: "dwi.putro.sarwo.setyohadi@polije.ac.id" },
+        4: { nama: "Ahmad Fahriyannur Rosyady, S.Kom., M.MT.", nip: "199208032024061003", jabatan: "Asisten Ahli", email: "ahmad.fahriyannur@polije.ac.id" },
+        5: { nama: "Lukie Perdanasari, S.Kom., M.T.", nip: "199305102024062001", jabatan: "Asisten Ahli", email: "lukieperdanasari@polije.ac.id" },
+        6: { nama: "Achmad Dinofaldi Firmansyah, S.Tr.Kom.", nip: "200011012025061003", jabatan: "Staf / Jurusan Teknologi Informasi", email: "achmad@polije.ac.id" },
+        7: { nama: "Muhammad Beni Fajri, S.Tr.Kom.", nip: "200006062025061011", jabatan: "Staf / Jurusan Teknologi Informasi", email: "beni@polije.ac.id" },
+        8: { nama: "Ratna Dwi Kristina Sari, S.Tr.Kom.", nip: "200003272025062011", jabatan: "Staf / Jurusan Teknologi Informasi", email: "ratna@polije.ac.id" }
+      };
 
-            var timUrl = baseUrl + "/Pages/Tim/index.html";
-            var hubungiUrl = baseUrl + "/Pages/HubungiKami/index.html";
+      var params = new URLSearchParams(window.location.search);
+      var id = parseInt(params.get("id") || "1", 10);
+      var orang = anggotaKatalog[id] || anggotaKatalog[1];
 
-            var fotoAnggota = {
-                1: "tim-4.webp",
-                2: "tim-7.webp",
-                3: "tim-6.webp",
-                4: "tim-8.webp",
-                5: "tim-5.webp",
-                6: "tim-3.webp",
-                7: "tim-2.webp",
-                8: "tim-1.webp"
-            };
+      document.title = orang.nama + " - Tim JTI NOVA";
+      document.getElementById("breadcrumb-name").textContent = orang.nama;
+      document.getElementById("detail-title").textContent = orang.nama;
+      document.getElementById("detail-meta").innerHTML =
+        '<span>' + orang.jabatan + '</span><span>NIP ' + orang.nip + '</span>';
 
-            var anggotaKatalog = {
-                1: {
-                    id: 1,
-                    foto: fotoAnggota[1],
-                    nama: "Ely Mulyadi, S.E., M.Kom.",
-                    nip: "197306172005011001",
-                    jabatan: "Asisten Ahli",
-                    email: "elymulyadi@polije.ac.id"
-                }
-            };
+      var photo = document.getElementById("profile-photo");
+      photo.src = imagesUrl + (fotoAnggota[id] || fotoAnggota[1]);
+      photo.alt = orang.nama;
 
-            var anggotaLain = {
-                2: ["Arvita Agus Kurniasari, S.ST., M.Tr.Kom.", "198501122010122001", "Asisten Ahli", "arvita@polije.ac.id"],
-                3: ["Dwi Putro Sarwo Setyohadi, S.Kom., M.Kom.", "198005172008121002", "Lektor", "dwi.putro.sarwo.setyohadi@polije.ac.id"],
-                4: ["Ahmad Fahriyannur Rosyady, S.Kom., M.MT.", "199208032024061003", "Asisten Ahli", "ahmad.fahriyannur@polije.ac.id"],
-                5: ["Lukie Perdanasari, S.Kom., M.T.", "199305102024062001", "Asisten Ahli", "lukieperdanasari@polije.ac.id"],
-                6: ["Achmad Dinofaldi Firmansyah, S.Tr.Kom.", "200011012025061003", "Staf / Jurusan Teknologi Informasi", "achmad@polije.ac.id"],
-                7: ["Muhammad Beni Fajri, S.Tr.Kom.", "200006062025061011", "Staf / Jurusan Teknologi Informasi", "beni@polije.ac.id"],
-                8: ["Ratna Dwi Kristina Sari, S.Tr.Kom.", "200003272025062011", "Staf / Jurusan Teknologi Informasi", "ratna@polije.ac.id"]
-        };
+      var specs = [
+        ["Jabatan", orang.jabatan],
+        ["NIP", orang.nip],
+        ["Unit", "Jurusan Teknologi Informasi"],
+        ["Email", orang.email]
+      ];
+      document.getElementById("profile-spec-list").innerHTML = specs.map(function (row) {
+        return '<li class="detail-spec-item"><span class="detail-spec-label">' + row[0] + '</span><span class="detail-spec-value">' + row[1] + '</span></li>';
+      }).join("");
 
-        Object.keys(anggotaLain).forEach(function (no) {
-            var baris = anggotaLain[no];
+      document.getElementById("sidebar-actions").innerHTML =
+        renderButton({ text: "Konsultasi Sekarang", href: hubungiUrl, variant: "primary-solid", size: "md", class: "btn-block" }) +
+        renderButton({ text: "Kembali ke Tim", href: timUrl + "#anggota", variant: "outline", size: "md", class: "btn-block" });
 
-            anggotaKatalog[no] = {
-                id: Number(no),
-                foto: fotoAnggota[no],
-                nama: baris[0],
-                nip: baris[1],
-                jabatan: baris[2],
-                email: baris[3]
-            };
-        });
-
-            var params = new URLSearchParams(window.location.search);
-            var id = parseInt(params.get("id") || "1", 10);
-
-            if (!anggotaKatalog[id]) {
-                window.location.replace(timUrl + "#anggota");
-                return;
-            }
-
-            var orang = anggotaKatalog[id];
-
-            var detail = [
-                ["Nama", orang.nama],
-                ["NIP", orang.nip],
-                ["Jabatan/Unit Kerja", orang.jabatan],
-                ["Email", orang.email]
-        ];
-
-            var carouselGambar = [
-                imagesUrl + "dummy.webp",
-                imagesUrl + "ajasendiri.webp"
-            ];
-
-            var carouselSlides = carouselGambar.map(function (gambar, no) {
-                return {
-                    id: no + 1,
-                    image: gambar,
-                    title: orang.nama,
-                    description: orang.jabatan + " · " + orang.bidang,
-                    buttons: [
-                        { text: "Hubungi Kami", link: hubungiUrl, variant: "primary" },
-                        { text: "Kembali ke Tim", link: timUrl, variant: "outline-white" }
-                    ]
-                };
-            });
-
-            var navContainer = document.getElementById("navbar-container");
-            if (navContainer && typeof window.mountNavbar === "function") {
-                window.mountNavbar(navContainer, { current_page: "tim", base_url: baseUrl });
-            }
-
-            var carouselContainer = document.getElementById("carousel-container");
-            if (carouselContainer && typeof window.mountCarousel === "function") {
-                window.mountCarousel(carouselContainer, {
-                    carousel_type: "hero",
-                    carousel_slides: carouselSlides,
-                    auto_slide_interval: 7000
-                });
-            }
-
-            var backLink = document.getElementById("back-to-tim");
-            if (backLink) {
-                backLink.href = timUrl + "#anggota";
-            }
-
-            var photoEl = document.getElementById("profile-photo");
-            if (photoEl) {
-                photoEl.src = imagesUrl + orang.foto;
-                photoEl.alt = orang.nama;
-                photoEl.addEventListener("error", function () {
-                    if (photoEl.src !== fallbackImg) {
-                        photoEl.src = fallbackImg;
-                    }
-                });
-            }
-
-            var listEl = document.getElementById("profile-list");
-            if (listEl) {
-                listEl.innerHTML = "";
-                detail.forEach(function (item) {
-                    var li = document.createElement("li");
-                    var strong = document.createElement("strong");
-                    strong.textContent = item[0] + ": ";
-                    li.appendChild(strong);
-                    li.appendChild(document.createTextNode(item[1]));
-                    listEl.appendChild(li);
-                });
-            }
-
-            var footerContainer = document.getElementById("footer-container");
-            if (footerContainer && typeof window.mountFooter === "function") {
-                window.mountFooter(footerContainer, { current_page: "tim", base_url: baseUrl });
-            }
-        })();
-    </script>
-
+      mountNavbar(document.getElementById("navbar-container"), { current_page: "tim", base_url: baseUrl });
+      mountCta(document.getElementById("cta-container"), {
+        title: "Ingin berkolaborasi dengan tim JTI NOVA?",
+        subtitle: "Sampaikan kebutuhan Anda dan tim kami akan segera menghubungi.",
+        btn_text: "Hubungi Kami",
+        btn_href: hubungiUrl,
+        variant: "dark"
+      });
+      mountFooter(document.getElementById("footer-container"), { current_page: "tim", base_url: baseUrl });
+    })();
+  </script>
 </body>
-
 </html>

@@ -1,581 +1,157 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Portofolio - JTI NOVA</title>
-
-    <link rel="stylesheet" href="../../../Style/style.css">
-
-    <style>
-        /* =====================================
-           DETAIL SECTION & BACK BUTTON
-        ===================================== */
-        .detail-page-section {
-            padding: 48px 0 80px;
-            background-color: var(--bg-white);
-        }
-
-        .dt-hero__back {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-primary);
-            border-radius: 50%;
-            margin-bottom: 24px;
-            transition: 0.3s ease;
-        }
-
-        .dt-hero__back svg {
-            width: 44px;
-            height: 44px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .dt-hero__back:hover {
-            color: var(--brand-primary);
-            transform: translateX(-4px);
-        }
-
-        .dt-hero__back:focus-visible {
-            outline: 2px solid var(--brand-primary);
-            outline-offset: 3px;
-        }
-
-        /* =====================================
-           MAIN GRID & PROJECT IMAGE
-        ===================================== */
-        .detail-layout-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 28px;
-            align-items: stretch;
-        }
-
-        .detail-main-content {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-
-        .detail-hero-banner {
-            width: 100%;
-            height: 370px;
-            overflow: hidden;
-            background-color: #f1f1f1;
-            margin: 0;
-            border-radius: 0;
-            box-shadow: none;
-        }
-
-        .detail-hero-banner img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .detail-image-bottom {
-            width: 100%;
-            height: 90px;
-            background-color: #eeeeee;
-        }
-
-        /* =====================================
-           SIDEBAR PROJECT INFO
-        ===================================== */
-        .detail-sidebar-card {
-            background-color: var(--bg-white);
-            border: none;
-            border-radius: 0;
-            box-shadow: 0 4px 35px rgba(0, 0, 0, 0.07);
-            padding: 32px;
-            position: static;
-            min-width: 0;
-        }
-
-        .sidebar-card-title {
-            font-size: 23px;
-            font-weight: 700;
-            color: var(--brand-primary);
-            margin: 0 0 22px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #dddddd;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .project-info-list {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-bottom: 22px;
-        }
-
-        .project-info-item {
-            font-size: 15px;
-            line-height: 1.5;
-            color: var(--text-primary);
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .project-info-item strong {
-            font-weight: 700;
-        }
-
-        .project-info-heading {
-            font-size: 23px;
-            font-weight: 700;
-            color: var(--brand-primary);
-            margin: 20px 0 18px;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .project-info-content {
-            font-size: 15px;
-            line-height: 1.6;
-            color: var(--text-secondary);
-            padding: 22px 0;
-            border-top: 1px solid #dddddd;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .project-developer {
-            border-top: 1px solid #dddddd;
-            padding-top: 20px;
-            margin-top: 20px;
-        }
-
-        .project-developer h3 {
-            font-size: 23px;
-            color: var(--brand-primary);
-            margin: 0;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        /* =====================================
-           RESPONSIVE MEDIA QUERIES
-        ===================================== */
-        @media (max-width: 1024px) {
-            .detail-layout-grid {
-                grid-template-columns: 1.5fr 1fr;
-                gap: 20px;
-            }
-
-            .detail-hero-banner {
-                height: 320px;
-            }
-
-            .detail-sidebar-card {
-                padding: 24px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .detail-page-section {
-                padding: 32px 0 52px;
-            }
-
-            .detail-layout-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-
-            .detail-hero-banner {
-                height: 280px;
-            }
-
-            .detail-image-bottom {
-                height: 65px;
-            }
-
-            .detail-sidebar-card {
-                padding: 24px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .detail-hero-banner {
-                height: 210px;
-            }
-
-            .detail-sidebar-card {
-                padding: 20px;
-            }
-
-            .sidebar-card-title,
-            .project-info-heading,
-            .project-developer h3 {
-                font-size: 20px;
-            }
-
-            .project-info-item,
-            .project-info-content {
-                font-size: 14px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Portofolio - JTI NOVA</title>
+  <script>
+    (function () {
+      var path = (window.location.pathname || "").replace(/\\/g, "/");
+      var matches = path.match(/^(.*?)\/(Pages|api|Components)/);
+      var base = (matches && matches[1]) ? matches[1] : "../../..";
+      window.base_url = base;
+      window.current_page = "portofolio";
+      document.write('<link rel="stylesheet" href="' + base + '/Style/style.css">');
+      document.write('<link rel="stylesheet" href="' + base + '/Style/detail.css">');
+    })();
+  </script>
+  <script src="../../../Components/button.js"></script>
 </head>
-
 <body>
+  <div id="navbar-container"></div>
 
-    <div id="navbar-container"></div>
-    <div id="carousel-container"></div>
+  <section class="detail-hero" aria-labelledby="detail-title">
+    <div class="detail-hero__vanta" id="detailHeroVanta" aria-hidden="true"></div>
+    <div class="detail-hero__vignette" aria-hidden="true"></div>
+    <div class="site-container detail-hero__inner">
+      <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Beranda</a>
+        <svg class="detail-breadcrumb__sep" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+        <a href="../index.html">Portofolio</a>
+        <svg class="detail-breadcrumb__sep" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+        <span class="detail-breadcrumb__current" id="breadcrumb-name">Detail Proyek</span>
+      </nav>
+      <span class="detail-kicker" id="detail-kicker">Portofolio Proyek</span>
+      <h1 class="detail-hero__title" id="detail-title">Memuat Proyek...</h1>
+      <div class="detail-hero__meta" id="detail-meta"></div>
+    </div>
+  </section>
 
-    <section class="detail-page-section">
-        <div class="container">
-            <a class="dt-hero__back"
-               id="detail-back-link"
-               href="../index.html"
-               aria-label="Kembali ke Portofolio">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M16 12H8M12 8l-4 4 4 4" />
-                </svg>
-            </a>
-
-            <div class="detail-layout-grid">
-
-                <!-- BAGIAN KIRI: GAMBAR -->
-                <main class="detail-main-content">
-                    <div class="detail-hero-banner">
-                        <img id="detail-banner-img" src="" alt="Gambar Project">
-                    </div>
-                    <div class="detail-image-bottom"></div>
-                </main>
-
-                <!-- BAGIAN KANAN: INFORMASI PROJECT -->
-                <aside class="detail-sidebar-card">
-                    <h2 class="sidebar-card-title">Informasi Project</h2>
-
-                    <div class="project-info-list">
-                        <div class="project-info-item">
-                            <strong>Kategori:</strong>
-                            <span id="project-category">Mobile App</span>
-                        </div>
-
-                        <div class="project-info-item">
-                            <strong>Klien:</strong>
-                            <span id="project-client">Mahasiswa Polije</span>
-                        </div>
-
-                        <div class="project-info-item">
-                            <strong>Tanggal Mulai:</strong>
-                            <span id="project-start">22 June 2024</span>
-                        </div>
-
-                        <div class="project-info-item">
-                            <strong>Tanggal Selesai:</strong>
-                            <span id="project-end">23 June 2024</span>
-                        </div>
-                    </div>
-
-                    <h2 class="project-info-heading" id="project-name">E Presensi Polije</h2>
-
-                    <div class="project-info-content" id="project-overview">
-                        Aplikasi Absensi Mahasiswa berbasis digital
-                    </div>
-                </aside>
-
-            </div>
+  <main class="detail-body">
+    <div class="site-container">
+      <div class="detail-grid-2col">
+        <div class="detail-main">
+          <div class="detail-visual">
+            <img id="project-image" src="" alt="" />
+          </div>
+          <h2 class="detail-section-title">Ringkasan Proyek</h2>
+          <p class="detail-prose" id="project-overview"></p>
+          <hr class="detail-divider" />
+          <h2 class="detail-section-title">Ruang Lingkup Deliverable</h2>
+          <ul class="detail-checklist">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Perancangan arsitektur sistem dan antarmuka sesuai kebutuhan pengguna mitra</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Pengembangan aplikasi oleh tim pengembang TEFA JTI Polije</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Pengujian fungsional, dokumentasi operasional, serta pendampingan implementasi</span>
+            </li>
+          </ul>
         </div>
-    </section>
 
-    <div id="cta-container"></div>
-    <div id="footer-container"></div>
+        <aside class="detail-sidebar" aria-label="Spesifikasi proyek">
+          <h2 class="detail-sidebar__title">Spesifikasi Proyek</h2>
+          <ul class="detail-spec-list" id="project-spec-list"></ul>
+          <div class="detail-sidebar__actions" id="sidebar-actions"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
 
-    <script>
-        window.current_page = 'portofolio';
-        window.navbar_autorender = false;
-        window.carousel_autorender = false;
-        window.footer_autorender = false;
-    </script>
+  <div id="cta-container"></div>
+  <div id="footer-container"></div>
 
-    <script src="../../../Components/button.js"></script>
-    <script src="../../../Components/card.js"></script>
-    <script src="../../../Components/carousel.js"></script>
-    <script src="../../../Components/navbar.js"></script>
-    <script src="../../../Components/ctacontainer.js"></script>
-    <script src="../../../Components/footer.js"></script>
+  <script>
+    window.navbar_autorender = false;
+    window.footer_autorender = false;
+    window.cta_autorender = false;
+  </script>
+  <script src="../../../Components/navbar.js"></script>
+  <script src="../../../Components/ctacontainer.js"></script>
+  <script src="../../../Components/footer.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.1/p5.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js" defer></script>
+  <script src="../../../Components/detail-vanta.js" defer></script>
 
-    <script>
-        (function () {
-            "use strict";
+  <script>
+    (function () {
+      var baseUrl = window.base_url || "../../..";
+      var imagesUrl = baseUrl + "/Assets/images/Foto-Portofolio/";
+      var portofolioUrl = baseUrl + "/Pages/Portofolio/index.html";
+      var hubungiUrl = baseUrl + "/Pages/HubungiKami/index.html";
 
-            // Konfigurasi URL Dasar
-            var baseUrl = (typeof window.baseUrl === 'string' && window.baseUrl !== '') ? window.baseUrl : '../../..';
-            var imagesUrl = baseUrl + '/Assets/images/Foto-Portofolio/';
-            var portofolioUrl = baseUrl + '/Pages/Portofolio/index.html';
-            var hubungiUrl = baseUrl + '/Pages/HubungiKami/index.html';
+      var proyekKatalog = {
+        1: { title: "Dikantin Polije", category: "Web & Mobile App", client: "DWP Polije", start: "12 Desember 2023", end: "23 Juni 2024", image: "dikantin.webp", overview: "Aplikasi terintegrasi Dikantin Polije yang dirancang untuk membantu manajemen laporan, rekapitulasi penjualan, dan penyederhanaan proses transaksi kantin." },
+        2: { title: "Aplikasi Tefa Bakery Polije", category: "Web & Mobile App", client: "TEFA Bakery Polije", start: "22 Juni 2024", end: "23 Juni 2024", image: "layanan-desa.webp", overview: "Aplikasi Kasir TEFA Bakery Polije untuk mempermudah proses transaksi dan pengelolaan penjualan unit produksi kampus." },
+        3: { title: "MY NCH Mobile", category: "Website", client: "Yayasan Nurul Chotib Al Qodiri", start: "01 Juli 2025", end: "01 Juli 2026", image: "my-nch.webp", overview: "NCH Mobile adalah aplikasi resmi Yayasan Nurul Chotib Al Qodiri yang dirancang untuk menjembatani komunikasi antara guru, siswa, dan orang tua." },
+        4: { title: "E Presensi Polije", category: "Website", client: "Politeknik Negeri Jember", start: "01 Februari 2023", end: "05 Mei 2023", image: "aplikasi.webp", overview: "E Presensi Polije adalah aplikasi absensi digital yang dirancang untuk mempermudah proses pencatatan dan pemantauan kehadiran mahasiswa." },
+        5: { title: "Aplikasi Kasir Teras JTI", category: "Website", client: "Teras JTI", start: "01 Februari 2025", end: "01 Mei 2025", image: "teras-jti.webp", overview: "Aplikasi Kasir Teras JTI Polije untuk mempermudah proses transaksi dan pengelolaan penjualan." },
+        6: { title: "Daftar Ulang Polije", category: "Website", client: "Politeknik Negeri Jember", start: "01 Maret 2025", end: "01 Juli 2025", image: "webinar.webp", overview: "Aplikasi daftar ulang mahasiswa baru Politeknik Negeri Jember untuk mempercepat dan menertibkan proses administrasi pendaftaran." },
+        7: { title: "Aplikasi E Kerjasama Polije", category: "Website", client: "Politeknik Negeri Jember", start: "01 Januari 2024", end: "01 Juli 2024", image: "kerjasama-polije.webp", overview: "Aplikasi web untuk mengelola dokumen dan administrasi kerja sama antara institusi dan mitra eksternal." },
+        8: { title: "Aplikasi Belanja Koperasi Online", category: "Website", client: "Koperasi Polije", start: "01 Januari 2024", end: "01 Juli 2024", image: "belankon.webp", overview: "Platform belanja online untuk koperasi yang memudahkan anggota dalam melihat katalog dan melakukan transaksi." },
+        9: { title: "Aplikasi Kenaikan Pangkat Pegawai", category: "Website", client: "Politeknik Negeri Jember", start: "01 Juli 2024", end: "01 Desember 2024", image: "kenaikan-pangkat.webp", overview: "Aplikasi kenaikan pangkat pegawai berbasis web yang menyederhanakan proses administrasi dan pengajuan berkas." },
+        10: { title: "Aplikasi Lomba Cerdas Cermat", category: "Website", client: "Jurusan Bisnis Polije", start: "22 Juni 2024", end: "23 Juni 2024", image: "cerdas-cermat.webp", overview: "Aplikasi Lomba Cerdas Cermat Olimpiade Akuntansi Vokasi (OAV) 2024." },
+        11: { title: "SSC SMASA Web App", category: "Website", client: "SMA Negeri 1 Bondowoso", start: "22 Juni 2024", end: "23 Juni 2024", image: "ssc-smasaweb.webp", overview: "Aplikasi web untuk SSC SMASA yang memfasilitasi proses seleksi dan administrasi kegiatan sekolah." },
+        12: { title: "Aplikasi Penjualan JTI Merchandise", category: "Website", client: "Jurusan Teknologi Informasi Polije", start: "01 April 2025", end: "01 Juli 2025", image: "jti-merchandise.webp", overview: "Aplikasi web untuk penjualan merchandise resmi Jurusan Teknologi Informasi Politeknik Negeri Jember." },
+        13: { title: "Aplikasi Olimpiade Akuntansi Vokasi", category: "Website", client: "Mahasiswa Polije", start: "22 Juni 2024", end: "23 Juni 2024", image: "sia.webp", overview: "Aplikasi web untuk mengelola dan memfasilitasi Olimpiade Akuntansi bagi mahasiswa vokasi." },
+        14: { title: "Aplikasi Belanja Koperasi Online", category: "Website", client: "Koperasi Polije", start: "01 Februari 2023", end: "01 Mei 2023", image: "belankon.webp", overview: "Platform belanja online untuk koperasi yang memudahkan anggota dalam bertransaksi." }
+      };
 
-            // Data Katalog Proyek
-            var proyekKatalog = {
-                1: {
-                    id: 1,
-                    title: "Dikantin Polije",
-                    category: "Web & Mobile App",
-                    client: "DWP Polije",
-                    start: "12 December 2023",
-                    end: "23 June 2024",
-                    image: "dikantin.webp",
-                    overview: "Welcome to DIKANTIN POLIJE the JTINOVA affiliated application designed to assist you in streamlining report management, sales recapitulation, and simplifying the sales process."
-                },
-                2: {
-                    id: 2,
-                    title: "Aplikasi Tefa Backery Polije",
-                    category: "Web & Mobile App",
-                    client: "Tefa Backery Polije",
-                    start: "22 June 2024",
-                    end: "23 June 2024",
-                    image: "layanan-desa.webp",
-                    overview: "Aplikasi Kasir Tefa Backery Polije untuk mempermudah proses transaksi dan pengelolaan penjualan."
-                },
-                3: {
-                    id: 3,
-                    title: "MY NCH Mobile",
-                    category: "Website",
-                    client: "Yayasan Nurul Chotib Al Qodiri",
-                    start: "01 July 2025",
-                    end: "01 July 2026",
-                    image: "my-nch.webp",
-                    overview: "NCH Mobile adalah aplikasi resmi Yayasan Nurul Chotib Al Qodiri, yang dirancang untuk menjembatani komunikasi antara guru, siswa, dan orang tua."
-                },
-                4: {
-                    id: 4,
-                    title: "E Presensi Polije",
-                    category: "Website",
-                    client: "Polije",
-                    start: "01 February 2023",
-                    end: "05 May 2023",
-                    image: "aplikasi.webp",
-                    overview: "E Presensi polije adalah aplikasi absensi berbasis digital yang dirancang untuk mempermudah proses presensi mahasiswa di Politeknik Negeri Jember."
-                },
-                5: {
-                    id: 5,
-                    title: "Aplikasi Kasir Tefa Backery Polije",
-                    category: "Website",
-                    client: "Teras JTI",
-                    start: "01 February 2025",
-                    end: "01 May 2025",
-                    image: "teras-jti.webp",
-                    overview: "Aplikasi Kasir Teras JTI Polije untuk mempermudah proses transaksi dan pengelolaan penjualan."
-                },
-                6: {
-                    id: 6,
-                    title: "Daftar Ulang Polije",
-                    category: "Website",
-                    client: "Polije",
-                    start: "01 March 2025",
-                    end: "01 July 2025",
-                    image: "webinar.webp",
-                    overview: "Aplikasi untuk daftar ulnag mahasiswa baru Politeknik Negeri Jember, mempermudah proses administrasi pendaftaran."
-                },
-                7: {
-                    id: 7,
-                    title: "Aplikasi E Kerjasama Polije",
-                    category: "Website",
-                    client: "Polije",
-                    start: "01 January 2024",
-                    end: "01 July 2024",
-                    image: "kerjasama-polije.webp",
-                    overview: "Aplikasi web untuk mengelola kerjasama dengan pihak luar, mempermudah proses administrasi dan pelaporan."
-                },
-                8: {
-                    id: 8,
-                    title: "Aplikasi Belanja Koperasi Online",
-                    category: "Website",
-                    client: "Koperasi Polije",
-                    start: "01 January 2024",
-                    end: "01 July 2024",
-                    image: "belankon.webp",
-                    overview: "Platform belanja online untuk koperasi, memudahkan anggota dalam bertransaksi."
-                },
-                9: {
-                    id: 9,
-                    title: "Aplikasi Kenaikan Pangkat Pegawai",
-                    category: "Website",
-                    client: "Polije",
-                    start: "01 July 2024",
-                    end: "01 December 2024",
-                    image: "kenaikan-pangkat.webp",
-                    overview: "Aplikasi kenaikan pangkat pegawai berbasis web, mempermudah proses administrasi dan pengajuan kenaikan pangkat."
-                },
-                10: {
-                    id: 10,
-                    title: "Aplikasi Lomba Cerdas Cermat",
-                    category: "Website",
-                    client: "Jurusan Bisnis Polije",
-                    start: "22 June 2024",
-                    end: "23 June 2024",
-                    image: "cerdas-cermat.webp",
-                    overview: "Aplikasi Lomba Cerdas Cermat Olimpiade Akuntansi Vokasi (OAV) 2024"
-                },
-                11: {
-                    id: 11,
-                    title: "SSC SMASA Web App",
-                    category: "Website",
-                    client: "SMA Negeri 1 Bondowoso",
-                    start: "22 June 2024",
-                    end: "23 June 2024",
-                    image: "ssc-smasaweb.webp",
-                    overview: "Aplikasi web untuk SSC SMASA, memfasilitasi proses seleksi dan administrasi sekolah."
-                },
-                12: {
-                    id: 12,
-                    title: "Aplikasi Penjualan JTI merchandise",
-                    category: "Website",
-                    client: "Jurusan Teknologi Informasi Polije",
-                    start: "01 April 2025",
-                    end: "01 July 2025",
-                    image: "jti-merchandise.webp",
-                    overview: "Aplikasi web untuk penjualan merchandise resmi Jurusan Teknologi Informasi Polije."
-                },
-                13: {
-                    id: 13,
-                    title: "Aplikasi Olimpiade Akuntansi Vokasi",
-                    category: "Website",
-                    client: "Mahasiswa Polije",
-                    start: "22 June 2024",
-                    end: "23 June 2024",
-                    image: "sia.webp",
-                    overview: "Aplikasi web untuk mengelola dan memfasilitasi Olimpiade Akuntansi bagi mahasiswa vokasi."
-                },
-                14: {
-                    id: 14,
-                    title: "Aplikasi Belanja Koperasi Online",
-                    category: "Website",
-                    client: "Koperasi Polije",
-                    start: "01 February 2023",
-                    end: "01 May 2023",
-                    image: "belankon.webp",
-                    overview: "Platform belanja online untuk koperasi, memudahkan anggota dalam bertransaksi."
-                }
-            };
+      var params = new URLSearchParams(window.location.search);
+      var id = parseInt(params.get("id") || "1", 10);
+      var proyek = proyekKatalog[id] || proyekKatalog[1];
 
-            // Mengambil Parameter ID dari URL
-            var params = new URLSearchParams(window.location.search);
-            var rawId = params.get("id");
-            var parsedId = rawId !== null ? parseInt(rawId, 10) : 1;
-            var proyek = proyekKatalog[parsedId] || proyekKatalog[1];
-            var proyekImageUrl = imagesUrl + (proyek.image || "dummy.webp");
+      document.title = proyek.title + " - Portofolio JTI NOVA";
+      document.getElementById("breadcrumb-name").textContent = proyek.title;
+      document.getElementById("detail-kicker").textContent = proyek.category;
+      document.getElementById("detail-title").textContent = proyek.title;
+      document.getElementById("detail-meta").innerHTML =
+        '<span>Mitra: ' + proyek.client + '</span><span>' + proyek.start + ' - ' + proyek.end + '</span>';
 
-            // Menampilkan Informasi Project ke DOM
-            document.title = proyek.title + " - Detail Portofolio JTI NOVA";
-            document.getElementById("project-category").textContent = proyek.category || "-";
-            document.getElementById("project-client").textContent = proyek.client || "-";
-            document.getElementById("project-start").textContent = proyek.start || "-";
-            document.getElementById("project-end").textContent = proyek.end || "-";
-            document.getElementById("project-name").textContent = proyek.title;
-            document.getElementById("project-overview").textContent = proyek.overview;
+      var img = document.getElementById("project-image");
+      img.src = imagesUrl + proyek.image;
+      img.alt = proyek.title;
+      document.getElementById("project-overview").textContent = proyek.overview;
 
-            var backLink = document.getElementById("detail-back-link");
-            if (backLink) {
-                backLink.href = portofolioUrl;
-            }
+      var specs = [
+        ["Kategori", proyek.category],
+        ["Mitra / Klien", proyek.client],
+        ["Mulai", proyek.start],
+        ["Selesai", proyek.end]
+      ];
+      document.getElementById("project-spec-list").innerHTML = specs.map(function (row) {
+        return '<li class="detail-spec-item"><span class="detail-spec-label">' + row[0] + '</span><span class="detail-spec-value">' + row[1] + '</span></li>';
+      }).join("");
 
-            // Render Banner Gambar Proyek
-            var bannerImg = document.getElementById("detail-banner-img");
-            if (bannerImg) {
-                bannerImg.src = proyekImageUrl;
-                bannerImg.alt = proyek.title;
-                bannerImg.addEventListener("error", function () {
-                    if (bannerImg.src.indexOf("dummy.webp") === -1) {
-                        bannerImg.src = imagesUrl + "dummy.webp";
-                    }
-                });
-            }
+      document.getElementById("sidebar-actions").innerHTML =
+        renderButton({ text: "Konsultasi Proyek Serupa", href: hubungiUrl, variant: "primary-solid", size: "md", class: "btn-block" }) +
+        renderButton({ text: "Kembali ke Portofolio", href: portofolioUrl, variant: "outline", size: "md", class: "btn-block" });
 
-            // Render Navbar
-            var navContainer = document.getElementById("navbar-container");
-            if (navContainer && typeof window.mountNavbar === "function") {
-                window.mountNavbar(navContainer, { current_page: "portofolio", base_url: baseUrl });
-            }
-
-            // Render Carousel
-            var carouselSlides = [
-                {
-                    id: proyek.id,
-                    image: proyekImageUrl,
-                    title: proyek.title,
-                    description: proyek.overview,
-                    buttons: [
-                        { text: "Hubungi Kami", link: hubungiUrl, variant: "primary" },
-                        { text: "Kembali ke Portofolio", link: portofolioUrl, variant: "outline-white" }
-                    ]
-                },
-                {
-                    id: "overview",
-                    image: imagesUrl + "ajasendiri.webp",
-                    title: "Portofolio Proyek Unggulan\nSolusi Digital JTI NOVA",
-                    description: "Eksplorasi karya inovatif aplikasi web, mobile, IoT, dan multimedia yang dikembangkan oleh mahasiswa dan talenta profesional TEFA JTI Polije.",
-                    buttons: [
-                        { text: "Lihat Studi Kasus", link: portofolioUrl, variant: "primary" },
-                        { text: "Hubungi Kami", link: hubungiUrl, variant: "outline-white" }
-                    ]
-                }
-            ];
-
-            var carouselContainer = document.getElementById("carousel-container");
-            if (carouselContainer && typeof window.mountCarousel === "function") {
-                window.mountCarousel(carouselContainer, {
-                    carousel_type: "hero",
-                    carousel_slides: carouselSlides
-                });
-            }
-
-            // Render Elemen Opsional (Jika ID Tersedia di Halaman)
-            var titleEl = document.getElementById("detail-main-title");
-            if (titleEl) titleEl.textContent = proyek.title;
-
-            var p1El = document.getElementById("detail-p1");
-            if (p1El) p1El.textContent = proyek.p1;
-
-            var p2El = document.getElementById("detail-p2");
-            if (p2El) p2El.textContent = proyek.p2;
-
-            var btnGroup = document.getElementById("sidebar-btn-group");
-            if (btnGroup && typeof window.renderButton === "function") {
-                btnGroup.innerHTML =
-                    window.renderButton({
-                        href: hubungiUrl,
-                        text: "Hubungi Kami",
-                        variant: "primary",
-                        size: "md",
-                        class: "btn-block"
-                    }) +
-                    window.renderButton({
-                        href: portofolioUrl,
-                        text: "Kembali ke Portofolio",
-                        variant: "outline",
-                        size: "md",
-                        class: "btn-block"
-                    });
-            }
-
-            // Render CTA
-            var ctaContainer = document.getElementById("cta-container");
-            if (ctaContainer && typeof window.mountCta === "function") {
-                window.mountCta(ctaContainer, {
-                    title: "Punya ide proyek atau kebutuhan solusi digital?",
-                    subtitle: "Diskusikan kebutuhan Anda bersama tim JTI NOVA.",
-                    btn_text: "Hubungi Kami",
-                    btn_href: hubungiUrl,
-                    variant: "dark"
-                });
-            }
-
-            // Render Footer
-            var footerContainer = document.getElementById("footer-container");
-            if (footerContainer && typeof window.mountFooter === "function") {
-                window.mountFooter(footerContainer, { current_page: "portofolio", base_url: baseUrl });
-            }
-        })();
-    </script>
-
+      mountNavbar(document.getElementById("navbar-container"), { current_page: "portofolio", base_url: baseUrl });
+      mountCta(document.getElementById("cta-container"), {
+        title: "Punya kebutuhan proyek digital serupa?",
+        subtitle: "Diskusikan kebutuhan sistem atau aplikasi Anda bersama tim JTI NOVA.",
+        btn_text: "Hubungi Kami",
+        btn_href: hubungiUrl,
+        variant: "dark"
+      });
+      mountFooter(document.getElementById("footer-container"), { current_page: "portofolio", base_url: baseUrl });
+    })();
+  </script>
 </body>
-
 </html>

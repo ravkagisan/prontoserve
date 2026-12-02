@@ -1,800 +1,217 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>jtinova - Detail Pelatihan</title>
-    <meta name="description" content="Detail pelatihan JTI NOVA." />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Pelatihan - JTI NOVA</title>
+  <script>
+    (function () {
+      var path = (window.location.pathname || "").replace(/\\/g, "/");
+      var matches = path.match(/^(.*?)\/(Pages|api|Components)/);
+      var base = (matches && matches[1]) ? matches[1] : "../../../..";
+      window.base_url = base;
+      window.current_page = "pelatihan";
+      document.write('<link rel="stylesheet" href="' + base + '/Style/style.css">');
+      document.write('<link rel="stylesheet" href="' + base + '/Style/detail.css">');
+    })();
+  </script>
+  <script src="../../../../Components/button.js"></script>
+  <style>
+    .syllabus-list {
+      border-top: 1px solid var(--border-default);
+    }
+    .syllabus-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-default);
+    }
+    .syllabus-item__meta {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-primary);
+      margin-bottom: 4px;
+    }
+    .syllabus-item__title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 6px;
+    }
+    .syllabus-item__desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="navbar-container"></div>
 
-    <link rel="stylesheet" href="../../../../Style/style.css" />
+  <section class="detail-hero" aria-labelledby="detail-title">
+    <div class="detail-hero__vanta" id="detailHeroVanta" aria-hidden="true"></div>
+    <div class="detail-hero__vignette" aria-hidden="true"></div>
+    <div class="site-container detail-hero__inner">
+      <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../index.html">Beranda</a>
+        <svg class="detail-breadcrumb__sep" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+        <a href="../../index.html">Pelatihan</a>
+        <svg class="detail-breadcrumb__sep" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+        <span class="detail-breadcrumb__current" id="breadcrumb-name">Detail Pelatihan</span>
+      </nav>
+      <span class="detail-kicker">Program Pelatihan TEFA</span>
+      <h1 class="detail-hero__title" id="detail-title">Memuat Pelatihan...</h1>
+      <div class="detail-hero__meta" id="detail-meta"></div>
+    </div>
+  </section>
 
-    <style>
-      html {
-        -webkit-text-size-adjust: 100%;
-      }
-
-      body {
-        overflow-x: clip;
-        margin: 0;
-      }
-
-      .detail {
-        background-color: var(--bg-soft);
-        padding-bottom: var(--space-80);
-      }
-
-      .detail__top,
-      .poster-info,
-      .syllabus {
-        box-sizing: border-box;
-      }
-
-      .detail button {
-        font: inherit;
-        color: inherit;
-      }
-
-      .detail a:focus-visible,
-      .detail button:focus-visible {
-        outline: 2px solid var(--brand-primary);
-        outline-offset: 3px;
-      }
-
-      .detail__top {
-        padding-top: calc(var(--space-48) + var(--space-8));
-        padding-bottom: 0;
-      }
-
-      .detail__bar {
-        display: flex;
-        align-items: center;
-      }
-
-      .detail__back {
-        display: inline-flex;
-        color: var(--text-primary);
-        border-radius: 50%;
-        transition: transform 0.2s ease;
-      }
-
-      .detail__back:hover {
-        transform: translateX(-3px);
-      }
-
-      .detail__back svg {
-        width: 44px;
-        height: 44px;
-        fill: none;
-        stroke: currentColor;
-      }
-
-      .detail__crumb {
-        margin: var(--space-24) 0 0;
-        color: var(--text-secondary);
-        overflow-wrap: anywhere;
-      }
-
-      .detail__crumb a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .detail__crumb a:hover {
-        text-decoration: underline;
-      }
-
-      .poster-info {
-        padding-top: var(--space-24);
-        padding-bottom: var(--space-24);
-      }
-
-      .poster-info__grid {
-        display: grid;
-        grid-template-columns: minmax(240px, 340px) 1fr;
-        gap: var(--space-24);
-        align-items: start;
-        background-color: var(--bg-white);
-        padding: var(--space-24);
-        border-radius: var(--radius-input);
-        box-sizing: border-box;
-      }
-
-      .poster-info__media {
-        margin: 0;
-      }
-
-      .poster-info__zoom {
-        display: block;
-        width: 100%;
-        padding: 0;
-        border: 0;
-        background: none;
-        border-radius: var(--radius-input);
-        cursor: zoom-in;
-      }
-
-      .poster-info__zoom img {
-        display: block;
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-        border-radius: var(--radius-input);
-        transition: transform 0.25s ease;
-      }
-
-      .poster-info__zoom:hover img {
-        transform: scale(1.02);
-      }
-
-      .poster-info__body {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-8);
-      }
-
-      .poster-info__heading {
-        margin: 0;
-        color: var(--brand-primary);
-        font-size: clamp(18px, 2.5vw, 22px);
-      }
-
-      .poster-info__desc {
-        margin: 0;
-        color: var(--text-secondary);
-        font-size: 14px;
-        line-height: 1.7;
-        white-space: pre-line;
-        overflow-wrap: break-word;
-      }
-
-      .poster-info__desc.is-clamped {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 10;
-        overflow: hidden;
-      }
-
-      .link-btn {
-        padding: 4px 0;
-        border: 0;
-        background: none;
-        color: var(--brand-primary);
-        font-size: 14px;
-        font-weight: 600;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        cursor: pointer;
-      }
-
-      .link-btn[hidden] {
-        display: none;
-      }
-
-      .poster-dialog {
-        max-width: 92vw;
-        max-height: 92vh;
-        padding: 0;
-        border: 0;
-        border-radius: var(--radius-input);
-        background: transparent;
-        overflow: visible;
-      }
-
-      .poster-dialog::backdrop {
-        background: rgba(0, 0, 0, 0.75);
-      }
-
-      .poster-dialog img {
-        display: block;
-        max-width: 92vw;
-        max-height: 88vh;
-        border-radius: var(--radius-input);
-      }
-
-      .poster-dialog__close {
-        position: absolute;
-        top: -14px;
-        right: -14px;
-        width: 36px;
-        height: 36px;
-        border: 0;
-        border-radius: 50%;
-        background: var(--bg-white);
-        color: var(--text-primary);
-        font-size: 22px;
-        line-height: 1;
-        cursor: pointer;
-      }
-
-      .syllabus {
-        padding-top: var(--space-24);
-        padding-bottom: var(--space-24);
-      }
-
-      .syllabus__head {
-        text-align: center;
-        margin-bottom: var(--space-24);
-      }
-
-      .syllabus__title {
-        margin: 0 0 var(--space-8);
-        color: var(--brand-primary);
-        font-size: clamp(22px, 3.5vw, 28px);
-        overflow-wrap: anywhere;
-      }
-
-      .syllabus__meta {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 4px var(--space-24);
-        margin: 0;
-        font-size: clamp(14px, 2vw, 18px);
-        font-weight: 600;
-        color: var(--text-primary);
-        overflow-wrap: anywhere;
-      }
-
-      .syllabus__toolbar {
-        margin-top: var(--space-8);
-      }
-
-      .syllabus__list {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .syllabus__item {
-        border-radius: var(--radius-input);
-        background-color: var(--bg-white);
-        transition: box-shadow 0.2s ease;
-      }
-
-      .syllabus__item:hover,
-      .syllabus__item.is-open {
-        box-shadow: 0 0 0 1px var(--brand-primary);
-      }
-
-      .syllabus__row {
-        display: grid;
-        grid-template-columns: 120px 1fr auto;
-        align-items: center;
-        gap: var(--space-24);
-        width: 100%;
-        min-height: 50px;
-        padding: 12px var(--space-24);
-        border: 0;
-        border-radius: var(--radius-input);
-        background: none;
-        text-align: left;
-        cursor: pointer;
-        box-sizing: border-box;
-      }
-
-      .syllabus__no {
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--text-secondary);
-      }
-
-      .syllabus__topic {
-        font-size: 15px;
-        font-weight: 700;
-        color: var(--text-primary);
-        overflow-wrap: anywhere;
-      }
-
-      .syllabus__row::after {
-        content: "";
-        width: 8px;
-        height: 8px;
-        margin-right: 4px;
-        border-right: 2px solid var(--brand-primary);
-        border-bottom: 2px solid var(--brand-primary);
-        transform: rotate(45deg);
-        transition: transform 0.25s ease;
-      }
-
-      .syllabus__item.is-open .syllabus__row::after {
-        transform: rotate(-135deg);
-      }
-
-      .syllabus__panel {
-        display: grid;
-        grid-template-rows: 0fr;
-        visibility: hidden;
-        transition: grid-template-rows 0.25s ease, visibility 0.25s;
-      }
-
-      .syllabus__item.is-open .syllabus__panel {
-        grid-template-rows: 1fr;
-        visibility: visible;
-      }
-
-      .syllabus__panel-inner {
-        overflow: hidden;
-      }
-
-      .syllabus__sum {
-        margin: 0;
-        padding: 0 var(--space-24) 16px calc(var(--space-24) * 2 + 120px);
-        font-size: 13.5px;
-        line-height: 1.6;
-        color: var(--text-secondary);
-        overflow-wrap: break-word;
-      }
-
-      @media (max-width: 768px) {
-        .poster-info__grid {
-          grid-template-columns: 1fr;
-          padding: 16px;
-        }
-
-        .syllabus__title {
-          font-size: 22px;
-        }
-
-        .syllabus__meta {
-          font-size: 14px;
-        }
-
-        .syllabus__row {
-          grid-template-columns: 1fr auto;
-          gap: 4px 12px;
-          padding: 16px;
-        }
-
-        .syllabus__row::after {
-          grid-column: 2;
-          grid-row: 1 / span 2;
-        }
-
-        .syllabus__sum {
-          padding: 0 16px 16px;
-        }
-      }
-
-      @media (max-width: 480px) {
-        .syllabus__title {
-          font-size: 20px;
-        }
-
-        .syllabus__meta {
-          font-size: 13px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .detail * {
-          transition: none !important;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-
-    <div id="navbar-container"></div>
-    <div id="carousel-container"></div>
-
-    <main>
-      <div class="detail">
-
-        <div class="container detail__top">
-          <div class="detail__bar">
-            <a
-              class="detail__back"
-              id="detail-back-link"
-              href="../../index.html#katalog"
-              aria-label="Kembali ke katalog pelatihan"
-            >
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M16 12H8M12 8l-4 4 4 4" />
-              </svg>
-            </a>
+  <main class="detail-body">
+    <div class="site-container">
+      <div class="detail-grid-2col">
+        <div class="detail-main">
+          <div class="detail-visual">
+            <img id="training-image" src="" alt="" />
           </div>
-
-          <p class="caption detail__crumb">
-            <a id="detail-crumb-link" href="../../index.html">Pelatihan</a> /
-            <span id="detail-crumb-current">Detail</span>
-          </p>
+          <h2 class="detail-section-title">Ringkasan Program</h2>
+          <p class="detail-prose" id="training-desc"></p>
+          <hr class="detail-divider" />
+          <h2 class="detail-section-title">Benefit Peserta</h2>
+          <ul class="detail-checklist" id="training-benefits"></ul>
+          <hr class="detail-divider" />
+          <h2 class="detail-section-title">Silabus Pertemuan</h2>
+          <div class="syllabus-list" id="syllabus-list"></div>
         </div>
 
-        <section class="container poster-info" aria-labelledby="poster-heading">
-          <div class="poster-info__grid">
-            <figure class="poster-info__media">
-              <button
-                type="button"
-                class="poster-info__zoom"
-                id="poster-zoom"
-                aria-label="Perbesar poster"
-              >
-                <img id="poster-image" src="" alt="" decoding="async" />
-              </button>
-            </figure>
-            <div class="poster-info__body">
-              <h2 class="poster-info__heading" id="poster-heading">
-                Deskripsi
-              </h2>
-              <p class="poster-info__desc is-clamped" id="poster-desc"></p>
-              <button
-                type="button"
-                class="link-btn"
-                id="desc-toggle"
-                aria-controls="poster-desc"
-                aria-expanded="false"
-                hidden
-              >
-                Lihat selengkapnya
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <section class="container syllabus" aria-labelledby="syllabus-title">
-          <div class="syllabus__head">
-            <h2 class="heading-2 syllabus__title" id="syllabus-title">
-              Silabus
-            </h2>
-            <p class="syllabus__meta" id="syllabus-meta"></p>
-            <div class="syllabus__toolbar">
-              <button type="button" class="link-btn" id="syllabus-toggle-all" hidden>
-                Buka semua
-              </button>
-            </div>
-          </div>
-          <div class="syllabus__list" id="syllabus-list"></div>
-        </section>
+        <aside class="detail-sidebar" aria-label="Informasi jadwal pelatihan">
+          <h2 class="detail-sidebar__title">Informasi Pelatihan</h2>
+          <ul class="detail-spec-list" id="training-spec-list"></ul>
+          <div class="detail-sidebar__actions" id="sidebar-actions"></div>
+        </aside>
       </div>
-    </main>
+    </div>
+  </main>
 
-    <div id="cta-container"></div>
-    <div id="footer-container"></div>
+  <div id="cta-container"></div>
+  <div id="footer-container"></div>
 
-    <dialog class="poster-dialog" id="poster-dialog" aria-label="Poster pelatihan">
-      <button type="button" class="poster-dialog__close" id="poster-close" aria-label="Tutup">
-        &times;
-      </button>
-      <img id="poster-dialog-img" src="" alt="" />
-    </dialog>
+  <script>
+    window.navbar_autorender = false;
+    window.footer_autorender = false;
+    window.cta_autorender = false;
+  </script>
+  <script src="../../../../Components/navbar.js"></script>
+  <script src="../../../../Components/ctacontainer.js"></script>
+  <script src="../../../../Components/footer.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.1/p5.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js" defer></script>
+  <script src="../../../../Components/detail-vanta.js" defer></script>
 
-    <noscript>
-      <p style="text-align: center; padding: 24px">
-        Aktifkan JavaScript untuk melihat detail pelatihan.
-      </p>
-    </noscript>
+  <script>
+    (function () {
+      var baseUrl = window.base_url || "../../../..";
+      var imagesUrl = baseUrl + "/Assets/images/";
+      var pelatihanUrl = baseUrl + "/Pages/Pelatihan/index.html";
+      var hubungiUrl = baseUrl + "/Pages/HubungiKami/index.html";
 
-    <script>
-      window.current_page = "pelatihan";
-      window.navbar_autorender = false;
-      window.carousel_autorender = false;
-      window.footer_autorender = false;
-    </script>
-
-    <script src="../../../../Components/ctacontainer.js"></script>
-    <script src="../../../../Components/button.js"></script>
-    <script src="../../../../Components/carousel.js"></script>
-    <script src="../../../../Components/navbar.js"></script>
-    <script src="../../../../Components/footer.js"></script>
-
-    <script>
-      (function () {
-        "use strict";
-
-        const baseUrl =
-          typeof window.baseUrl === "string" && window.baseUrl !== ""
-            ? window.baseUrl
-            : "../../../..";
-        const imagesUrl = baseUrl + "/Assets/images/";
-        const pelatihanUrl = baseUrl + "/Pages/Pelatihan";
-        const katalogUrl = pelatihanUrl + "/index.html#katalog";
-        const hubungiUrl = baseUrl + "/Pages/HubungiKami/index.html";
-
-        const katalog = [
-          {
-            id: 1,
-            singkat:
-              "Membuat Animasi & Game Sederhana dengan Block Koding SCRATCH.",
-            judul: "Coding Camp Special Holiday Scratch for Kids",
-            tanggal: "23-25 Juni 2025",
-            mentor: "Reza Putra Pradana, S.Kom., M.T",
-            gambar: "Foto-Pelatihan/foto1.webp",
-            gambarHero: "Foto-Pelatihan/foto-landscape-1.webp",
-            deskripsi: `SPECIAL HOLIDAY UNTUK SI KECIL - SPECIAL PRICE!
-                        Bingung cari aktivitas bermanfaat untuk anak saat liburan? Daftarkan si kecil di Coding Camp for Kids bersama TEFA JTI INNOVATION.
-
-                        Tanggal Pendaftaran: 6 - 21 Juni 2025
-                        Tanggal Pelaksanaan: 23 - 25 Juni 2025 (Selama 3 hari, setiap hari pukul 08.00 - 11.00 WIB)
-                        Untuk Usia: 7 - 13 tahun
-
-                        Belajar membuat animasi & game sederhana dengan Block Koding (Scratch).
-                        Pelaksanaan: Offline di Lab Komputer Jurusan Teknologi Informasi (JTI) Polije.
-
-                        Biaya Pendaftaran: Special Price dari 599K menjadi 399K
-                        Pendaftaran: https://jtinova.com
-                        Contact Person: 0851-8300-2639
-
-                        Kuota terbatas. Ciptakan liburan edukatif dan produktif untuk anak Anda bersama kami.
-
-                        Benefit:
-                        - Sertifikat peserta
-                        - Modul pembelajaran interaktif
-                        - Merchandise menarik
-                        - 3 jam belajar per hari
-                        - Penggunaan PC selama pelatihan`,
-            silabus: [
-              { pertemuan: "Pertemuan 1", materi: "Dasar Scratch & Block Coding", ringkasan: "Mengenal Scratch, sprite, backdrop, block coding, motion, looks, dan membuat animasi sederhana" },
-              { pertemuan: "Pertemuan 2", materi: "Animasi & Interaksi", ringkasan: "Event, sound, control, conditional sederhana, serta membuat karakter yang dapat bergerak dan merespons input" },
-              { pertemuan: "Pertemuan 3", materi: "Membuat Game Sederhana", ringkasan: "Variabel, score, collision sederhana, timer/life, dan menyusun mekanisme permainan" },
-              { pertemuan: "Proyek Akhir", materi: "Proyek Game Scratch", ringkasan: "Mengintegrasikan materi menjadi animasi atau game sederhana dan mempresentasikan hasilnya" },
-            ],
-          },
-          {
-            id: 2,
-            singkat:
-              "Merangkai Komponen & Membuat Proyek Sederhana dengan Arduino.",
-            judul: "Coding Camp Special Holiday Merangkai Arduino",
-            tanggal: "30 Juni - 2 Juli 2025",
-            mentor: "Beni Widiawan, S.ST, MT",
-            gambar: "Foto-Pelatihan/foto2.webp",
-            gambarHero: "Foto-Pelatihan/foto-landscape-2.webp",
-            deskripsi: `SPESIAL LIBURAN UNTUK ANAK CERDAS DIGITAL - SPECIAL PRICE!
-                        Isi liburan anak dengan pengalaman belajar terstruktur dan aplikatif di Coding Camp for Advance bersama TEFA JTI INNOVATION.
-
-                        Tanggal Pendaftaran: 6 - 28 Juni 2025
-                        Tanggal Pelaksanaan: 30 Juni - 2 Juli 2025 (Selama 3 hari, setiap hari pukul 08.00 - 10.00 WIB)
-                        Untuk Usia: 7 - 15 tahun
-
-                        Belajar merangkai Arduino & Coding dengan PictoBlox.
-                        2 jam per hari, pelaksanaan offline di Lab Komputer Jurusan Teknologi Informasi (JTI) Polije.
-
-                        Biaya Pendaftaran: Special Price dari 699K menjadi 499K
-                        Pendaftaran: https://jtinova.com
-                        Contact Person: 0851-8300-2639
-
-                        Kuota terbatas, daftar sebelum 28 Juni 2025. Wujudkan liburan edukatif dan produktif untuk anak Anda bersama kami.
-
-                        Benefit:
-                        - Sertifikat peserta
-                        - Arduino Basic Kit (dipakai & dibawa pulang)
-                        - Modul pembelajaran eksklusif
-                        - Merchandise spesial
-                        - Penggunaan PC selama pelatihan`,
-            silabus: [
-              { pertemuan: "Pertemuan 1", materi: "Pengenalan Arduino & PictoBlox", ringkasan: "Mengenal Arduino, komponen dasar, koneksi, dan dasar coding dengan PictoBlox" },
-              { pertemuan: "Pertemuan 2", materi: "Sensor & Output Arduino", ringkasan: "Menggunakan LED, buzzer, sensor, dan membuat rangkaian sederhana" },
-              { pertemuan: "Pertemuan 3", materi: "Integrasi Arduino & PictoBlox", ringkasan: "Menggabungkan sensor, output, dan program menjadi sebuah sistem sederhana" },
-              { pertemuan: "Proyek Akhir", materi: "Proyek Arduino Sederhana", ringkasan: "Merancang, merakit, menguji, dan mempresentasikan proyek" },
-            ],
-          },
-        ];
-
-        const $ = (id) => document.getElementById(id);
-
-        function buatEl(tag, className, text) {
-          const node = document.createElement(tag);
-          if (className) node.className = className;
-          if (text !== undefined) node.textContent = text;
-          return node;
-        }
-
-        function pasang(namaFungsi, idWadah, opsi) {
-          const wadah = $(idWadah);
-          if (wadah && typeof window[namaFungsi] === "function") {
-            window[namaFungsi](wadah, opsi);
-          }
-        }
-
-        function setGambar(img, namaFile, fallbackFile = "") {
-          img.addEventListener(
-            "error",
-            () => {
-              if (fallbackFile && img.dataset.fallbackApplied !== "1") {
-                img.dataset.fallbackApplied = "1";
-                img.src = imagesUrl + fallbackFile;
-              }
-            },
-            { once: true },
-          );
-          img.src = imagesUrl + (namaFile || fallbackFile);
-        }
-
-        function rapikanTeks(teks) {
-          return teks
-            .split("\n")
-            .map((baris) => baris.trim())
-            .join("\n")
-            .trim();
-        }
-
-        const rawId = new URLSearchParams(window.location.search).get("id");
-        const id = rawId !== null ? parseInt(rawId, 10) : 1;
-        const kursus = katalog.find((item) => item.id === id);
-
-        if (!kursus) {
-          window.location.replace(katalogUrl);
-          return;
-        }
-
-        document.title = "jtinova - " + kursus.judul;
-
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) metaDesc.setAttribute("content", kursus.singkat);
-
-        $("detail-back-link").href = katalogUrl;
-        $("detail-crumb-link").href = pelatihanUrl + "/index.html";
-        $("detail-crumb-current").textContent = kursus.singkat;
-
-        pasang("mountNavbar", "navbar-container", {
-          current_page: "pelatihan",
-          base_url: baseUrl,
-        });
-
-        pasang("mountCarousel", "carousel-container", {
-          carousel_type: "hero",
-          carousel_slides: [
-            {
-              id: kursus.id,
-              image: imagesUrl + (kursus.gambarHero || kursus.gambar || ""),
-              title: kursus.judul,
-              description: kursus.singkat,
-              buttons: [
-                { text: "Daftar Pelatihan", link: hubungiUrl, variant: "primary" },
-                { text: "Kembali ke Katalog", link: katalogUrl, variant: "outline-white" },
-              ],
-            },
+      var katalog = {
+        1: {
+          judul: "Coding Camp Special Holiday Scratch for Kids",
+          singkat: "Belajar membuat animasi dan game sederhana dengan Block Koding (Scratch) secara offline di Lab Komputer JTI Polije untuk usia 7-13 tahun.",
+          tanggal: "23-25 Juni 2025",
+          pendaftaran: "6-21 Juni 2025",
+          waktu: "08.00 - 11.00 WIB",
+          biaya: "Rp 399.000",
+          mentor: "Reza Putra Pradana, S.Kom., M.T",
+          gambar: "Foto-Pelatihan/foto-landscape1.webp",
+          benefits: [
+            "Sertifikat peserta resmi TEFA JTI Innovation",
+            "Modul pembelajaran interaktif",
+            "Merchandise menarik",
+            "3 jam belajar per hari di Lab Komputer JTI",
+            "Penggunaan PC selama pelatihan"
           ],
-        });
-
-        const posterImg = $("poster-image");
-        setGambar(posterImg, kursus.gambar, kursus.gambarHero);
-        posterImg.alt = "Poster " + kursus.judul;
-
-        const dialog = $("poster-dialog");
-        const dialogImg = $("poster-dialog-img");
-
-        $("poster-zoom").addEventListener("click", () => {
-          dialogImg.src = posterImg.currentSrc || posterImg.src;
-          dialogImg.alt = posterImg.alt;
-          if (typeof dialog.showModal === "function") {
-            dialog.showModal();
-          } else {
-            window.open(dialogImg.src, "_blank", "noopener");
-          }
-        });
-
-        $("poster-close").addEventListener("click", () => dialog.close());
-
-        dialog.addEventListener("click", (e) => {
-          if (e.target === dialog) dialog.close();
-        });
-
-        const descEl = $("poster-desc");
-        const descToggle = $("desc-toggle");
-        descEl.textContent = rapikanTeks(kursus.deskripsi || kursus.singkat || "");
-
-        let descTerbuka = false;
-
-        function cekPotongan() {
-          if (descTerbuka) return;
-          descEl.classList.add("is-clamped");
-          descToggle.hidden = descEl.scrollHeight <= descEl.clientHeight + 1;
+          silabus: [
+            { pertemuan: "Pertemuan 1", materi: "Dasar Scratch & Block Coding", ringkasan: "Mengenal Scratch, sprite, backdrop, block coding, motion, looks, dan membuat animasi sederhana." },
+            { pertemuan: "Pertemuan 2", materi: "Animasi & Interaksi", ringkasan: "Event, sound, control, conditional sederhana, serta membuat karakter yang merespons input." },
+            { pertemuan: "Pertemuan 3", materi: "Membuat Game Sederhana", ringkasan: "Variabel, score, collision sederhana, timer/life, dan menyusun mekanisme permainan." },
+            { pertemuan: "Proyek Akhir", materi: "Proyek Game Scratch", ringkasan: "Mengintegrasikan materi menjadi animasi atau game sederhana dan mempresentasikan hasilnya." }
+          ]
+        },
+        2: {
+          judul: "Coding Camp Special Holiday Merangkai Arduino",
+          singkat: "Belajar merangkai komponen Arduino dan pemrograman PictoBlox secara offline di Lab Komputer JTI Polije untuk usia 7-15 tahun.",
+          tanggal: "30 Juni - 2 Juli 2025",
+          pendaftaran: "6-28 Juni 2025",
+          waktu: "08.00 - 10.00 WIB",
+          biaya: "Rp 499.000",
+          mentor: "Beni Widiawan, S.ST, MT",
+          gambar: "Foto-Pelatihan/foto-landscape2.webp",
+          benefits: [
+            "Sertifikat peserta resmi TEFA JTI Innovation",
+            "Arduino Basic Kit (dipakai & dibawa pulang)",
+            "Modul pembelajaran eksklusif",
+            "Merchandise spesial",
+            "Penggunaan PC selama pelatihan"
+          ],
+          silabus: [
+            { pertemuan: "Pertemuan 1", materi: "Pengenalan Arduino & PictoBlox", ringkasan: "Mengenal Arduino, komponen dasar, koneksi, dan dasar coding dengan PictoBlox." },
+            { pertemuan: "Pertemuan 2", materi: "Sensor & Output Arduino", ringkasan: "Menggunakan LED, buzzer, sensor, dan membuat rangkaian sederhana." },
+            { pertemuan: "Pertemuan 3", materi: "Integrasi Arduino & PictoBlox", ringkasan: "Menggabungkan sensor, output, dan program menjadi sebuah sistem sederhana." },
+            { pertemuan: "Proyek Akhir", materi: "Proyek Arduino Sederhana", ringkasan: "Merancang, merakit, menguji, dan mempresentasikan proyek." }
+          ]
         }
+      };
 
-        descToggle.addEventListener("click", () => {
-          descTerbuka = !descTerbuka;
-          descEl.classList.toggle("is-clamped", !descTerbuka);
-          descToggle.setAttribute("aria-expanded", String(descTerbuka));
-          descToggle.textContent = descTerbuka ? "Tampilkan lebih sedikit" : "Lihat selengkapnya";
-        });
+      var params = new URLSearchParams(window.location.search);
+      var id = parseInt(params.get("id") || "1", 10);
+      var kursus = katalog[id] || katalog[1];
 
-        cekPotongan();
-        window.addEventListener("resize", cekPotongan);
-        window.addEventListener("load", cekPotongan);
+      document.title = kursus.judul + " - Pelatihan JTI NOVA";
+      document.getElementById("breadcrumb-name").textContent = kursus.judul;
+      document.getElementById("detail-title").textContent = kursus.judul;
+      document.getElementById("detail-meta").innerHTML =
+        '<span>Jadwal: ' + kursus.tanggal + '</span><span>Mentor: ' + kursus.mentor + '</span>';
 
-        $("syllabus-title").textContent = "Silabus: " + kursus.judul;
+      var img = document.getElementById("training-image");
+      img.src = imagesUrl + kursus.gambar;
+      img.alt = kursus.judul;
+      document.getElementById("training-desc").textContent = kursus.singkat;
 
-        const metaEl = $("syllabus-meta");
-        metaEl.textContent = "";
-        [
-          {
-            ikon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-            teks: "Jadwal: " + kursus.tanggal,
-          },
-          {
-            ikon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
-            teks: "Mentor: " + kursus.mentor,
-          },
-        ].forEach((butir) => {
-          const span = buatEl("span");
-          span.style.display = "inline-flex";
-          span.style.alignItems = "center";
-          span.style.gap = "6px";
-          const ikon = buatEl("span", "");
-          ikon.style.display = "inline-flex";
-          ikon.style.color = "var(--brand-primary)";
-          ikon.innerHTML = butir.ikon;
-          ikon.setAttribute("aria-hidden", "true");
-          span.append(ikon, document.createTextNode(butir.teks));
-          metaEl.appendChild(span);
-        });
+      document.getElementById("training-benefits").innerHTML = kursus.benefits.map(function (b) {
+        return '<li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>' + b + '</span></li>';
+      }).join("");
 
-        const listEl = $("syllabus-list");
-        const toggleAll = $("syllabus-toggle-all");
-        const items = [];
+      document.getElementById("syllabus-list").innerHTML = kursus.silabus.map(function (s) {
+        return '<div class="syllabus-item"><div class="syllabus-item__meta">' + s.pertemuan + '</div><h3 class="syllabus-item__title">' + s.materi + '</h3><p class="syllabus-item__desc">' + s.ringkasan + '</p></div>';
+      }).join("");
 
-        function aturItem(item, buka) {
-          item.el.classList.toggle("is-open", buka);
-          item.trigger.setAttribute("aria-expanded", String(buka));
-        }
+      var specs = [
+        ["Pelaksanaan", kursus.tanggal],
+        ["Pendaftaran", kursus.pendaftaran],
+        ["Waktu", kursus.waktu],
+        ["Lokasi", "Lab Komputer JTI Polije"],
+        ["Biaya", kursus.biaya],
+        ["Mentor", kursus.mentor]
+      ];
+      document.getElementById("training-spec-list").innerHTML = specs.map(function (row) {
+        return '<li class="detail-spec-item"><span class="detail-spec-label">' + row[0] + '</span><span class="detail-spec-value">' + row[1] + '</span></li>';
+      }).join("");
 
-        function perbaruiToggleAll() {
-          const semuaTerbuka = items.every((item) => item.el.classList.contains("is-open"));
-          toggleAll.textContent = semuaTerbuka ? "Tutup semua" : "Buka semua";
-        }
+      document.getElementById("sidebar-actions").innerHTML =
+        renderButton({ text: "Daftar Pelatihan", href: hubungiUrl, variant: "primary-solid", size: "md", class: "btn-block" }) +
+        renderButton({ text: "Kembali ke Pelatihan", href: pelatihanUrl, variant: "outline", size: "md", class: "btn-block" });
 
-        listEl.textContent = "";
-        kursus.silabus.forEach((baris, i) => {
-          const panelId = "silabus-panel-" + i;
-
-          const el = buatEl("div", "syllabus__item");
-
-          const trigger = buatEl("button", "syllabus__row");
-          trigger.type = "button";
-          trigger.setAttribute("aria-expanded", "false");
-          trigger.setAttribute("aria-controls", panelId);
-          trigger.append(
-            buatEl("span", "syllabus__no", baris.pertemuan),
-            buatEl("span", "syllabus__topic", baris.materi),
-          );
-
-          const panel = buatEl("div", "syllabus__panel");
-          panel.id = panelId;
-          const inner = buatEl("div", "syllabus__panel-inner");
-          inner.appendChild(buatEl("p", "syllabus__sum", baris.ringkasan));
-          panel.appendChild(inner);
-
-          el.append(trigger, panel);
-          listEl.appendChild(el);
-
-          const item = { el, trigger };
-          items.push(item);
-
-          trigger.addEventListener("click", () => {
-            aturItem(item, !el.classList.contains("is-open"));
-            perbaruiToggleAll();
-          });
-        });
-
-        if (items.length > 0) aturItem(items[0], true);
-
-        if (items.length > 1) {
-          toggleAll.hidden = false;
-          toggleAll.addEventListener("click", () => {
-            const buka = !items.every((item) => item.el.classList.contains("is-open"));
-            items.forEach((item) => aturItem(item, buka));
-            perbaruiToggleAll();
-          });
-        }
-        perbaruiToggleAll();
-
-        pasang("mountCta", "cta-container", {
-          title: "Tertarik mengikuti pelatihan ini?",
-          subtitle:
-            "Hubungi tim JTI NOVA untuk informasi pendaftaran, jadwal kelas, dan konsultasi program.",
-          btn_text: "Hubungi Kami",
-          btn_href: hubungiUrl,
-          variant: "dark",
-        });
-
-        pasang("mountFooter", "footer-container", {
-          current_page: "pelatihan",
-          base_url: baseUrl,
-        });
-      })();
-    </script>
-  </body>
+      mountNavbar(document.getElementById("navbar-container"), { current_page: "pelatihan", base_url: baseUrl });
+      mountCta(document.getElementById("cta-container"), {
+        title: "Tertarik mengikuti program pelatihan ini?",
+        subtitle: "Hubungi tim JTI NOVA untuk informasi pendaftaran dan kuota peserta.",
+        btn_text: "Hubungi Kami",
+        btn_href: hubungiUrl,
+        variant: "dark"
+      });
+      mountFooter(document.getElementById("footer-container"), { current_page: "pelatihan", base_url: baseUrl });
+    })();
+  </script>
+</body>
 </html>
