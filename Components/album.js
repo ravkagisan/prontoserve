@@ -235,8 +235,9 @@
 @media (max-width: 768px) {
     .album-section { padding: 56px 0; }
 }
-@media (max-width: 540px) {
-    .album-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 210px; }
+@media (max-width: 640px) {
+    .album-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .album-card { aspect-ratio: 16 / 10; height: auto; }
     .album-card--featured,
     .album-card--wide { grid-column: span 1; }
 }
