@@ -87,6 +87,7 @@ $error_data = $errors[$code];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= (int)$error_data['code'] ?> - <?= htmlspecialchars($error_data['title']) ?> | JTI NOVA</title>
+    <link rel="icon" type="image/webp" href="<?= htmlspecialchars($base_url) ?>/Assets/images/favicon-jti.webp">
     <link rel="stylesheet" href="<?= htmlspecialchars($base_url) ?>/Style/style.css">
     <?php require_once __DIR__ . '/../Components/button.php'; ?>
 <style>
