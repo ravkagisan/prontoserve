@@ -71,6 +71,7 @@
     background-color: var(--bg-dark, #1E1E1E);
     border-bottom: 3px solid var(--brand-primary, #DC2626);
     font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
   }
 
   @media (min-width: 768px) {
@@ -94,7 +95,7 @@
 
   .carousel-vanta .vanta-canvas {
     opacity: 0;
-    transition: opacity 250ms ease-out;
+    transition: opacity 300ms ease-out;
   }
 
   .carousel-vanta.is-ready .vanta-canvas {
@@ -156,7 +157,7 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
 
   .carousel-arrow:hover {
@@ -201,8 +202,9 @@
     width: 100%;
     color: var(--bg-white, #ffffff);
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transform: translateY(24px);
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
     min-height: 270px;
     display: flex;
     flex-direction: column;
@@ -328,7 +330,7 @@
     border: none;
     padding: 0;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .carousel-dot:hover {
@@ -464,26 +466,120 @@
     overflow: hidden;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 640px) and (orientation: portrait) {
     .carousel-wrapper {
       display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
       height: auto;
-      min-height: 300px;
+      min-height: 0;
+      aspect-ratio: 9 / 16;
     }
 
     .carousel-slide {
       position: relative;
       inset: auto;
       grid-area: 1 / 1;
-      height: auto;
-      min-height: 300px;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
     }
 
     .carousel-content-wrap {
-      height: auto;
-      min-height: 300px;
+      height: 100%;
+      min-height: 0;
       align-items: center;
-      padding: 68px var(--container-padding-x, 1.25rem) 44px;
+      padding: var(--space-24, 24px) var(--space-20, 20px);
+    }
+
+    .carousel-text-box {
+      min-height: 0;
+      max-width: 100%;
+    }
+
+    .carousel-kicker {
+      font-size: 0.68rem;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .carousel-kicker::before {
+      width: 18px;
+    }
+
+    .carousel-title {
+      font-size: clamp(24px, 7vw, 34px);
+      line-height: 1.25;
+      min-height: 0;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .carousel-desc {
+      font-size: clamp(13px, 3.6vw, 15px);
+      line-height: 1.55;
+      min-height: 0;
+      max-width: 100%;
+    }
+
+    .carousel-buttons {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .carousel-hero-btn,
+    .carousel-buttons .blob-btn {
+      width: 100% !important;
+      flex: 1 1 auto !important;
+      height: 46px !important;
+      min-height: 46px !important;
+      font-size: 14px !important;
+      padding: 0 20px !important;
+    }
+
+    .carousel-dots {
+      bottom: 20px;
+      gap: 7px;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+    }
+
+    .carousel-dot.active {
+      width: 26px;
+    }
+  }
+
+  @media (max-width: 1000px) and (orientation: landscape) and (max-height: 520px) {
+    .carousel-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      height: 100vh;
+      max-height: 460px;
+      min-height: 300px;
+      aspect-ratio: auto;
+    }
+
+    .carousel-slide {
+      position: relative;
+      inset: auto;
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .carousel-content-wrap {
+      height: 100%;
+      min-height: 0;
+      align-items: center;
+      padding: var(--space-20, 20px) var(--space-24, 24px);
     }
 
     .carousel-text-box {
@@ -492,27 +588,23 @@
     }
 
     .carousel-title {
-      font-size: clamp(19px, 5.6vw, 22px);
-      line-height: 1.3;
+      font-size: clamp(20px, 3.8vw, 28px);
+      line-height: 1.25;
       min-height: 0;
       margin-bottom: 8px;
-      letter-spacing: -0.2px;
     }
 
     .carousel-desc {
-      font-size: 12.5px;
+      font-size: clamp(12.5px, 1.8vw, 14px);
       line-height: 1.5;
       min-height: 0;
-      max-width: 100%;
     }
 
     .carousel-buttons {
       flex-direction: row;
       flex-wrap: wrap;
-      align-items: center;
-      width: auto;
-      gap: 8px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-top: 16px;
     }
 
     .carousel-hero-btn,
@@ -520,10 +612,10 @@
       width: auto !important;
       flex: 0 0 auto !important;
       min-width: 0 !important;
-      height: 38px !important;
-      min-height: 38px !important;
-      padding: 0 18px !important;
-      font-size: 12.5px !important;
+      height: 42px !important;
+      min-height: 42px !important;
+      padding: 0 22px !important;
+      font-size: 13px !important;
     }
 
     .carousel-dots {
