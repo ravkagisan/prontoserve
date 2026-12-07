@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Detail Anggota Tim - JTI NOVA</title>
-    <link rel="icon" type="image/webp" href="../../../Assets/images/favicon-jti.webp">
+    <link rel="icon" type="image/webp" href="../../../Assets/images/favicon-jti.webp" />
     <script>
       (function () {
         var path = (window.location.pathname || "").replace(/\\/g, "/");
@@ -72,42 +72,12 @@
               />
             </div>
             <h2 class="detail-section-title">Peran di TEFA JTI NOVA</h2>
-            <p class="detail-prose" id="profile-summary">
-              Berperan aktif dalam pengelolaan, pendampingan teknis, serta
-              pengembangan solusi teknologi informasi di Teaching Factory
-              Jurusan Teknologi Informasi Politeknik Negeri Jember.
-            </p>
+            <p class="detail-prose" id="profile-summary"></p>
+
             <hr class="detail-divider" />
+
             <h2 class="detail-section-title">Fokus Kontribusi</h2>
-            <ul class="detail-checklist">
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span
-                  >Pendampingan produksi sistem digital bersama mahasiswa
-                  Jurusan Teknologi Informasi</span
-                >
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span
-                  >Penjaminan mutu dan kesesuaian standar industri pada proyek
-                  mitra</span
-                >
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span
-                  >Pengembangan kompetensi vokasi di lingkungan Politeknik
-                  Negeri Jember</span
-                >
-              </li>
-            </ul>
+            <ul class="detail-checklist" id="profile-focus-list"></ul>
           </div>
 
           <aside class="detail-sidebar" aria-label="Informasi kepegawaian">
@@ -242,6 +212,101 @@
         var params = new URLSearchParams(window.location.search);
         var id = parseInt(params.get("id") || "1", 10);
         var orang = anggotaKatalog[id] || anggotaKatalog[1];
+
+        var peranAnggota = {
+          1: {
+            ringkasan:
+              "Berperan sebagai Asisten Ahli dalam mendukung kegiatan akademik dan pengembangan bidang Manajemen Informatika di TEFA JTI NOVA.",
+            fokus: [
+              "Mendukung kegiatan pembelajaran dan pengembangan ilmu Manajemen Informatika.",
+              "Memberikan pendampingan dalam pengembangan sistem dan solusi teknologi informasi.",
+              "Mendukung pelaksanaan proyek serta kegiatan akademik di lingkungan JTI NOVA.",
+            ],
+          },
+          2: {
+            ringkasan:
+              "Berperan sebagai Asisten Ahli yang mendukung pengembangan keilmuan Teknik Informatika serta penerapan teknologi dalam proyek TEFA JTI NOVA.",
+            fokus: [
+              "Mendukung pembelajaran dan pengembangan bidang Teknik Informatika.",
+              "Memberikan arahan dalam pengembangan aplikasi dan sistem digital.",
+              "Mendukung penerapan teknologi informasi dalam proyek bersama mitra.",
+            ],
+          },
+          3: {
+            ringkasan:
+              "Berperan sebagai Lektor dalam mendukung kegiatan akademik, pengembangan keilmuan Manajemen Informatika, serta penerapan teknologi informasi.",
+            fokus: [
+              "Mengembangkan materi dan kegiatan pembelajaran Manajemen Informatika.",
+              "Memberikan bimbingan dalam pengembangan proyek teknologi informasi.",
+              "Mendukung pengembangan inovasi dan kualitas produk digital JTI NOVA.",
+            ],
+          },
+          4: {
+            ringkasan:
+              "Berperan sebagai Asisten Ahli yang mendukung pengembangan bidang Teknik Komputer serta penerapan teknologi perangkat keras dan sistem komputer.",
+            fokus: [
+              "Mendukung kegiatan pembelajaran di bidang Teknik Komputer.",
+              "Membantu pengembangan dan penerapan teknologi berbasis sistem komputer.",
+              "Mendukung kebutuhan teknis dalam pelaksanaan proyek TEFA JTI NOVA.",
+            ],
+          },
+          5: {
+            ringkasan:
+              "Berperan sebagai Asisten Ahli dalam mendukung kegiatan akademik dan pengembangan bidang Manajemen Informatika di lingkungan JTI NOVA.",
+            fokus: [
+              "Mendukung pembelajaran dan pengembangan bidang Manajemen Informatika.",
+              "Memberikan pendampingan dalam pengembangan sistem informasi.",
+              "Mendukung pelaksanaan proyek digital dan inovasi teknologi.",
+            ],
+          },
+          6: {
+            ringkasan:
+              "Berperan sebagai Teknisi Laboratorium Multimedia Cerdas yang mendukung kesiapan fasilitas dan kebutuhan teknis kegiatan praktikum maupun proyek teknologi.",
+            fokus: [
+              "Menyiapkan dan menjaga kesiapan fasilitas laboratorium Multimedia Cerdas.",
+              "Mendukung kebutuhan teknis kegiatan praktikum dan pengembangan multimedia.",
+              "Membantu pemeliharaan peralatan serta sarana laboratorium.",
+            ],
+          },
+          7: {
+            ringkasan:
+              "Berperan sebagai Teknisi Laboratorium Rekayasa Perangkat Lunak yang mendukung operasional fasilitas dan kebutuhan teknis pengembangan perangkat lunak.",
+            fokus: [
+              "Menyiapkan fasilitas laboratorium untuk kegiatan praktikum.",
+              "Mendukung kebutuhan teknis pengembangan dan pengujian perangkat lunak.",
+              "Melakukan pemeliharaan perangkat serta fasilitas laboratorium.",
+            ],
+          },
+          8: {
+            ringkasan:
+              "Berperan sebagai Teknisi Laboratorium Multimedia Cerdas yang membantu operasional laboratorium dan mendukung kegiatan praktikum serta pengembangan multimedia.",
+            fokus: [
+              "Menyiapkan fasilitas dan peralatan laboratorium Multimedia Cerdas.",
+              "Mendukung kegiatan praktikum dan penggunaan perangkat multimedia.",
+              "Membantu menjaga serta memelihara fasilitas laboratorium.",
+            ],
+          },
+        };
+
+        var dataPeran = peranAnggota[id] || peranAnggota[1];
+
+        // Menampilkan deskripsi peran
+        document.getElementById("profile-summary").textContent =
+          dataPeran.ringkasan;
+
+        // Menampilkan fokus kontribusi
+        document.getElementById("profile-focus-list").innerHTML = dataPeran.fokus
+          .map(function (item) {
+            return `
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>${item}</span>
+              </li>
+            `;
+          })
+          .join("");
 
         document.title = orang.nama + " - Tim JTI NOVA";
         document.getElementById("breadcrumb-name").textContent = orang.nama;
