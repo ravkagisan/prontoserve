@@ -99,11 +99,80 @@
       var hubungiUrl = baseUrl + "/Pages/HubungiKami/index.html";
 
       var instrukturKatalog = {
-        1: { foto: "Foto-Instruktur/foto1.webp", nama: "Reza Putra Pradana, S.Kom., M.T", prodi: "Teknologi Rekayasa Perangkat Lunak PSDKU Sabu Raijua", nidn: "7642775676130242", nip: "199703102024061001", jabatan: "Asisten Ahli", status: "PNS", email: "reza_pd@polije.ac.id" },
-        2: { foto: "Foto-Instruktur/foto2.webp", nama: "Beni Widiawan, S.ST, MT", prodi: "Teknologi Rekayasa Perangkat Lunak PSDKU Sabu Raijua", nidn: "0016087806", nip: "19780816 200501 1 002", jabatan: "Lektor", status: "PNS", email: "beni@polije.ac.id" },
-        3: { foto: "Foto-Instruktur/foto3.webp", nama: "Muhammad Beni Fajri, S. Tr.Kom", nip: "200006062025061011", status: "PNS", lab: "Rekayasa Perangkat Lunak" },
-        4: { foto: "Foto-Instruktur/foto4.webp", nama: "Ely Mulyadi, SE, M.Kom", prodi: "Manajemen Informatika", nidn: "0017067306", nip: "19730617 202321 1 006", jabatan: "Asisten Ahli", status: "PPPK", email: "elymulyadi@polije.ac.id" },
-        5: { foto: "Foto-Instruktur/foto5.webp", nama: "Egy Raka Tiony, A.Md", nip: "T19960710202105101", status: "PPPK", lab: "Multimedia Cerdas" }
+        1: {
+          foto: "Foto-Instruktur/foto1.webp",
+          nama: "Reza Putra Pradana, S.Kom., M.T",
+          prodi: "Teknologi Rekayasa Perangkat Lunak PSDKU Sabu Raijua",
+          nidn: "7642775676130242",
+          nip: "199703102024061001",
+          jabatan: "Asisten Ahli",
+          status: "PNS",
+          email: "reza_pd@polije.ac.id",
+          bio: "Membimbing pelatihan pemrograman visual berbasis Scratch dan pengenalan logika komputasi secara interaktif serta aplikatif.",
+          pendekatan: [
+            "Pengenalan blok kode, sprite, dan alur logika visual di Scratch",
+            "Praktik menyusun animasi dan mini-game interaktif secara bertahap",
+            "Diskusi alur berpikir komputasional serta evaluasi karya peserta"
+          ]
+        },
+        2: {
+          foto: "Foto-Instruktur/foto2.webp",
+          nama: "Beni Widiawan, S.ST, MT",
+          prodi: "Teknologi Rekayasa Perangkat Lunak PSDKU Sabu Raijua",
+          nidn: "0016087806",
+          nip: "19780816 200501 1 002",
+          jabatan: "Lektor",
+          status: "PNS",
+          email: "beni@polije.ac.id",
+          bio: "Membimbing pelatihan pemrograman visual berbasis PictoBlox serta pengenalan logika komputasi dan proyek interaktif secara terstruktur.",
+          pendekatan: [
+            "Pengenalan antarmuka, blok pemrograman, dan logika kontrol di PictoBlox",
+            "Praktik merancang proyek visual dan simulasi berbasis studi kasus",
+            "Pendampingan penyusunan proyek akhir dan review hasil pelatihan"
+          ]
+        },
+        3: {
+          foto: "Foto-Instruktur/foto3.webp",
+          nama: "Muhammad Beni Fajri, S. Tr.Kom",
+          nip: "200006062025061011",
+          status: "PNS",
+          lab: "Rekayasa Perangkat Lunak",
+          bio: "Membimbing pelatihan aplikasi Microsoft dan penguasaan konsep dasar Kecerdasan Digital secara praktis serta terarah.",
+          pendekatan: [
+            "Pengenalan fitur utama Microsoft dan konsep dasar Kecerdasan Digital",
+            "Praktik laboratorium penyusunan dokumen, pengolahan data, dan alur kerja digital",
+            "Evaluasi hasil praktik serta bimbingan penyelesaian tugas peserta"
+          ]
+        },
+        4: {
+          foto: "Foto-Instruktur/foto4.webp",
+          nama: "Ely Mulyadi, SE, M.Kom",
+          prodi: "Manajemen Informatika",
+          nidn: "0017067306",
+          nip: "19730617 202321 1 006",
+          jabatan: "Asisten Ahli",
+          status: "PPPK",
+          email: "elymulyadi@polije.ac.id",
+          bio: "Membimbing pelatihan Digital Marketing serta strategi komunikasi dan promosi digital berbasis kebutuhan pasar secara praktis.",
+          pendekatan: [
+            "Pemahaman konsep Digital Marketing, target audiens, dan alur strategi promosi",
+            "Praktik perencanaan konten, copywriting, dan pengelolaan kanal digital",
+            "Review strategi kampanye serta presentasi rencana proyek peserta"
+          ]
+        },
+        5: {
+          foto: "Foto-Instruktur/foto5.webp",
+          nama: "Egy Raka Tiony, A.Md",
+          nip: "T19960710202105101",
+          status: "PPPK",
+          lab: "Multimedia Cerdas",
+          bio: "Membimbing pelatihan produksi, penyuntingan, dan pengolahan konten video secara praktis serta kreatif.",
+          pendekatan: [
+            "Pengenalan alur produksi video, komposisi visual, dan dasar penyuntingan",
+            "Praktik editing video, transisi, tata suara, dan ekspor format yang sesuai",
+            "Review hasil penyuntingan dan bimbingan penyempurnaan karya video"
+          ]
+        }
       };
 
       var params = new URLSearchParams(window.location.search);
@@ -119,6 +188,18 @@
       var foto = document.getElementById("instruktur-foto");
       foto.src = imagesUrl + item.foto;
       foto.alt = item.nama;
+
+      if (item.bio) {
+        document.getElementById("instruktur-bio").textContent = item.bio;
+      }
+
+      var checklistEl = document.querySelector(".detail-checklist");
+      if (checklistEl && Array.isArray(item.pendekatan) && item.pendekatan.length > 0) {
+        var checkSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>';
+        checklistEl.innerHTML = item.pendekatan.map(function (poin) {
+          return "<li>" + checkSvg + "<span>" + poin + "</span></li>";
+        }).join("");
+      }
 
       var specs = [
         ["NIP", item.nip],
