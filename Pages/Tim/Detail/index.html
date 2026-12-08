@@ -380,18 +380,6 @@
 
         document.getElementById("profile-summary").textContent =
           orang.ringkasan;
-        document.getElementById("profile-contributions").innerHTML =
-          orang.kontribusi
-            .map(function (item) {
-              return (
-                '<li><svg viewBox="0 0 24 24" aria-hidden="true">' +
-                '<polyline points="20 6 9 17 4 12" />' +
-                "</svg><span>" +
-                item +
-                "</span></li>"
-              );
-            })
-            .join("");
 
         var specs = [
           ["Jabatan", orang.jabatan],
